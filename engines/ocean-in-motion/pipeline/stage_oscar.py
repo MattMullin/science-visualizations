@@ -6,6 +6,7 @@ from pathlib import Path
 
 from stage_copernicus import stage
 from quantize_oscar import compact
+from make_fast_oscar import build as build_fast
 
 
 if __name__ == '__main__':
@@ -15,4 +16,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     stage(args.source, args.target, 'OSCAR_L4_OC_NRT_V2.0')
     result = compact(args.target)
-    print(f'Staged {len(result["snapshots"])} NASA OSCAR days for Ocean in Motion')
+    fast = build_fast(args.target, args.target / 'fast')
+    print(f'Staged {len(result["snapshots"])} NASA OSCAR days and {len(fast["snapshots"])} fast preview dates')
