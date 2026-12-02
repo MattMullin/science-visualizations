@@ -16,3 +16,62 @@
 .pace-sync-status{color:#9ce8ed;font-size:10px;font-weight:700;letter-spacing:.04em;margin:0 0 10px}
 .pace-date-help{color:#aacbd0;font-size:10px;line-height:1.4;margin:0 0 8px}
 .pace-unavailable p{color:#b9d0d4;font-size:11px;line-height:1.45;margin:0}
+
+/* On narrow screens, keep the globe and playback together and let controls scroll. */
+@media(max-width:650px){
+  html,body,#root{height:auto;min-height:100%}
+  .portal{display:flex;flex-direction:column;height:auto;min-height:100dvh;overflow:visible;padding-bottom:env(safe-area-inset-bottom);background:#04101a}
+  .header{position:relative;inset:auto;order:0;width:100%;padding:16px 14px 10px;background:#04101a}
+  .mode-switch{width:min(100%,360px);justify-self:center}
+  .mode-switch button{flex:1;min-width:0;min-height:44px;padding:8px}
+  .header-actions button.menu-toggle{min-height:44px;padding:8px 10px}
+  .world{position:relative;inset:auto;order:1;display:block;flex:none;width:100%;height:clamp(300px,92vw,480px);touch-action:pan-y}
+  .shade{display:none}
+  .bottom{position:relative;left:auto;bottom:auto;transform:none;order:2;width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:12px}
+  .playback{gap:7px}
+  .round-play{width:48px;height:48px}
+  .time-heading strong{font-size:13px;line-height:1.3}
+  .time-heading span{font-size:11px;line-height:1.3}
+  .icon-control{width:36px;min-width:36px;height:44px;font-size:20px}
+  .advanced.open{max-height:none;overflow:visible}
+  .advanced-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .advanced select,.advanced button{min-height:44px}
+  .scene-label{position:relative;left:auto;top:auto;order:3;max-width:none;margin:0;padding:22px 18px 8px;text-shadow:none}
+  .scene-label h1{font-size:28px;margin:8px 0 5px}
+  .scene-label p{font-size:13px;margin:0}
+  .side-tools{position:relative;right:auto;top:auto;bottom:auto;order:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px;width:auto;margin:0;padding:16px 18px 24px}
+  .side-tools>label{min-width:0}
+  .side-tools select{min-height:44px;font-size:14px;padding:10px 28px 10px 10px}
+  .side-tools button{min-height:44px;font-size:13px;padding:9px 12px}
+  .legend,.pace-card{grid-column:1/-1}
+  .legend{padding:0}
+  .pace-card{padding:14px}
+  .pace-title{font-size:11px}
+  .pace-card select{min-height:44px;font-size:14px}
+  .pace-dates strong{font-size:12px}
+  .pace-actions label{width:100%}
+  .credit{position:relative;left:auto;right:auto;bottom:auto;order:5;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:12px 18px 20px;border-top:1px solid #244453}
+  .regional-stage{position:relative;inset:auto;order:1;display:block;height:clamp(300px,92vw,480px);padding:0}
+  .regional-film{width:100%;height:100%;object-fit:contain}
+  .regional-caption{bottom:14px;left:16px}
+  .scrim{position:fixed}
+  .drawer{max-height:100dvh}
+  .toast{position:fixed;top:calc(env(safe-area-inset-top) + 150px);bottom:auto;max-width:calc(100% - 32px)}
+  .presentation.portal{display:block;height:100dvh;min-height:0;overflow:hidden;padding:0}
+  .presentation .world{position:absolute;inset:0;width:100%;height:100%}
+  .presentation .header{position:absolute;inset:0 0 auto;background:transparent}
+  .presentation .regional-stage{position:absolute;inset:0;height:100%}
+}
+@media(max-width:360px){
+  .playback{display:grid;grid-template-columns:48px repeat(3,minmax(0,1fr));align-items:center}
+  .round-play{grid-column:1;grid-row:1}
+  .time-control{grid-column:2/-1;grid-row:1}
+  .icon-control{grid-row:2;width:100%}
+  .icon-control:nth-of-type(2){grid-column:2}
+  .icon-control:nth-of-type(3){grid-column:3}
+  .icon-control:nth-of-type(4){grid-column:4}
+}
+@media(max-width:650px){
+  .pace-card label,.pace-date-help,.pace-unavailable p,.pace-caveat,.pace-scale-label,.legend small{font-size:12px}
+  .pace-card .pace-title{font-size:12px}
+}
