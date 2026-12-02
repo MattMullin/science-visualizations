@@ -10,6 +10,7 @@ import hashlib
 import json
 import shutil
 from pathlib import Path
+from render_pace_atlases import render
 
 
 def verified_copy(source: Path, target: Path, digest: str | None = None) -> None:
@@ -41,7 +42,8 @@ def stage(source: Path, target: Path) -> None:
         verified_copy(land_tile, target / 'native-land' / land_tile.name)
     for name in ('manifest.json', 'reconstructed/manifest.json'):
         verified_copy(source / name, target / name)
-    print(f"Staged {len(observed['frames'])} real PACE periods and their reconstructions")
+    count = render(target)
+    print(f"Staged {len(observed['frames'])} real PACE periods and {count} display atlases")
 
 
 if __name__ == '__main__':

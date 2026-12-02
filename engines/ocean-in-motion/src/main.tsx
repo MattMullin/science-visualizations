@@ -5,6 +5,7 @@ import {OceanScene} from '../../ocean-currents/src/scene';
 import {gapAt,loadManifest,type Manifest} from '../../ocean-currents/src/data';
 import {loadPace,PaceAtlas,type PaceView} from './pace';
 import {NativePace,nativePaceAvailable} from './pace-native';
+import type {Texture} from 'three';
 import './style.css';
 
 type Mode='cinema'|'data';
@@ -31,7 +32,8 @@ const download=(name:string,data:Blob)=>{const url=URL.createObjectURL(data),a=d
 function App(){
   const canvas=useRef<HTMLCanvasElement>(null),globalVideo=useRef<HTMLVideoElement>(null),regionalVideo=useRef<HTMLVideoElement>(null);
   const cinema=useRef<CinemaGlobe|null>(null),ocean=useRef<OceanScene|null>(null);
-  const paceAtlas=useRef<PaceAtlas|null>(null),paceRequest=useRef(0),paceLoadedKey=useRef(''),paceScene=useRef<OceanScene|null>(null);
+  const paceAtlas=useRef<PaceAtlas|null>(null),paceRequest=useRef(0),paceScene=useRef<OceanScene|null>(null);
+  const pacePair=useRef<{key:string;current:Texture;next?:Texture}|null>(null);
   const nativeLoader=useRef<NativePace|null>(null);if(!nativeLoader.current)nativeLoader.current=new NativePace();
   const recorder=useRef<MediaRecorder|null>(null),recorded=useRef<BlobPart[]>([]);
   const[mode,setMode]=useState<Mode>(initialMode),[region,setRegion]=useState(search.get('camera')||'global');
@@ -49,6 +51,7 @@ function App(){
   const[paceData,setPaceData]=useState<Awaited<ReturnType<typeof loadPace>>|null>(null);
   const[paceView,setPaceView]=useState<PaceView|'off'>(search.get('pace')==='observed'?'observed':search.get('pace')==='off'?'off':'reconstructed');
   const[paceOpacity,setPaceOpacity]=useState(.62),[paceBuffering,setPaceBuffering]=useState(false);
+  const paceOpacityRef=useRef(paceOpacity);paceOpacityRef.current=paceOpacity;
   const[paceNative,setPaceNative]=useState(false),[nativeLoading,setNativeLoading]=useState(false);
   const currentDay=dataset==='oscar'&&modelTime?new Date(modelTime).toISOString().slice(0,10):null;
   const pacePosition=currentDay&&paceData?paceData.manifest.frames.findIndex(frame=>frame.start<=currentDay&&currentDay<=frame.end):-1;
@@ -83,17 +86,34 @@ function App(){
   useEffect(()=>{
     const view=ocean.current,atlas=paceAtlas.current;
     if(!view||!atlas||!paceData||mode!=='data'||dataset!=='oscar'||paceView==='off'||pacePosition<0){
-      paceRequest.current++;paceLoadedKey.current='';paceScene.current=null;view?.clearPaceLayer();setPaceBuffering(false);return;
+      paceRequest.current++;pacePair.current=null;paceScene.current=null;view?.clearPaceLayer();setPaceBuffering(false);return;
     }
-    if(paceScene.current!==view){paceScene.current=view;paceLoadedKey.current=''}
+    if(paceScene.current!==view){paceScene.current=view;pacePair.current=null}
     const key=`${paceView}:${pacePosition}`;
-    if(paceLoadedKey.current===key){view.setPaceBlend(0,paceOpacity);return}
-    const request=++paceRequest.current;view.clearPaceLayer();setPaceBuffering(true);
-    atlas.texture(pacePosition,paceView).then(texture=>{
+    if(pacePair.current?.key===key)return;
+    const request=++paceRequest.current,previous=pacePair.current;
+    const activate=(current:Texture)=>{
       if(request!==paceRequest.current||ocean.current!==view)return;
-      view.setPaceLayer(texture,texture,0,paceOpacity);paceLoadedKey.current=key;setPaceBuffering(false);
-    }).catch(e=>{if(request===paceRequest.current){setPaceBuffering(false);setStatus(`PACE layer failed: ${e}`)}});
-  },[mode,manifest,dataset,paceData,paceView,pacePosition,paceOpacity]);
+      const pair:{key:string;current:Texture;next?:Texture}={key,current};pacePair.current=pair;
+      view.setPaceLayer(current,current,0,paceOpacityRef.current);setPaceBuffering(false);
+      const next=pacePosition+1<paceData.manifest.frames.length?pacePosition+1:-1;
+      atlas.keepImages(next<0?[pacePosition]:[pacePosition,next],paceView);
+      if(next<0)return;
+      atlas.texture(next,paceView).then(texture=>{
+        if(request!==paceRequest.current||ocean.current!==view||pacePair.current!==pair)return;
+        pair.next=texture;view.setPaceLayer(current,texture,0,paceOpacityRef.current);
+        const end=Date.parse(`${paceData.manifest.frames[next].start}T00:00:00Z`);
+        view.setPaceTransition(end-2*86400000,end);
+      }).catch(()=>{});
+    };
+    const promoted=previous?.key===`${paceView}:${pacePosition-1}`?previous.next:undefined;
+    if(promoted){activate(promoted);return}
+    setPaceBuffering(true);
+    atlas.texture(pacePosition,paceView).then(activate).catch(e=>{
+      if(request===paceRequest.current){setPaceBuffering(false);setStatus(`PACE layer failed: ${e}`)}
+    });
+  },[mode,manifest,dataset,paceData,paceView,pacePosition]);
+  useEffect(()=>{ocean.current?.setPaceOpacity(paceOpacity)},[paceOpacity]);
   useEffect(()=>{const view=ocean.current,atlas=paceAtlas.current;if(!view||!atlas||mode!=='data'||dataset!=='oscar'||pacePosition<0||paceView==='off')return;
     view.onPick=(lon,lat)=>{const index=pacePosition;
       const result=paceNative&&!nativeLoading&&nativeDate?nativeLoader.current!.sample(nativeDate,paceView,lon,lat):atlas.sample(index,paceView,lon,lat);
@@ -175,7 +195,7 @@ function App(){
     {nativePaceAvailable&&<button className="native-toggle" onClick={()=>{setPlaying(false);setPaceNative(v=>!v)}}>{paceNative?'Use fast atlas':'Show native 4 km detail'}</button>}
     <div className="pace-scale"/><small className="pace-scale-label">450 · 475 · 500 nm</small>
   </>}
-  <p className="pace-caveat">PACE is an 8-day composite for the selected current date. Its color does not drive the currents.</p>
+  <p className="pace-caveat">PACE is an 8-day composite. The display crossfades over the final two days of each period; sampled values remain from the selected composite. PACE color does not drive the currents.</p>
 </section>}
 {mode==='data'&&dataset==='ecco2'&&<section className="pace-card pace-unavailable" aria-label="PACE date availability">
   <div className="pace-title"><strong>PACE OCEAN COLOR</strong><small>2024–26</small></div>

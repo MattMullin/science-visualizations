@@ -198,7 +198,7 @@ export class OceanScene {
   renderer:THREE.WebGLRenderer;scene=new THREE.Scene();camera:THREE.PerspectiveCamera;
   globe:THREE.Group; options:SceneOptions={density:65536,trailLength:10,colorMode:'temperature',speed:2,playing:false,autoOrbit:false};
   private sphere:THREE.Mesh;private baseMaterial:THREE.Material;private surfaceMaterial:THREE.ShaderMaterial;
-  private paceMaterial:THREE.ShaderMaterial;private paceSphere:THREE.Mesh;
+  private paceMaterial:THREE.ShaderMaterial;private paceSphere:THREE.Mesh;private paceBlendWindow?:[number,number];
   private paceNative=new THREE.Group();private paceNativeTextures:THREE.Texture[]=[];
   private clock=new THREE.Clock();private raf=0;private simClock=0;private lastTimeNotification=0;private exportStepClock=0;private exportAccumulator=0;private cache?:SnapshotCache;private manifest?:Manifest;
   private field0?:THREE.DataTexture;private field1?:THREE.DataTexture;private fieldPair='';private surfaceModeLoaded='';private loading=false;
@@ -271,10 +271,16 @@ export class OceanScene {
   setOptions(value:Partial<SceneOptions>){const oldDensity=this.options.density,oldTrailHours=this.options.trailHours,oldColorMode=this.options.colorMode;this.options={...this.options,...value};this.surfaceMaterial.uniforms.brightness.value=this.options.surfaceBrightness??1;this.surfaceMaterial.uniforms.colorMode.value=this.options.colorMode==='speed'?1:0;if(oldDensity!==this.options.density||oldTrailHours!==this.options.trailHours||oldColorMode!==this.options.colorMode)this.resetParticles();}
   setDisplayMode(showGlobe:boolean){this.showGlobe=showGlobe;}
   setPaceLayer(map0:THREE.Texture,map1:THREE.Texture,blend:number,opacity:number){
+    this.paceBlendWindow=undefined;
     this.paceMaterial.uniforms.map0.value=map0;this.paceMaterial.uniforms.map1.value=map1;
     this.paceMaterial.uniforms.blend.value=blend;this.paceMaterial.uniforms.opacity.value=opacity;
     this.paceSphere.visible=opacity>0&&!this.paceNative.visible;
   }
+  setPaceTransition(start:number,end:number){this.paceBlendWindow=[start,end];this.updatePaceTransition()}
+  private updatePaceTransition(){if(!this.paceBlendWindow)return;const [start,end]=this.paceBlendWindow;
+    const x=Math.max(0,Math.min(1,(this.simClock-start)/(end-start)));this.paceMaterial.uniforms.blend.value=x*x*(3-2*x);}
+  setPaceOpacity(opacity:number){this.paceMaterial.uniforms.opacity.value=opacity;
+    this.paceSphere.visible=opacity>0&&!!this.paceMaterial.uniforms.map0.value&&!this.paceNative.visible;this.setPaceNativeOpacity(opacity)}
   setPaceBlend(blend:number,opacity:number){this.paceMaterial.uniforms.blend.value=blend;this.paceMaterial.uniforms.opacity.value=opacity;this.paceSphere.visible=opacity>0&&!!this.paceMaterial.uniforms.map0.value&&!this.paceNative.visible;this.setPaceNativeOpacity(opacity);}
   setPaceNativeTiles(canvases:HTMLCanvasElement[],opacity:number){
     if(canvases.length!==8)throw Error('Expected eight native PACE tiles');
@@ -288,7 +294,7 @@ export class OceanScene {
     for(const child of this.paceNative.children){const material=(child as THREE.Mesh).material as THREE.MeshBasicMaterial;material.map=null;material.needsUpdate=true}
     this.paceSphere.visible=this.paceMaterial.uniforms.opacity.value>0&&!!this.paceMaterial.uniforms.map0.value;
   }
-  clearPaceLayer(){this.clearPaceNative();this.paceSphere.visible=false;}
+  clearPaceLayer(){this.paceBlendWindow=undefined;this.clearPaceNative();this.paceSphere.visible=false;}
   preset(name:string){const p:Record<string,[number,number,number]>={gulf:[-42,32,9.2],kuroshio:[150,32,9.2],agulhas:[29,-36,9.2],pacific:[-150,0,9.5],southern:[20,-52,10],global:[-35,15,11]};const [lon,lat,dist]=p[name]||p.gulf;this.targetYaw=lon*Math.PI/180;this.targetPitch=lat*Math.PI/180;this.targetDistance=dist;}
   resetView(){this.preset('gulf');}
   private target(side:number){return new THREE.WebGLRenderTarget(side,side,{type:THREE.FloatType,format:THREE.RGBAFormat,magFilter:THREE.NearestFilter,minFilter:THREE.NearestFilter,depthBuffer:false,stencilBuffer:false});}
@@ -404,6 +410,7 @@ export class OceanScene {
       line.visible=!!this.field0&&i<this.options.trailLength;
     }
     if(this.sphere.material===this.surfaceMaterial&&this.manifest)this.surfaceMaterial.uniforms.blend.value=timePair(this.manifest,this.simClock)[2];
+    this.updatePaceTransition();
     this.renderer.render(this.scene,this.camera);
   };
   private attachControls(){const c=this.canvas;
