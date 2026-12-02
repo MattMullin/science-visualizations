@@ -202,6 +202,7 @@ export class OceanScene {
   private paceNative=new THREE.Group();private paceNativeTextures:THREE.Texture[]=[];
   private clock=new THREE.Clock();private raf=0;private simClock=0;private lastTimeNotification=0;private exportStepClock=0;private exportAccumulator=0;private cache?:SnapshotCache;private manifest?:Manifest;
   private field0?:THREE.DataTexture;private field1?:THREE.DataTexture;private fieldPair='';private surfaceModeLoaded='';private loading=false;
+  private prefetchGeneration=0;
   private stateTargets:THREE.WebGLRenderTarget[]=[];private histories:THREE.WebGLRenderTarget[]=[];private head=0;
   private quad:THREE.Mesh;private passScene=new THREE.Scene();private passCamera=new THREE.Camera();private simMaterial:THREE.RawShaderMaterial;private copyMaterial:THREE.RawShaderMaterial;
   private trails:THREE.LineSegments[]=[];private side=0;private tick=0;private accumulator=0;private historySeconds=0;private pendingStepSeconds=0;
@@ -266,8 +267,8 @@ export class OceanScene {
     this.animate();
   }
   private uniforms(){return {state:{value:null},field0:{value:null},field1:{value:null},blend:{value:0},grid:{value:new THREE.Vector4()},gridStep:{value:new THREE.Vector2()},periodicLon:{value:1},seedBounds:{value:new THREE.Vector4(0,-80,360,80)},dt:{value:0},tick:{value:0},maxAge:{value:86400*8},colorMode:{value:0}};}
-  setData(manifest:Manifest){this.manifest=manifest;this.cache=new SnapshotCache(manifest);this.simClock=new Date(manifest.snapshots[0].time).valueOf();this.exportStepClock=this.simClock;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.surfaceModeLoaded='';this.resetParticles();}
-  setTime(time:number){this.simClock=time;this.exportStepClock=time;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.tick=0;this.resetParticles();this.onTime?.(this.simClock,this.loading);}
+  setData(manifest:Manifest){this.prefetchGeneration++;this.manifest=manifest;this.cache=new SnapshotCache(manifest);this.simClock=new Date(manifest.snapshots[0].time).valueOf();this.exportStepClock=this.simClock;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.surfaceModeLoaded='';this.resetParticles();}
+  setTime(time:number){this.prefetchGeneration++;this.simClock=time;this.exportStepClock=time;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.tick=0;this.resetParticles();this.onTime?.(this.simClock,this.loading);}
   setOptions(value:Partial<SceneOptions>){const oldDensity=this.options.density,oldTrailHours=this.options.trailHours,oldColorMode=this.options.colorMode;this.options={...this.options,...value};this.surfaceMaterial.uniforms.brightness.value=this.options.surfaceBrightness??1;this.surfaceMaterial.uniforms.colorMode.value=this.options.colorMode==='speed'?1:0;if(oldDensity!==this.options.density||oldTrailHours!==this.options.trailHours||oldColorMode!==this.options.colorMode)this.resetParticles();}
   setDisplayMode(showGlobe:boolean){this.showGlobe=showGlobe;}
   setPaceLayer(map0:THREE.Texture,map1:THREE.Texture,blend:number,opacity:number){
@@ -328,9 +329,11 @@ export class OceanScene {
     this.sphere.material=this.surfaceMaterial;
     if(this.tick===0)for(let i=0;i<HISTORY_SEGMENTS;i++)this.step(this.options.trailHours?this.options.trailHours*3600/HISTORY_SEGMENTS:21600);
     if(this.pendingStepSeconds>0){this.step(this.pendingStepSeconds);this.pendingStepSeconds=0;}
-    for(let next=b+1;next<=b+4&&next<this.manifest.snapshots.length;next++){
-      this.cache.get(next).catch(()=>{});
-    }
+    const cache=this.cache,limit=Math.min(b+4,this.manifest.snapshots.length-1),generation=++this.prefetchGeneration;
+    void (async()=>{for(let next=b+1;next<=limit;next++){
+      if(this.disposed||this.cache!==cache||generation!==this.prefetchGeneration)return;
+      try{await cache.get(next)}catch{return}
+    }})();
   }
   private async loadPair(){if(!this.manifest||!this.cache||this.loading)return;
     const [a,b]=timePair(this.manifest,this.simClock),key=`${a}:${b}`,mode=this.options.colorMode;if(key===this.fieldPair&&mode===this.surfaceModeLoaded)return;
