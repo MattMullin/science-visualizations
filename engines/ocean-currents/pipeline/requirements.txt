@@ -1,0 +1,8 @@
+numpy>=1.24,<3
+xarray>=2024.1
+netCDF4>=1.6
+requests>=2.31
+numba>=0.59
+Pillow>=10
+scipy>=1.11,<2
+pyshp>=3,<4
