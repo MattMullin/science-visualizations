@@ -102,5 +102,18 @@ export class PaceAtlas {
     const source=view==='observed'?'Observed PACE 8-day composite':sources?.[cell]===1?'Observed in trailing ~32-day window':'PACE-based reconstruction estimate';
     return {nm:value/10,source};
   }
+  async sampleInterpolated(index:number,blend:number,lon:number,lat:number):Promise<{nm:number|null;source:string}>{
+    const next=index+1;
+    if(blend<=0||next>=this.manifest.frames.length)return this.sample(index,'reconstructed',lon,lat);
+    const {width,height}=this.manifest.grid;
+    const x=Math.max(0,Math.min(width-1,Math.floor((lon+180)/360*width)));
+    const y=Math.max(0,Math.min(height-1,Math.floor((90-lat)/180*height)));
+    const cell=y*width+x;
+    const [a,b]=await Promise.all([this.data(index,'reconstructed'),this.data(next,'reconstructed')]);
+    const first=a[cell]&0x7fff,second=b[cell]&0x7fff;
+    if(!first&&!second)return {nm:null,source:'No PACE AVW value in either adjacent reconstruction'};
+    if(!first||!second)return {nm:(first||second)/10,source:'One adjacent PACE reconstruction has no AVW here; showing the available estimate'};
+    return {nm:(first*(1-blend)+second*blend)/10,source:`Synthetic temporal estimate between ${this.manifest.frames[index].start} and ${this.manifest.frames[next].start} PACE reconstructions`};
+  }
   dispose(){this.disposed=true;for(const task of this.images.values())task.then(t=>t.dispose()).catch(()=>{});this.images.clear();this.values.clear();this.sources.clear()}
 }
