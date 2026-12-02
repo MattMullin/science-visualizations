@@ -18,6 +18,8 @@ export interface Manifest {
 const base = (import.meta.env.VITE_DATA_BASE_URL || `${import.meta.env.BASE_URL}data/`).replace(/\/?$/, '/');
 const east12=Array.from({length:4095},(_,i)=>THREE.DataUtils.toHalfFloat(i*10/4094-5));
 const north12=Array.from({length:4096},(_,i)=>THREE.DataUtils.toHalfFloat(i*10/4095-5));
+const east8=Array.from({length:255},(_,i)=>THREE.DataUtils.toHalfFloat(i*10/254-5));
+const north8=Array.from({length:256},(_,i)=>THREE.DataUtils.toHalfFloat(i*10/255-5));
 const validHalf=THREE.DataUtils.toHalfFloat(1);
 
 export async function loadManifest(datasetBase=base):Promise<Manifest> {
@@ -63,12 +65,19 @@ export class SnapshotCache {
     const encoding=this.manifest.encoding?.type;
     const packed=encoding==='float16-gzip';
     const compact=encoding==='velocity12-gzip';
+    const fast=encoding==='velocity8-gzip';
     const download=await response.arrayBuffer();
-    const buffer=packed||compact?await new Response(new Blob([download]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():download;
+    const buffer=packed||compact||fast?await new Response(new Blob([download]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():download;
     const cellCount=grid.width*grid.height;
-    if(buffer.byteLength!==cellCount*(compact?3:packed?8:16)) throw Error('Snapshot length does not match manifest');
+    if(buffer.byteLength!==cellCount*(fast?2:compact?3:packed?8:16)) throw Error('Snapshot length does not match manifest');
     let values:Uint16Array|Float32Array;
-    if(compact){
+    if(fast){
+      const bytes=new Uint8Array(buffer),decoded=new Uint16Array(cellCount*4);
+      for(let i=0,p=0;i<cellCount;i++,p+=2){
+        if(bytes[p]!==255){const out=i*4;decoded[out]=east8[bytes[p]];decoded[out+1]=north8[bytes[p+1]];decoded[out+3]=validHalf;}
+      }
+      values=decoded;
+    }else if(compact){
       const bytes=new Uint8Array(buffer),decoded=new Uint16Array(cellCount*4);
       for(let i=0,p=0;i<cellCount;i++,p+=3){
         const u=bytes[p]|((bytes[p+1]&15)<<8),v=(bytes[p+1]>>4)|(bytes[p+2]<<4),out=i*4;
@@ -76,7 +85,7 @@ export class SnapshotCache {
       }
       values=decoded;
     }else values=packed?new Uint16Array(buffer):new Float32Array(buffer);
-    const texture=new THREE.DataTexture(values,grid.width,grid.height,THREE.RGBAFormat,packed||compact?THREE.HalfFloatType:THREE.FloatType);
+    const texture=new THREE.DataTexture(values,grid.width,grid.height,THREE.RGBAFormat,packed||compact||fast?THREE.HalfFloatType:THREE.FloatType);
     texture.magFilter=THREE.NearestFilter;
     texture.minFilter=THREE.NearestFilter;
     texture.wrapS=grid.width*grid.dlon>359?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping;
