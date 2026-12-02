@@ -41,7 +41,7 @@ function App(){
   const requestedModelTime=useRef<number|null>(Number.isFinite(new Date(search.get('date')||'').valueOf())?new Date(search.get('date')!).valueOf():null);
   const[playing,setPlaying]=useState(true),[position,setPosition]=useState(number(search.get('t'),0)),[duration,setDuration]=useState(0);
   const[modelTime,setModelTime]=useState(0),[buffering,setBuffering]=useState(false),[rate,setRate]=useState(1);
-  const[simSpeed,setSimSpeed]=useState(2),[density,setDensity]=useState(innerWidth<700?4096:16384),[trail,setTrail]=useState(48),[loop,setLoop]=useState(true);
+  const[simSpeed,setSimSpeed]=useState(innerWidth<700?.25:1),[density,setDensity]=useState(innerWidth<700?4096:16384),[trail,setTrail]=useState(48),[loop,setLoop]=useState(true);
   const[color,setColor]=useState<'speed'|'temperature'>('speed');
   const[sources,setSources]=useState(false),[gallery,setGallery]=useState(false),[settings,setSettings]=useState(false);
   const[presentation,setPresentation]=useState(false),[tour,setTour]=useState(false),[recording,setRecording]=useState(false);
@@ -207,7 +207,7 @@ function App(){
       {selected&&<a href={selected.sourceUrl} target="_blank" rel="noreferrer">Download selected original regional movie</a>}
       {repoUrl&&<a href={repoUrl} target="_blank" rel="noreferrer">Project source repository</a>}
       <h3>Prepared scene</h3>
-      <p>{dataset==='oscar'?'OSCAR daily total u and v, averaged over the top 30 m, on the geographic grid and source dates recorded in the selected manifest.':'ECCO2 native 0.25° latitude/longitude grid, 3-day means; UVEL and VVEL in m/s, THETA in °C at 5 m.'} Missing ocean cells stay masked for particle motion. Numeric browser fields are packed as float16 gzip with SHA-256 checksums. Snapshots load on demand and future dates are prefetched.</p>
+      <p>{dataset==='oscar'?'OSCAR daily total u and v, averaged over the top 30 m, on the geographic grid and source dates recorded in the selected manifest.':'ECCO2 native 0.25° latitude/longitude grid, 3-day means; UVEL and VVEL in m/s, THETA in °C at 5 m.'} Missing ocean cells stay masked for particle motion. OSCAR browser fields use 12-bit velocity packing on the original 0.25° grid (at most 0.00123 m/s quantization error); ECCO2 uses float16 gzip. Files have SHA-256 checksums. Snapshots load on demand and future dates are prefetched.</p>
       <a href={`${base}methods.html`} target="_blank" rel="noreferrer">Processing and validation methods</a>
       <a href={dataset==='oscar'?`${oscarBase}manifest.json`:`${base}data/manifest.json`} target="_blank" rel="noreferrer">Selected current manifest and checksums</a>
       <a href={`${base}pace/manifest.json`} target="_blank" rel="noreferrer">PACE observed AVW manifest and checksums</a>

@@ -22,15 +22,20 @@
     "latitude_max": 89.75
   },
   "encoding": {
-    "type": "float16-gzip",
+    "type": "velocity12-gzip",
     "byte_order": "little",
-    "layout": "row-major, south-to-north, 0\u2013360 longitude, RGBA",
+    "layout": "row-major, south-to-north, 0\u2013360 longitude, 3 bytes per cell",
     "channels": [
       "eastward_m_s",
       "northward_m_s",
-      "unused",
-      "valid_ocean_0_or_1"
-    ]
+      "valid_ocean"
+    ],
+    "velocity_range_m_s": [
+      -5,
+      5
+    ],
+    "max_quantization_error_m_s": 0.0012212994626282364,
+    "mask_code": 4095
   },
   "visualization": {
     "backdrop": "screen-resolution shading from numeric OSCAR u and v"
@@ -40,8 +45,8 @@
   "snapshots": [
     {
       "time": "2026-06-01T12:00:00Z",
-      "file": "snapshot-2026-06-01.f16g",
-      "sha256": "a236e55215c4c0a1dc664ba6469c5ab9ed48dc5a1231f8100370b0f7d72156a0",
+      "file": "snapshot-2026-06-01.q12g",
+      "sha256": "3bd4880cf0b44485fc224616f0be81ace81bf238796de99cefc58685955189d9",
       "ocean_cells": 669785,
       "source_fields": {
         "u": {
@@ -61,8 +66,8 @@
     },
     {
       "time": "2026-06-02T12:00:00Z",
-      "file": "snapshot-2026-06-02.f16g",
-      "sha256": "99e457005e1a3f9e47fec890d75c78352b105c9bd92de2d48b7d50477b649675",
+      "file": "snapshot-2026-06-02.q12g",
+      "sha256": "09ce4fec5d99aef902a62b2cffb019ba249bd894e48ef9f10eac889473ef34a4",
       "ocean_cells": 669779,
       "source_fields": {
         "u": {
@@ -82,8 +87,8 @@
     },
     {
       "time": "2026-06-03T12:00:00Z",
-      "file": "snapshot-2026-06-03.f16g",
-      "sha256": "f2abdfe6528d9144be45c88486d0418123d233f8d665b0f6ef1b3d16b0eea4f7",
+      "file": "snapshot-2026-06-03.q12g",
+      "sha256": "abdce7a0e3fed800aba95a4b3a338b7b4a54919d04c2c68c25145038fdd3f4f6",
       "ocean_cells": 669827,
       "source_fields": {
         "u": {
@@ -103,8 +108,8 @@
     },
     {
       "time": "2026-06-04T12:00:00Z",
-      "file": "snapshot-2026-06-04.f16g",
-      "sha256": "35c90a42b08ebb19fd975d0fbfdda978ff3b721c665b3ea9f81485d24dfb36d8",
+      "file": "snapshot-2026-06-04.q12g",
+      "sha256": "09eb6d8be9b42bc49e40cd1ea13043da6d130ffbe0f55da1e97e46b8e0787e1a",
       "ocean_cells": 669813,
       "source_fields": {
         "u": {
@@ -124,8 +129,8 @@
     },
     {
       "time": "2026-06-05T12:00:00Z",
-      "file": "snapshot-2026-06-05.f16g",
-      "sha256": "f0360199e05c57546bb4e826fb126424a63526d8cc03337427782862d33d23a2",
+      "file": "snapshot-2026-06-05.q12g",
+      "sha256": "cb18f78488ac8b0d72706b2a0b5f79afc3f1c1a002e42c809fb39fc651bcae18",
       "ocean_cells": 669799,
       "source_fields": {
         "u": {
@@ -145,8 +150,8 @@
     },
     {
       "time": "2026-06-06T12:00:00Z",
-      "file": "snapshot-2026-06-06.f16g",
-      "sha256": "95a83d6d005396bfc867da4f8e31d019aa978a91f6ad76777a3735c88cad7ca7",
+      "file": "snapshot-2026-06-06.q12g",
+      "sha256": "68f362a9555a58ee1ae1bc6345600181bd116bb29196b297dc5c5939df5d0d41",
       "ocean_cells": 669790,
       "source_fields": {
         "u": {
@@ -166,8 +171,8 @@
     },
     {
       "time": "2026-06-07T12:00:00Z",
-      "file": "snapshot-2026-06-07.f16g",
-      "sha256": "37e4729e7bbf28e1c7a817002485232ca2b7e450135bea773824bde604050779",
+      "file": "snapshot-2026-06-07.q12g",
+      "sha256": "434d7aa0c68cab2a2630e53c0df44a9e3c9a06fe8ba1f3a9b19820be4b249d44",
       "ocean_cells": 669784,
       "source_fields": {
         "u": {
@@ -187,8 +192,8 @@
     },
     {
       "time": "2026-06-08T12:00:00Z",
-      "file": "snapshot-2026-06-08.f16g",
-      "sha256": "8d3bd173252e028d33f1ab650acfd3cd66663fad16d55ab7e1ec15591a23ba9b",
+      "file": "snapshot-2026-06-08.q12g",
+      "sha256": "f45db2be6a99f599b94b2d3689aea631e10c3a7fc390d2689843c1f4274788a8",
       "ocean_cells": 669789,
       "source_fields": {
         "u": {
@@ -208,8 +213,8 @@
     },
     {
       "time": "2026-06-09T12:00:00Z",
-      "file": "snapshot-2026-06-09.f16g",
-      "sha256": "0e87762b017a4f44fd345b6b3fcbb04320c8268a68074ba9e24b40d6f9dabfb6",
+      "file": "snapshot-2026-06-09.q12g",
+      "sha256": "7c19989c91c5020bbf97abfa2ddc6e2d67869bee6de4cae362d54e21228a92b7",
       "ocean_cells": 669787,
       "source_fields": {
         "u": {
@@ -229,8 +234,8 @@
     },
     {
       "time": "2026-06-10T12:00:00Z",
-      "file": "snapshot-2026-06-10.f16g",
-      "sha256": "7452b615a15159d794723cd380dba75b0b73dab1466bc27e0b03d57fddaad4ea",
+      "file": "snapshot-2026-06-10.q12g",
+      "sha256": "cd550fc6f2ca5604675ae767802b5bd8d3073145e9a28ad03bd0858a5ffaedd4",
       "ocean_cells": 669792,
       "source_fields": {
         "u": {
@@ -250,8 +255,8 @@
     },
     {
       "time": "2026-06-11T12:00:00Z",
-      "file": "snapshot-2026-06-11.f16g",
-      "sha256": "1786292948c446b0cf53a8954068ea871f28c837cfa7a4e376aa5f12caddc986",
+      "file": "snapshot-2026-06-11.q12g",
+      "sha256": "5d941e56116ba86f8f8d79061105382a6d120a4617b31245faf309a5c3d1fa3b",
       "ocean_cells": 669785,
       "source_fields": {
         "u": {
@@ -271,8 +276,8 @@
     },
     {
       "time": "2026-06-12T12:00:00Z",
-      "file": "snapshot-2026-06-12.f16g",
-      "sha256": "02eb0f358ef331e8f7420f983b5430f9ccc20151e961e5b26eaece6aae00c8e7",
+      "file": "snapshot-2026-06-12.q12g",
+      "sha256": "2f559917904a209d299cb4ef76ad07f16de8586a6fa97d97dfd5cf4a68fddb9c",
       "ocean_cells": 669787,
       "source_fields": {
         "u": {
@@ -292,8 +297,8 @@
     },
     {
       "time": "2026-06-13T12:00:00Z",
-      "file": "snapshot-2026-06-13.f16g",
-      "sha256": "b6514db587bf0782e5ab7e55b6ed560bfe2b102c05da0665b4027a3fc0564a63",
+      "file": "snapshot-2026-06-13.q12g",
+      "sha256": "f97dc06e97dccae0ccb6abea65cbbcf6cc11f7fad3bc09342b2319b74386890d",
       "ocean_cells": 669776,
       "source_fields": {
         "u": {
@@ -313,8 +318,8 @@
     },
     {
       "time": "2026-06-14T12:00:00Z",
-      "file": "snapshot-2026-06-14.f16g",
-      "sha256": "e3fc84bfb1d713e7585161e5cd54e6706ba95f85b8cb915286063e00aeada5e5",
+      "file": "snapshot-2026-06-14.q12g",
+      "sha256": "34781639517be2c89d530276f7fc91bd77153a406d73a1be10874d1b2702703a",
       "ocean_cells": 669760,
       "source_fields": {
         "u": {
@@ -334,8 +339,8 @@
     },
     {
       "time": "2026-06-15T12:00:00Z",
-      "file": "snapshot-2026-06-15.f16g",
-      "sha256": "25e40e69784ed0cdaeae22b35b0ab874bd97c48591004b750b5009d0866250a8",
+      "file": "snapshot-2026-06-15.q12g",
+      "sha256": "664510ba833c70ced60d7a1a59738f151ed347e9cfb83a77bad3e42771dc5225",
       "ocean_cells": 669761,
       "source_fields": {
         "u": {
@@ -355,8 +360,8 @@
     },
     {
       "time": "2026-06-16T12:00:00Z",
-      "file": "snapshot-2026-06-16.f16g",
-      "sha256": "e4f44cfa29372050c0ee13e8571d341181fcab63e347faa801f4c433e5639e54",
+      "file": "snapshot-2026-06-16.q12g",
+      "sha256": "f372a8d282f0f134a1d381fde2a280d3922a88fc52241251295a7df9aa46c509",
       "ocean_cells": 669762,
       "source_fields": {
         "u": {
@@ -376,8 +381,8 @@
     },
     {
       "time": "2026-06-17T12:00:00Z",
-      "file": "snapshot-2026-06-17.f16g",
-      "sha256": "a52eaff69553737ab276dabffb233c1530e16151efb78db9d1bf8165872d6be8",
+      "file": "snapshot-2026-06-17.q12g",
+      "sha256": "c1792ea81bad391981ff00e2b263cb4dd1cedc393ec176db306038f0001818d1",
       "ocean_cells": 669751,
       "source_fields": {
         "u": {
@@ -397,8 +402,8 @@
     },
     {
       "time": "2026-06-18T12:00:00Z",
-      "file": "snapshot-2026-06-18.f16g",
-      "sha256": "c605b38e70f372d39f63129f6fd06b1b286a6e41ac80008316f82c7bd33e66ab",
+      "file": "snapshot-2026-06-18.q12g",
+      "sha256": "3e7ee6aa46f08f7abc4d55ec42a8eac1f8fb7e9abef95dc64f25c725d29f9a13",
       "ocean_cells": 669751,
       "source_fields": {
         "u": {
@@ -418,8 +423,8 @@
     },
     {
       "time": "2026-06-19T12:00:00Z",
-      "file": "snapshot-2026-06-19.f16g",
-      "sha256": "5080b2885d070bf18f7352c402ead6461298149d323d62dea614e7536f41e12b",
+      "file": "snapshot-2026-06-19.q12g",
+      "sha256": "d384b96be137ad1de3fa884233aabbd4efd0b261211768909e1c212fc70e98b2",
       "ocean_cells": 669758,
       "source_fields": {
         "u": {
@@ -439,8 +444,8 @@
     },
     {
       "time": "2026-06-20T12:00:00Z",
-      "file": "snapshot-2026-06-20.f16g",
-      "sha256": "4712d251fe4161fdc41ca1c183105e059f0eeaf21fca8f6eebcbcf4aa772554e",
+      "file": "snapshot-2026-06-20.q12g",
+      "sha256": "dfba8f8e0f9f7c96779ac130575ae0b6f156ffb629953625d1cb218e981f88e5",
       "ocean_cells": 669771,
       "source_fields": {
         "u": {
@@ -460,8 +465,8 @@
     },
     {
       "time": "2026-06-21T12:00:00Z",
-      "file": "snapshot-2026-06-21.f16g",
-      "sha256": "755989f35bf167a0bba711cdace120aa264b1edeec2fc19fdda27b23c5a58c63",
+      "file": "snapshot-2026-06-21.q12g",
+      "sha256": "1412f8b93883e33bd5d81045b0a4a8d59eb22a8cffa1dec72aba4973b73907af",
       "ocean_cells": 669777,
       "source_fields": {
         "u": {
@@ -481,8 +486,8 @@
     },
     {
       "time": "2026-06-22T12:00:00Z",
-      "file": "snapshot-2026-06-22.f16g",
-      "sha256": "83765a7f4b823c0fc4d8b91703c4dc34394d507c6fed269fbd3843422cc7af22",
+      "file": "snapshot-2026-06-22.q12g",
+      "sha256": "c2b0b4e252620371a4778bd0f72366d597e9a757617b6ed2ef14af2d11106bc6",
       "ocean_cells": 669773,
       "source_fields": {
         "u": {
@@ -502,8 +507,8 @@
     },
     {
       "time": "2026-06-23T12:00:00Z",
-      "file": "snapshot-2026-06-23.f16g",
-      "sha256": "c99e584366fb9b30d3ad537d5f38a8ec1e1de96a0ff97c79fc1784a1e91876c2",
+      "file": "snapshot-2026-06-23.q12g",
+      "sha256": "cc0c5d16aaef8db8fdcdb4c83e72f41ab14e0e8113ad4733aa6a1d65f86fbdc9",
       "ocean_cells": 669752,
       "source_fields": {
         "u": {
@@ -523,8 +528,8 @@
     },
     {
       "time": "2026-06-24T12:00:00Z",
-      "file": "snapshot-2026-06-24.f16g",
-      "sha256": "15cf4fe79ac504301d630a56e928539945b9c1429d2c54f2e3ebf0dd9cd209c2",
+      "file": "snapshot-2026-06-24.q12g",
+      "sha256": "3a11db12c25ad4d093e1f6a8dd93a5c7c6e4fa8aaf4f7ae328bd847b63c6f952",
       "ocean_cells": 669755,
       "source_fields": {
         "u": {
@@ -544,8 +549,8 @@
     },
     {
       "time": "2026-06-25T12:00:00Z",
-      "file": "snapshot-2026-06-25.f16g",
-      "sha256": "5b285209c056d615193dd3e21785bcefd79c2770ea2971909c64d54206780ddd",
+      "file": "snapshot-2026-06-25.q12g",
+      "sha256": "add4e4e5bdc8f6cd3027f90ac3e75b8cbde4676dbd04c93efb436fec741c43ec",
       "ocean_cells": 669759,
       "source_fields": {
         "u": {
@@ -565,8 +570,8 @@
     },
     {
       "time": "2026-06-26T12:00:00Z",
-      "file": "snapshot-2026-06-26.f16g",
-      "sha256": "358c6989765406f0dcc58a50a4f931859be6acb0d479bcbccacd0c7d7fca9f6d",
+      "file": "snapshot-2026-06-26.q12g",
+      "sha256": "c7214f30746ab9c8441b261b0646106a7cd98f365a78a2c99c6f43332bff66af",
       "ocean_cells": 669771,
       "source_fields": {
         "u": {
@@ -586,8 +591,8 @@
     },
     {
       "time": "2026-06-27T12:00:00Z",
-      "file": "snapshot-2026-06-27.f16g",
-      "sha256": "1c0273f438f6b6f23b7d8b1a54d4890170219ea14e17141905db920bd6a23aa4",
+      "file": "snapshot-2026-06-27.q12g",
+      "sha256": "48206ae7d7ff08fdf67b96947305c99c091128f131911901d5e24f03d010d88f",
       "ocean_cells": 669755,
       "source_fields": {
         "u": {
@@ -607,8 +612,8 @@
     },
     {
       "time": "2026-06-28T12:00:00Z",
-      "file": "snapshot-2026-06-28.f16g",
-      "sha256": "89283e3660a925140b6db0c8800e20d4b821c5d3950a476e98438853da526a3d",
+      "file": "snapshot-2026-06-28.q12g",
+      "sha256": "cef65c6eb88643bfb7558edbebe5c5d0c544a56b352e23864661e4610a47de01",
       "ocean_cells": 669772,
       "source_fields": {
         "u": {
@@ -628,8 +633,8 @@
     },
     {
       "time": "2026-06-29T12:00:00Z",
-      "file": "snapshot-2026-06-29.f16g",
-      "sha256": "3a6516d223d4c5af5820d2c5afdeec56e6110d2ed9d1c26c50a7bfb394747ea7",
+      "file": "snapshot-2026-06-29.q12g",
+      "sha256": "72eb472af264721f81e94b717e4396616f24862aa18cfa857d9c64b6e689c1b1",
       "ocean_cells": 669769,
       "source_fields": {
         "u": {
@@ -649,8 +654,8 @@
     },
     {
       "time": "2026-06-30T12:00:00Z",
-      "file": "snapshot-2026-06-30.f16g",
-      "sha256": "603011c04e3df9b754548e285ee6dba0f0a835e4fcebf978d3e53e862867fd3c",
+      "file": "snapshot-2026-06-30.q12g",
+      "sha256": "af6bbfae35d096032f62b3a28956ad5634b857dc13c5050f0b8a74e0f0a94675",
       "ocean_cells": 669766,
       "source_fields": {
         "u": {
@@ -670,8 +675,8 @@
     },
     {
       "time": "2026-07-01T12:00:00Z",
-      "file": "snapshot-2026-07-01.f16g",
-      "sha256": "f0d11902f065c57d3076915a2778f7ba9f07e4c85119a230e3a58796c8eaf20b",
+      "file": "snapshot-2026-07-01.q12g",
+      "sha256": "4702e5bfd4a39697213a4d92ba5d851a04a4387e5b4cb666522d63ae54fc0df7",
       "ocean_cells": 669764,
       "source_fields": {
         "u": {
@@ -691,8 +696,8 @@
     },
     {
       "time": "2026-07-02T12:00:00Z",
-      "file": "snapshot-2026-07-02.f16g",
-      "sha256": "c0240de652d31bd19f5c46fa136613b4f37071b0e64fd142e27696b2c21a40cb",
+      "file": "snapshot-2026-07-02.q12g",
+      "sha256": "268c997306d28f2da8a9c59c0049afb1b71c71593fd0e9add6066c35712c54d0",
       "ocean_cells": 669765,
       "source_fields": {
         "u": {
@@ -712,8 +717,8 @@
     },
     {
       "time": "2026-07-03T12:00:00Z",
-      "file": "snapshot-2026-07-03.f16g",
-      "sha256": "644c561ae67b2181961049c082b52e7b5c1b5e6abdf0e9b799d01a101db14f09",
+      "file": "snapshot-2026-07-03.q12g",
+      "sha256": "f1f70e551f32d8fd21dc4cd226432c5c6aaea4df59c2d4bb2bcf2e552122f29e",
       "ocean_cells": 669750,
       "source_fields": {
         "u": {
@@ -733,8 +738,8 @@
     },
     {
       "time": "2026-07-04T12:00:00Z",
-      "file": "snapshot-2026-07-04.f16g",
-      "sha256": "1e9b5adb436384d0c3b0a5ad024840f7936e5e8567e4db419610fc859247351c",
+      "file": "snapshot-2026-07-04.q12g",
+      "sha256": "2909ebd8cbc71ead4fe9657e3c3753889361d06a2bab732aa02abf7df846c90f",
       "ocean_cells": 669744,
       "source_fields": {
         "u": {
@@ -754,8 +759,8 @@
     },
     {
       "time": "2026-07-05T12:00:00Z",
-      "file": "snapshot-2026-07-05.f16g",
-      "sha256": "efcc74983d1c478549474278e6f9dd4e1f32f8d70520fb4cefaace93b1c2ee02",
+      "file": "snapshot-2026-07-05.q12g",
+      "sha256": "99a6de34c2c1e29cd964572b7399ac84a6b87a61cb3974e4ecae468f34f513ca",
       "ocean_cells": 669755,
       "source_fields": {
         "u": {
@@ -775,8 +780,8 @@
     },
     {
       "time": "2026-07-06T12:00:00Z",
-      "file": "snapshot-2026-07-06.f16g",
-      "sha256": "d51d79cb9cd7e8580a386a2054bd77fbf374ed2545c6c3df801c96aa4b561370",
+      "file": "snapshot-2026-07-06.q12g",
+      "sha256": "8d3f0c559f8621acffb9b8126dbff56580651896af563761237ddb99c1cee0ee",
       "ocean_cells": 669768,
       "source_fields": {
         "u": {
@@ -796,8 +801,8 @@
     },
     {
       "time": "2026-07-07T12:00:00Z",
-      "file": "snapshot-2026-07-07.f16g",
-      "sha256": "7d65cb2850a944218bb57ad27836fc6572e1ca26af2bf19be36db659cf9cb5ef",
+      "file": "snapshot-2026-07-07.q12g",
+      "sha256": "68099c93fa66d322dde6cc1978dca42a6f876eeeb5238690b61a1f9fe7ecec7c",
       "ocean_cells": 669752,
       "source_fields": {
         "u": {
@@ -817,8 +822,8 @@
     },
     {
       "time": "2026-07-08T12:00:00Z",
-      "file": "snapshot-2026-07-08.f16g",
-      "sha256": "23fb184ee82a76b2ac6a9e313f1aef14ead2ae10650aaf9c4e1b5c402593d8a4",
+      "file": "snapshot-2026-07-08.q12g",
+      "sha256": "6ff117b378f0430889806806fc4ee6453d7e6cb4b6bca9d3cc9b90392d4694fc",
       "ocean_cells": 669754,
       "source_fields": {
         "u": {
@@ -838,8 +843,8 @@
     },
     {
       "time": "2026-07-09T12:00:00Z",
-      "file": "snapshot-2026-07-09.f16g",
-      "sha256": "7494856aa2357df7688b0f91d6459b0b107bf6b0b095bc4cdc2fad906ca3358e",
+      "file": "snapshot-2026-07-09.q12g",
+      "sha256": "b4b403ac2d5a69db44b86a39a0edcc5bf7b3e13e3396810c0207eb0dce960360",
       "ocean_cells": 669762,
       "source_fields": {
         "u": {
@@ -859,8 +864,8 @@
     },
     {
       "time": "2026-07-10T12:00:00Z",
-      "file": "snapshot-2026-07-10.f16g",
-      "sha256": "9fbee2c33f99b757797a1c8fac86883df4010eecdeed898e0964ca2af4e7024b",
+      "file": "snapshot-2026-07-10.q12g",
+      "sha256": "762435d2b98a2cad8a5a4910df192761a21e00f28466590ce975af43544412ee",
       "ocean_cells": 669774,
       "source_fields": {
         "u": {
@@ -880,8 +885,8 @@
     },
     {
       "time": "2026-07-11T12:00:00Z",
-      "file": "snapshot-2026-07-11.f16g",
-      "sha256": "d147dac125a4300927ca7661d953c480ceef41f0112e231010b28406a3ed256f",
+      "file": "snapshot-2026-07-11.q12g",
+      "sha256": "800aad635dccfefba7e5d3c100a346599bdb00d4e129b2c5df151c4070d52d8e",
       "ocean_cells": 669792,
       "source_fields": {
         "u": {
@@ -901,8 +906,8 @@
     },
     {
       "time": "2026-07-12T12:00:00Z",
-      "file": "snapshot-2026-07-12.f16g",
-      "sha256": "79fdc691b515990ab67a88afc9b175a11efabb1d54948e3600533c399387beba",
+      "file": "snapshot-2026-07-12.q12g",
+      "sha256": "45445b0e2f237770f6f7be2d06354fe7097512febdcec570ae4522944f455aec",
       "ocean_cells": 669810,
       "source_fields": {
         "u": {
@@ -922,8 +927,8 @@
     },
     {
       "time": "2026-07-13T12:00:00Z",
-      "file": "snapshot-2026-07-13.f16g",
-      "sha256": "70695ce27f90204f323314d4a4f7c88369ef7157f2c78bd8b20d0333e2eedccf",
+      "file": "snapshot-2026-07-13.q12g",
+      "sha256": "aa1f793ad6017ae0e232aa1abcfaf067a8ae2709008d0728aa58b4421ec69bee",
       "ocean_cells": 669814,
       "source_fields": {
         "u": {
@@ -943,8 +948,8 @@
     },
     {
       "time": "2026-07-14T12:00:00Z",
-      "file": "snapshot-2026-07-14.f16g",
-      "sha256": "e3a3a41df2fc7810ae243be042299b06d242b1ad7a67d4cfd31a06151f4a2931",
+      "file": "snapshot-2026-07-14.q12g",
+      "sha256": "e97d0ec7eec053b261fcd8062acfa22bafa3898eb5f1b1977220a2cd2b2ca5e0",
       "ocean_cells": 669816,
       "source_fields": {
         "u": {
@@ -964,8 +969,8 @@
     },
     {
       "time": "2026-07-15T12:00:00Z",
-      "file": "snapshot-2026-07-15.f16g",
-      "sha256": "3bf1e425c3030f86610fca59134d5a9ce96f32dc760529bd7d5c2e61b4ae4d1e",
+      "file": "snapshot-2026-07-15.q12g",
+      "sha256": "73a247dad6ede0f84261996c63a67c314281c285026b23dd115fe7775e82e082",
       "ocean_cells": 669823,
       "source_fields": {
         "u": {
@@ -985,8 +990,8 @@
     },
     {
       "time": "2026-07-16T12:00:00Z",
-      "file": "snapshot-2026-07-16.f16g",
-      "sha256": "a45045ec2193183beba7a1a1900ec201c9d14c5bfa3d97d0b32f1d6773709d27",
+      "file": "snapshot-2026-07-16.q12g",
+      "sha256": "90a3ef36c417806e2ed7d8290eb61d52f54de74eb3d27a29d9a47d4456ed088a",
       "ocean_cells": 669811,
       "source_fields": {
         "u": {
@@ -1006,8 +1011,8 @@
     },
     {
       "time": "2026-07-17T12:00:00Z",
-      "file": "snapshot-2026-07-17.f16g",
-      "sha256": "39b2cfaa5586cb27aa1d93636d8b50b5260cebf04a7b8e801cfa5b8fe72f234d",
+      "file": "snapshot-2026-07-17.q12g",
+      "sha256": "21cb638d04416664239f330c1842c33f92f2a684c1578f89579f9b4e23c0b8ae",
       "ocean_cells": 669805,
       "source_fields": {
         "u": {
@@ -1027,8 +1032,8 @@
     },
     {
       "time": "2026-07-18T12:00:00Z",
-      "file": "snapshot-2026-07-18.f16g",
-      "sha256": "333520e3869fefe711dd03fd90502253e28571cc78e7424620e4fd445af1b880",
+      "file": "snapshot-2026-07-18.q12g",
+      "sha256": "5b381fa0d0986f9807beea76cc93e2c76ac5358b5f1fa57671c8b7b5c291dd92",
       "ocean_cells": 669790,
       "source_fields": {
         "u": {
@@ -1048,8 +1053,8 @@
     },
     {
       "time": "2026-07-19T12:00:00Z",
-      "file": "snapshot-2026-07-19.f16g",
-      "sha256": "981fbebb2e818252c0c5b99d7435d932dc8b658b7a9ca2c1f155b071e9ec1b21",
+      "file": "snapshot-2026-07-19.q12g",
+      "sha256": "62bcd8b4d9ff8c1de6457c9b1ff02d78e549409326de8e609aa812126b8c6c7d",
       "ocean_cells": 669805,
       "source_fields": {
         "u": {
@@ -1069,8 +1074,8 @@
     },
     {
       "time": "2026-07-20T12:00:00Z",
-      "file": "snapshot-2026-07-20.f16g",
-      "sha256": "281911a58567acd21d0ef0d6e8f7f665119739119d76859de62f721417966beb",
+      "file": "snapshot-2026-07-20.q12g",
+      "sha256": "a1ddb38b223cf43c3ec50db35c14b18253042e495aeb7de6bd1066a4e87fe416",
       "ocean_cells": 669809,
       "source_fields": {
         "u": {
@@ -1090,8 +1095,8 @@
     },
     {
       "time": "2026-07-21T12:00:00Z",
-      "file": "snapshot-2026-07-21.f16g",
-      "sha256": "eb9a7acd52bbdb97cfa76fe782b4dfbb322acf7347301639033121324677edd3",
+      "file": "snapshot-2026-07-21.q12g",
+      "sha256": "cc8d4789683963286a83910204162cb8ad754628da39eb0dd84e0ecd46f5999d",
       "ocean_cells": 669805,
       "source_fields": {
         "u": {
@@ -1111,8 +1116,8 @@
     },
     {
       "time": "2026-07-22T12:00:00Z",
-      "file": "snapshot-2026-07-22.f16g",
-      "sha256": "fdf89c30e73017133bd5a3a0dd60d7387d48f14646651543b46e4adde11e3a3d",
+      "file": "snapshot-2026-07-22.q12g",
+      "sha256": "a566341cd43bc25d82bafd3c0b5b62166c00d096d1262091d7c72877ba8c5058",
       "ocean_cells": 669793,
       "source_fields": {
         "u": {
@@ -1132,8 +1137,8 @@
     },
     {
       "time": "2026-07-23T12:00:00Z",
-      "file": "snapshot-2026-07-23.f16g",
-      "sha256": "efa26815fe78699e3ab18097090c0b555249f6a4c9693a50d8f1ae6824b27408",
+      "file": "snapshot-2026-07-23.q12g",
+      "sha256": "14ac0fd9809084b4ca222b4c0400a7220d2db3b20c60974f80f64c84d0e0f753",
       "ocean_cells": 669789,
       "source_fields": {
         "u": {
@@ -1153,8 +1158,8 @@
     },
     {
       "time": "2026-07-24T12:00:00Z",
-      "file": "snapshot-2026-07-24.f16g",
-      "sha256": "ec414a7d35bd0f817040aba26d7eebac8236be2d4290fef5b49aebbb5456b522",
+      "file": "snapshot-2026-07-24.q12g",
+      "sha256": "46da63213c49412ea43aea06ada6e34ed3347fd0476eaa6d9cfad5b0b5ac746c",
       "ocean_cells": 669774,
       "source_fields": {
         "u": {
@@ -1174,8 +1179,8 @@
     },
     {
       "time": "2026-07-25T12:00:00Z",
-      "file": "snapshot-2026-07-25.f16g",
-      "sha256": "c198697c09dc38419beb2e1d738ad2b850c150784e5ef6d9993f8e7189f052d7",
+      "file": "snapshot-2026-07-25.q12g",
+      "sha256": "ad47a96aa14599c8ff95b086db83c4becaf4b9212d6d4d60c5d181bae06f1f94",
       "ocean_cells": 669788,
       "source_fields": {
         "u": {
@@ -1195,8 +1200,8 @@
     },
     {
       "time": "2026-07-26T12:00:00Z",
-      "file": "snapshot-2026-07-26.f16g",
-      "sha256": "4d2c98ec454f4745c09ce569978670226981ba37d8281c04746845c49224bc75",
+      "file": "snapshot-2026-07-26.q12g",
+      "sha256": "70273bf572bf71f42c31b2fa9d0377db4aff43f83dc6a7cb403d498035cf7053",
       "ocean_cells": 669802,
       "source_fields": {
         "u": {
@@ -1216,8 +1221,8 @@
     },
     {
       "time": "2026-07-27T12:00:00Z",
-      "file": "snapshot-2026-07-27.f16g",
-      "sha256": "0395c370635f9f870a012a6a61b93b2dd25b3ca11af2b807c6e2fe4172c20568",
+      "file": "snapshot-2026-07-27.q12g",
+      "sha256": "8baf84f7c00410f48e33db021d041226a0eb7b3830efac58c5a5cdfb20659cd3",
       "ocean_cells": 669803,
       "source_fields": {
         "u": {
@@ -1237,8 +1242,8 @@
     },
     {
       "time": "2026-07-28T12:00:00Z",
-      "file": "snapshot-2026-07-28.f16g",
-      "sha256": "06fcd016f812ba118c9efdaa8b1c8b917356f9e2ae59c607be755b4714302721",
+      "file": "snapshot-2026-07-28.q12g",
+      "sha256": "611fbc7fd5c5d10d09339b396c67cf2352e368c0cd21edc0e4ef0266f5417772",
       "ocean_cells": 669817,
       "source_fields": {
         "u": {
@@ -1258,8 +1263,8 @@
     },
     {
       "time": "2026-07-29T12:00:00Z",
-      "file": "snapshot-2026-07-29.f16g",
-      "sha256": "cb0baec38520c6c80ea2a66560a3c6f61e83076267df03baed47a5be386f2cbf",
+      "file": "snapshot-2026-07-29.q12g",
+      "sha256": "d1083388b2826873ae1b8c6fbbda87f6e853fda8f0662e1f08f103f7c4375165",
       "ocean_cells": 669818,
       "source_fields": {
         "u": {
@@ -1279,8 +1284,8 @@
     },
     {
       "time": "2026-07-30T12:00:00Z",
-      "file": "snapshot-2026-07-30.f16g",
-      "sha256": "9b2d29718e427d5b816f015df0082a3003c5ca34e53758016c166ae6583127db",
+      "file": "snapshot-2026-07-30.q12g",
+      "sha256": "0d7703f466c177c6a38324dc860265d22fda6398c2a9241e3d675e2dbe2872db",
       "ocean_cells": 669825,
       "source_fields": {
         "u": {
@@ -1300,8 +1305,8 @@
     },
     {
       "time": "2026-07-31T12:00:00Z",
-      "file": "snapshot-2026-07-31.f16g",
-      "sha256": "d87cdbdf6706d7f7465e7e2330c45957034871584049082442e4bff609edad15",
+      "file": "snapshot-2026-07-31.q12g",
+      "sha256": "e1352cb772a970e258968cfabf0e9d91ed0f5102bdb132dab24b94fa5fba7f75",
       "ocean_cells": 669792,
       "source_fields": {
         "u": {
@@ -1321,8 +1326,8 @@
     },
     {
       "time": "2026-08-01T12:00:00Z",
-      "file": "snapshot-2026-08-01.f16g",
-      "sha256": "4c67c0451c1f6b3997cd3dac3d118f7f99603d2f6f1c6ccd43f2db2643abb662",
+      "file": "snapshot-2026-08-01.q12g",
+      "sha256": "8c0685c3f0ad01cd7882b9c243b0d77796721a9f89921983ab3b0a21cb6c6317",
       "ocean_cells": 669791,
       "source_fields": {
         "u": {
@@ -1342,8 +1347,8 @@
     },
     {
       "time": "2026-08-02T12:00:00Z",
-      "file": "snapshot-2026-08-02.f16g",
-      "sha256": "4cf56be7ef802d2bd0c16288930c7f8d60ed8c12dcfc6c8b7dd11d1afdfbb406",
+      "file": "snapshot-2026-08-02.q12g",
+      "sha256": "0859375db93bd07de0557154f4a6d48fcd6c9a6df7169c60654b915a630f4d09",
       "ocean_cells": 669785,
       "source_fields": {
         "u": {
@@ -1363,8 +1368,8 @@
     },
     {
       "time": "2026-08-03T12:00:00Z",
-      "file": "snapshot-2026-08-03.f16g",
-      "sha256": "0aa6b4b88980fe0778805a7f4bb9c7f4175f47d6f8638b82f70ac375fa7a751e",
+      "file": "snapshot-2026-08-03.q12g",
+      "sha256": "a6589d34107fca1ba08664426782b9b0bb34633c7fa9729a71403288a3cd4a5e",
       "ocean_cells": 669763,
       "source_fields": {
         "u": {
@@ -1384,8 +1389,8 @@
     },
     {
       "time": "2026-08-04T12:00:00Z",
-      "file": "snapshot-2026-08-04.f16g",
-      "sha256": "56f3771355709f46996bf12255e040023bde5b086dec95b944278b90ac6fe380",
+      "file": "snapshot-2026-08-04.q12g",
+      "sha256": "805c621fda5d0609255953ab252541a07e0a141cc3660ccdb12460127007ac59",
       "ocean_cells": 669757,
       "source_fields": {
         "u": {
@@ -1405,8 +1410,8 @@
     },
     {
       "time": "2026-08-05T12:00:00Z",
-      "file": "snapshot-2026-08-05.f16g",
-      "sha256": "63d4fa87382e5fe32668c00509adc9a9146f933fe04569ce67eab7ce2a5ea67e",
+      "file": "snapshot-2026-08-05.q12g",
+      "sha256": "324284f341ff80b80a21b4d9098f71ce3290f4ee2f3640d8182efec5a4cde776",
       "ocean_cells": 669754,
       "source_fields": {
         "u": {
@@ -1426,8 +1431,8 @@
     },
     {
       "time": "2026-08-06T12:00:00Z",
-      "file": "snapshot-2026-08-06.f16g",
-      "sha256": "47b21d638f585c89ff4f58d0d8433ea34ab0bbe440510dfe50ce4529b7bfd6ae",
+      "file": "snapshot-2026-08-06.q12g",
+      "sha256": "11fba8e8469500465d1391f0fe4564872eccc4699cfd8f672ea2ed25b6ee3b82",
       "ocean_cells": 669736,
       "source_fields": {
         "u": {
@@ -1447,8 +1452,8 @@
     },
     {
       "time": "2026-08-07T12:00:00Z",
-      "file": "snapshot-2026-08-07.f16g",
-      "sha256": "0be76f5b0c6dfee48b4cab66b63f899de901a76a708765613bc66a682dd9b61d",
+      "file": "snapshot-2026-08-07.q12g",
+      "sha256": "c476b84453f8a4776e2b81a8f0b3830b66bec87f333abf846dac4e7b6c98eba7",
       "ocean_cells": 669748,
       "source_fields": {
         "u": {
@@ -1468,8 +1473,8 @@
     },
     {
       "time": "2026-08-08T12:00:00Z",
-      "file": "snapshot-2026-08-08.f16g",
-      "sha256": "4efc9d054b3479600a57e26060e635baf72813eb59933ed04dc6917f7f92a92e",
+      "file": "snapshot-2026-08-08.q12g",
+      "sha256": "68b46704f8312843ae7911ad98e8e7d22371f430b59e6741e5ea646f6040da9d",
       "ocean_cells": 669770,
       "source_fields": {
         "u": {
@@ -1489,8 +1494,8 @@
     },
     {
       "time": "2026-08-09T12:00:00Z",
-      "file": "snapshot-2026-08-09.f16g",
-      "sha256": "b2e9919e745964b4ad36e9af2bf82804f9827831449b4a7ed234be2968c39a4d",
+      "file": "snapshot-2026-08-09.q12g",
+      "sha256": "66dee763a602eb513952c31bfaddab325d77e4976761bf5070cd5b239f27a1d8",
       "ocean_cells": 669759,
       "source_fields": {
         "u": {
@@ -1510,8 +1515,8 @@
     },
     {
       "time": "2026-08-10T12:00:00Z",
-      "file": "snapshot-2026-08-10.f16g",
-      "sha256": "0d22ed593ba9f97d93c73041528b8280b8b3b839e213d61492569715f1527480",
+      "file": "snapshot-2026-08-10.q12g",
+      "sha256": "148b7db0993583130c36520234b22aab93da26a37d3a72ff6294909a1cb7c406",
       "ocean_cells": 669782,
       "source_fields": {
         "u": {
@@ -1531,8 +1536,8 @@
     },
     {
       "time": "2026-08-11T12:00:00Z",
-      "file": "snapshot-2026-08-11.f16g",
-      "sha256": "93d9fe0100999a7f17ba4c149e758482b71b519ac0bcb258bf32e83ba5d8076a",
+      "file": "snapshot-2026-08-11.q12g",
+      "sha256": "7ed40fee733999b92393bcfd4a8ada2304b3816f707a76a6993d91e50dec0222",
       "ocean_cells": 669775,
       "source_fields": {
         "u": {
@@ -1552,8 +1557,8 @@
     },
     {
       "time": "2026-08-12T12:00:00Z",
-      "file": "snapshot-2026-08-12.f16g",
-      "sha256": "25e4dacafed8786031ef17f1b3c7b8b5c4b1743de984a6cd22ec2bfad737aa3f",
+      "file": "snapshot-2026-08-12.q12g",
+      "sha256": "3a8ffa1809ca4e987e719befd14ac20cc62469c94eace3903d213b5e82e2aa2d",
       "ocean_cells": 669760,
       "source_fields": {
         "u": {
@@ -1573,8 +1578,8 @@
     },
     {
       "time": "2026-08-13T12:00:00Z",
-      "file": "snapshot-2026-08-13.f16g",
-      "sha256": "a1cc44701de5996a24a1ecee92210d22da399e531ab897c844e67b1e63f3221a",
+      "file": "snapshot-2026-08-13.q12g",
+      "sha256": "6cc5f06591ca1c27e4abfa187d36a5dd73225346e85e17c37f8237a949c55bdd",
       "ocean_cells": 669765,
       "source_fields": {
         "u": {
@@ -1594,8 +1599,8 @@
     },
     {
       "time": "2026-08-14T12:00:00Z",
-      "file": "snapshot-2026-08-14.f16g",
-      "sha256": "36843afa124b5a38cce23074d01fb74d8447cee49ad6c00eb2928dbdff2d0c92",
+      "file": "snapshot-2026-08-14.q12g",
+      "sha256": "ec1a103833365771661e5cbd98462ee2115b2b7d6cc04679d660031043fcef75",
       "ocean_cells": 669757,
       "source_fields": {
         "u": {
@@ -1615,8 +1620,8 @@
     },
     {
       "time": "2026-08-15T12:00:00Z",
-      "file": "snapshot-2026-08-15.f16g",
-      "sha256": "6e947e21436b10f622356abdc59a20bd51c5a2ae8c45de2c70e69e4e60634d88",
+      "file": "snapshot-2026-08-15.q12g",
+      "sha256": "9300c7d35683a6f37254de84a21d4b87091a3a0e599a25f8e76888dfea5b82f4",
       "ocean_cells": 669757,
       "source_fields": {
         "u": {
@@ -1636,8 +1641,8 @@
     },
     {
       "time": "2026-08-16T12:00:00Z",
-      "file": "snapshot-2026-08-16.f16g",
-      "sha256": "51b55f19d805de2e56b7093a89f7e0904a1183a98649f4d657ee712b1d3e5ae6",
+      "file": "snapshot-2026-08-16.q12g",
+      "sha256": "a04fcf868036719feb7a994fc7b715176341e8a89424e551338781858adac6e9",
       "ocean_cells": 669766,
       "source_fields": {
         "u": {
@@ -1657,8 +1662,8 @@
     },
     {
       "time": "2026-08-17T12:00:00Z",
-      "file": "snapshot-2026-08-17.f16g",
-      "sha256": "7a204776f86cf2c9d5b43415d82a334a57813c22e17b24fc35bf527e4878ff34",
+      "file": "snapshot-2026-08-17.q12g",
+      "sha256": "427ce6a0085ee90dbd41e8f3c36d954a66b8e3fe7a4e185006ba3b17a2cdd8f6",
       "ocean_cells": 669769,
       "source_fields": {
         "u": {
@@ -1678,8 +1683,8 @@
     },
     {
       "time": "2026-08-18T12:00:00Z",
-      "file": "snapshot-2026-08-18.f16g",
-      "sha256": "970b6f94e7981a29d0e1e2c161e2410fd2480975fd78f8238f23110bd3585bf6",
+      "file": "snapshot-2026-08-18.q12g",
+      "sha256": "f8a5db451510f5e034cf9c7d2bfe8dd911ec1859d73c6c80de12ad0a10d36e7e",
       "ocean_cells": 669767,
       "source_fields": {
         "u": {
@@ -1699,8 +1704,8 @@
     },
     {
       "time": "2026-08-19T12:00:00Z",
-      "file": "snapshot-2026-08-19.f16g",
-      "sha256": "0dd7414b58de9ee22dc6e4b3382038bcd898118b504826e4a3815cbb5975419e",
+      "file": "snapshot-2026-08-19.q12g",
+      "sha256": "295f50024203e5723a1dedef20a3c4b4fdb63ab9eba67af73861792d1ae113a0",
       "ocean_cells": 669759,
       "source_fields": {
         "u": {
@@ -1720,8 +1725,8 @@
     },
     {
       "time": "2026-08-20T12:00:00Z",
-      "file": "snapshot-2026-08-20.f16g",
-      "sha256": "ed98fb617ceaaae7443fa7041e9866b3b828c4561d252153b4f4e9151dc3c9ca",
+      "file": "snapshot-2026-08-20.q12g",
+      "sha256": "327b23b185b0c805c6a5c727a12f9ec9377932cece36e5ef617ffade2ddbc453",
       "ocean_cells": 669767,
       "source_fields": {
         "u": {
@@ -1741,8 +1746,8 @@
     },
     {
       "time": "2026-08-21T12:00:00Z",
-      "file": "snapshot-2026-08-21.f16g",
-      "sha256": "c0e1be74370bba6ef0a735376cd030cdbdb760583ec51700a9db802a86c1150c",
+      "file": "snapshot-2026-08-21.q12g",
+      "sha256": "5623a381eee537ce64d750906fb916624dfabfeea023f572b19d9ff16064edfa",
       "ocean_cells": 669781,
       "source_fields": {
         "u": {
@@ -1762,8 +1767,8 @@
     },
     {
       "time": "2026-08-22T12:00:00Z",
-      "file": "snapshot-2026-08-22.f16g",
-      "sha256": "047f53b49301790dd326aa7d1f30e7f9dce1551cf1cbc83811f4d972188c1d38",
+      "file": "snapshot-2026-08-22.q12g",
+      "sha256": "ea0e4430e168bd3534fa4bcbe32d3472dc0b829edba6884b624fc8462bc0382f",
       "ocean_cells": 669776,
       "source_fields": {
         "u": {
@@ -1783,8 +1788,8 @@
     },
     {
       "time": "2026-08-23T12:00:00Z",
-      "file": "snapshot-2026-08-23.f16g",
-      "sha256": "544ac3596eb31145ee1d979745607f4c1d74e350a9841f56c60b9ccd72cdc1c9",
+      "file": "snapshot-2026-08-23.q12g",
+      "sha256": "42dda777fb325cc7b72898e99d433a82ab47a0726103a23f98b9ecbbb0f0de08",
       "ocean_cells": 669766,
       "source_fields": {
         "u": {
@@ -1804,8 +1809,8 @@
     },
     {
       "time": "2026-08-24T12:00:00Z",
-      "file": "snapshot-2026-08-24.f16g",
-      "sha256": "bc929f79267f61022de26a44ced37d48d066afeb14d274c5e9e2a6baaf3a4057",
+      "file": "snapshot-2026-08-24.q12g",
+      "sha256": "98d72cd960a8f78e4774e3770ce9d0cd2f5839efefa02694a6f2844b8ca3831b",
       "ocean_cells": 669760,
       "source_fields": {
         "u": {
@@ -1825,8 +1830,8 @@
     },
     {
       "time": "2026-08-25T12:00:00Z",
-      "file": "snapshot-2026-08-25.f16g",
-      "sha256": "866d99ba42b30a811003884fcf8e41d8bc637ee0656a342904b8b0d3f5b66a2b",
+      "file": "snapshot-2026-08-25.q12g",
+      "sha256": "85f10a619cf8148f10cbdc07c96e0204eca467ca1b6b34daa6e770b124e163c1",
       "ocean_cells": 669744,
       "source_fields": {
         "u": {
@@ -1846,8 +1851,8 @@
     },
     {
       "time": "2026-08-26T12:00:00Z",
-      "file": "snapshot-2026-08-26.f16g",
-      "sha256": "bd74a4a442ed2857600f03bb94f1ccbdab87c63791215b7c333a3603911be0b7",
+      "file": "snapshot-2026-08-26.q12g",
+      "sha256": "463b0ddd8e7cb2b6d740f75e7dccfd7043871a73c03d19c0fb7f946a33b71e13",
       "ocean_cells": 669761,
       "source_fields": {
         "u": {
@@ -1867,8 +1872,8 @@
     },
     {
       "time": "2026-08-27T12:00:00Z",
-      "file": "snapshot-2026-08-27.f16g",
-      "sha256": "de561add99fc04d4157d1778ea6060e959f47e834ceefdcbc0197bb2ebf52351",
+      "file": "snapshot-2026-08-27.q12g",
+      "sha256": "669cb53d9883bf900e99089daec2568ded4329c2dad86a8b9d44dc946518d9e0",
       "ocean_cells": 669759,
       "source_fields": {
         "u": {
@@ -1888,8 +1893,8 @@
     },
     {
       "time": "2026-08-28T12:00:00Z",
-      "file": "snapshot-2026-08-28.f16g",
-      "sha256": "8f03f64574bad666626de6b0278d40971568d8f0395b8d466dbd59811c11d1a1",
+      "file": "snapshot-2026-08-28.q12g",
+      "sha256": "08920029cf0af30e9e174e0ed5bfa1bf45778209c6ae28648f279b22a47ca57d",
       "ocean_cells": 669741,
       "source_fields": {
         "u": {
@@ -1909,8 +1914,8 @@
     },
     {
       "time": "2026-08-29T12:00:00Z",
-      "file": "snapshot-2026-08-29.f16g",
-      "sha256": "769849f2bf44e7c93d41aa8f942bce79a5dc1f8de61a33207d1655df1a7caa06",
+      "file": "snapshot-2026-08-29.q12g",
+      "sha256": "6b8b5e6ffde6a760a9e60fe045eb99cb34c8d5072c5ef287625403785bfc507c",
       "ocean_cells": 669738,
       "source_fields": {
         "u": {
@@ -1930,8 +1935,8 @@
     },
     {
       "time": "2026-08-30T12:00:00Z",
-      "file": "snapshot-2026-08-30.f16g",
-      "sha256": "e44595073f4fc726ea97ae8e5dde35149e8eb7cc26586bc7aae766dcfa776e89",
+      "file": "snapshot-2026-08-30.q12g",
+      "sha256": "8daf255ab01ae59694dbfd5270fe6419328f9bd7349601c869c25bd57674dc4a",
       "ocean_cells": 669734,
       "source_fields": {
         "u": {
@@ -1951,8 +1956,8 @@
     },
     {
       "time": "2026-08-31T12:00:00Z",
-      "file": "snapshot-2026-08-31.f16g",
-      "sha256": "8b874fd66a19701f3bcb7fb433424cb0991a094c697123f3dd4f76cb0008fd8f",
+      "file": "snapshot-2026-08-31.q12g",
+      "sha256": "37db903b3cb90629fd261c6c2c6f1a4cca17922ecf1be538c47c9799c5478f48",
       "ocean_cells": 669727,
       "source_fields": {
         "u": {
@@ -1972,8 +1977,8 @@
     },
     {
       "time": "2026-09-01T12:00:00Z",
-      "file": "snapshot-2026-09-01.f16g",
-      "sha256": "a029f09c46ecdb6b5d2d7b3996ce6f05a9f3774cda89a588afd125f2e3834194",
+      "file": "snapshot-2026-09-01.q12g",
+      "sha256": "54ce7fbb896a3a83cf881a232fe45dccebf051ac45e12bb1d58b913977bc664a",
       "ocean_cells": 669735,
       "source_fields": {
         "u": {
@@ -1993,8 +1998,8 @@
     },
     {
       "time": "2026-09-02T12:00:00Z",
-      "file": "snapshot-2026-09-02.f16g",
-      "sha256": "66ad99b596f403275c3a98e860fb9586445bbf48220357436b0aa25b7ca5f74b",
+      "file": "snapshot-2026-09-02.q12g",
+      "sha256": "6e4712b5757c17ea31fb9370f975f2f24beffe801094a008a5ac104d22e9a443",
       "ocean_cells": 669743,
       "source_fields": {
         "u": {
@@ -2014,8 +2019,8 @@
     },
     {
       "time": "2026-09-03T12:00:00Z",
-      "file": "snapshot-2026-09-03.f16g",
-      "sha256": "d9a2bc819645f11457f22d1e5927e35bbcf15ea151acc60a1ec506424d9500a0",
+      "file": "snapshot-2026-09-03.q12g",
+      "sha256": "52ebed0a59d985d50ae3e372d1c0afb0e6b5d1074e49c4b277323cc7b7fa9dbe",
       "ocean_cells": 669749,
       "source_fields": {
         "u": {
@@ -2035,8 +2040,8 @@
     },
     {
       "time": "2026-09-04T12:00:00Z",
-      "file": "snapshot-2026-09-04.f16g",
-      "sha256": "f70e4af734912d185a8dac042a46b4118401e4554babc7ee3a30e21b98b677ab",
+      "file": "snapshot-2026-09-04.q12g",
+      "sha256": "f830f4ea5bb5ab1ef5ba64530cc0d5360ed102755a15f2d0e653869e3e8cf626",
       "ocean_cells": 669736,
       "source_fields": {
         "u": {
@@ -2056,8 +2061,8 @@
     },
     {
       "time": "2026-09-05T12:00:00Z",
-      "file": "snapshot-2026-09-05.f16g",
-      "sha256": "b6e91021a08465ff88c1d715b0835b831c40871f9166df9778213393ea3696bb",
+      "file": "snapshot-2026-09-05.q12g",
+      "sha256": "8ec55e92333f2534f7a94135538eecdbc7a746ddc09ef84d8663c51ad1f2dfd4",
       "ocean_cells": 669751,
       "source_fields": {
         "u": {
@@ -2077,8 +2082,8 @@
     },
     {
       "time": "2026-09-06T12:00:00Z",
-      "file": "snapshot-2026-09-06.f16g",
-      "sha256": "d5e8b3a9ec141ee84c2544f5a649f2a30d7cbf185b7e72ac84f475270f628a2f",
+      "file": "snapshot-2026-09-06.q12g",
+      "sha256": "784763dbdbc749806da4aa8fe7c5cb58a1e09e29086dee2a911759befba0a957",
       "ocean_cells": 669752,
       "source_fields": {
         "u": {
@@ -2098,8 +2103,8 @@
     },
     {
       "time": "2026-09-07T12:00:00Z",
-      "file": "snapshot-2026-09-07.f16g",
-      "sha256": "78720c6e1a8c77aa53a844abbe2a7bb40b54f87484e9a4b355fe601ad8051391",
+      "file": "snapshot-2026-09-07.q12g",
+      "sha256": "ac27ac3e62cf5f1cc1647a162a5041870b40b8a3cc421b13b9f3d6959370f6c9",
       "ocean_cells": 669754,
       "source_fields": {
         "u": {
@@ -2119,8 +2124,8 @@
     },
     {
       "time": "2026-09-08T12:00:00Z",
-      "file": "snapshot-2026-09-08.f16g",
-      "sha256": "2506dff738697bedab15f085ba7362433b5dff5a8813af1e51ecdcaa6a72f130",
+      "file": "snapshot-2026-09-08.q12g",
+      "sha256": "4384010380369893cb22699db7479aa25a6d175743888154c659b8584cd50d68",
       "ocean_cells": 669739,
       "source_fields": {
         "u": {
@@ -2140,8 +2145,8 @@
     },
     {
       "time": "2026-09-09T12:00:00Z",
-      "file": "snapshot-2026-09-09.f16g",
-      "sha256": "e0d64e0b70a47084d9097ceb812759689da8cfb301c74314c83637d34b3482d7",
+      "file": "snapshot-2026-09-09.q12g",
+      "sha256": "1e2bbbec587e8a9e84bbf26b4f174aa7a4b20d17463ba40235cd2ffad672de0a",
       "ocean_cells": 669755,
       "source_fields": {
         "u": {
@@ -2161,8 +2166,8 @@
     },
     {
       "time": "2026-09-10T12:00:00Z",
-      "file": "snapshot-2026-09-10.f16g",
-      "sha256": "f56f6e9fbe4132b9d0d88d812dd31ebd390e49642439570b85e5a038136f24f6",
+      "file": "snapshot-2026-09-10.q12g",
+      "sha256": "a5787f5651638dbcc3a21294747b3fb33932dec01ade41de18d0fe8ce2708bac",
       "ocean_cells": 669733,
       "source_fields": {
         "u": {
@@ -2182,8 +2187,8 @@
     },
     {
       "time": "2026-09-11T12:00:00Z",
-      "file": "snapshot-2026-09-11.f16g",
-      "sha256": "7ed52688aa3fad18d742b86c90123b8253b5eef7e60a890f2132bf8f3b723a97",
+      "file": "snapshot-2026-09-11.q12g",
+      "sha256": "9f1ae71b6db62c5ec1ce6334b6ed0415924a8b68e01853233ccc0565fcde1568",
       "ocean_cells": 669718,
       "source_fields": {
         "u": {
@@ -2203,8 +2208,8 @@
     },
     {
       "time": "2026-09-12T12:00:00Z",
-      "file": "snapshot-2026-09-12.f16g",
-      "sha256": "5114241fb42372a38b12d476a752ec6397de2bf20d8a40d9407afa18cbe0a0c8",
+      "file": "snapshot-2026-09-12.q12g",
+      "sha256": "12ec6b2a5e89ba95364b705d557714ffea6765c7fbd24c22760517d537616aa8",
       "ocean_cells": 669717,
       "source_fields": {
         "u": {
@@ -2224,8 +2229,8 @@
     },
     {
       "time": "2026-09-13T12:00:00Z",
-      "file": "snapshot-2026-09-13.f16g",
-      "sha256": "f6132f665baaf5c373f3a9a42c4fa223d8e1e74929dc2523c9c36ed89d9de0d5",
+      "file": "snapshot-2026-09-13.q12g",
+      "sha256": "f192dda0f80631c3014093ea3cd69c311797b22e415d52359a9be442aa83bcf8",
       "ocean_cells": 669708,
       "source_fields": {
         "u": {
@@ -2245,8 +2250,8 @@
     },
     {
       "time": "2026-09-14T12:00:00Z",
-      "file": "snapshot-2026-09-14.f16g",
-      "sha256": "3c3e178661e6d90950086dd3b6ef75ea83cfc0967d6c3a508fa1de89d9e337f5",
+      "file": "snapshot-2026-09-14.q12g",
+      "sha256": "7d9621691bfa2ae6ee37d2d3f947ffb9f914cd22a71925b61749dead286b8b96",
       "ocean_cells": 669718,
       "source_fields": {
         "u": {
@@ -2266,8 +2271,8 @@
     },
     {
       "time": "2026-09-15T12:00:00Z",
-      "file": "snapshot-2026-09-15.f16g",
-      "sha256": "d0350b6e13b52e08951af57d363f193f25d60f99b8738955c089f28a5820042f",
+      "file": "snapshot-2026-09-15.q12g",
+      "sha256": "7399e6f6b39548a8efa8d80634c836c0e695c929893aab74ad086857e62a7d4b",
       "ocean_cells": 669729,
       "source_fields": {
         "u": {
@@ -2287,8 +2292,8 @@
     },
     {
       "time": "2026-09-16T12:00:00Z",
-      "file": "snapshot-2026-09-16.f16g",
-      "sha256": "0bc5ac86df97c41cc92567572e80242b530f0b51ca064f6d7bc3a343a32c8e9e",
+      "file": "snapshot-2026-09-16.q12g",
+      "sha256": "2422cc996d22f2e67526a436eb548f7d24e651bf17f6ca227cd4a407d1180f11",
       "ocean_cells": 669719,
       "source_fields": {
         "u": {
@@ -2308,8 +2313,8 @@
     },
     {
       "time": "2026-09-17T12:00:00Z",
-      "file": "snapshot-2026-09-17.f16g",
-      "sha256": "29e03665479581e228099c5a64c623104a690fdc7851344f453c0c7a29427de7",
+      "file": "snapshot-2026-09-17.q12g",
+      "sha256": "3828851e3692530d236f23873b0fe73fc686ef3eb058a9434bba1aec61400047",
       "ocean_cells": 669718,
       "source_fields": {
         "u": {
@@ -2329,8 +2334,8 @@
     },
     {
       "time": "2026-09-18T12:00:00Z",
-      "file": "snapshot-2026-09-18.f16g",
-      "sha256": "5f9238b21c5bbf8ab1472d531d0abf6bd344f4b7b26b7cd9f4d8300fb3eb8afb",
+      "file": "snapshot-2026-09-18.q12g",
+      "sha256": "edbce8552427e4a9d92df82eb946be4ff43cb847ea154b00eec6788f34c77ba5",
       "ocean_cells": 669760,
       "source_fields": {
         "u": {
@@ -2350,8 +2355,8 @@
     },
     {
       "time": "2026-09-19T12:00:00Z",
-      "file": "snapshot-2026-09-19.f16g",
-      "sha256": "d5e22f7da11641fc6fce6112158add03212631c552fcd34d6f90891cadea7f8d",
+      "file": "snapshot-2026-09-19.q12g",
+      "sha256": "b5f27ff9d78b45aa3775880f6cb7554e15328508dfdbc2080c80afdb8428316b",
       "ocean_cells": 669791,
       "source_fields": {
         "u": {
@@ -2371,8 +2376,8 @@
     },
     {
       "time": "2026-09-20T12:00:00Z",
-      "file": "snapshot-2026-09-20.f16g",
-      "sha256": "b6cc8ca5c581c0b661d87541532ad51a941ff40e3a739074e0aca197cf141b29",
+      "file": "snapshot-2026-09-20.q12g",
+      "sha256": "068c44d8f97e6a89e488b0409d65f37abea90cb571a35b6d58fbfeaa2f7e6dad",
       "ocean_cells": 669796,
       "source_fields": {
         "u": {
@@ -2392,8 +2397,8 @@
     },
     {
       "time": "2026-09-21T12:00:00Z",
-      "file": "snapshot-2026-09-21.f16g",
-      "sha256": "e0e6c8ba25e9ad51bf1912a93187809e97d157d7f6e866a2d0a5c3f701bbc0cb",
+      "file": "snapshot-2026-09-21.q12g",
+      "sha256": "c30296ebc1d0308e9aa30837883d1876597701d6b74f71f6a9b185cc6e28fbc9",
       "ocean_cells": 669806,
       "source_fields": {
         "u": {
@@ -2413,8 +2418,8 @@
     },
     {
       "time": "2026-09-22T12:00:00Z",
-      "file": "snapshot-2026-09-22.f16g",
-      "sha256": "08e621e4ad773a6be678308d598100d86380d646ee5556ed231055d2dd206a52",
+      "file": "snapshot-2026-09-22.q12g",
+      "sha256": "bcdf52da88c31f3a1bb71a5dc724552009bbe7a00e61d7e826f705a817bd9d88",
       "ocean_cells": 669804,
       "source_fields": {
         "u": {
@@ -2434,8 +2439,8 @@
     },
     {
       "time": "2026-09-23T12:00:00Z",
-      "file": "snapshot-2026-09-23.f16g",
-      "sha256": "883d35698a098459b75facb195b61bcb0b1418ff79dd81c9573043364533de04",
+      "file": "snapshot-2026-09-23.q12g",
+      "sha256": "ccdae8c3e47877a6b9be0a786a6b6ba7fb969bfa78c051b5ee7a5314a343cbd8",
       "ocean_cells": 669799,
       "source_fields": {
         "u": {
@@ -2455,8 +2460,8 @@
     },
     {
       "time": "2026-09-24T12:00:00Z",
-      "file": "snapshot-2026-09-24.f16g",
-      "sha256": "79ea7cd60cb58b1c89049d11a6d56f5fa212973a529a2a9a45bf406b70b2f385",
+      "file": "snapshot-2026-09-24.q12g",
+      "sha256": "e60ed4f11a8c4b7ebd1c6a8cbb589158dd8524710c7e5384a5539bd75d7d292b",
       "ocean_cells": 669806,
       "source_fields": {
         "u": {
@@ -2476,8 +2481,8 @@
     },
     {
       "time": "2026-09-25T12:00:00Z",
-      "file": "snapshot-2026-09-25.f16g",
-      "sha256": "e98e7f34785a3dccff82401aecf963f58c9d36f27671fba75c9ee6db8fa1092f",
+      "file": "snapshot-2026-09-25.q12g",
+      "sha256": "3ad8ca8f867948cac143c515f04c148bc94761a50d621272bd0e84d39e9f106e",
       "ocean_cells": 669800,
       "source_fields": {
         "u": {
@@ -2497,8 +2502,8 @@
     },
     {
       "time": "2026-09-26T12:00:00Z",
-      "file": "snapshot-2026-09-26.f16g",
-      "sha256": "e333bcec28e072b134c35eb3397624a37b66a18b8bdce6bda54baafa5dcbd89c",
+      "file": "snapshot-2026-09-26.q12g",
+      "sha256": "30828cb905da611140afafb7e51184789822c66da8529ec5ff2685901edf751c",
       "ocean_cells": 669810,
       "source_fields": {
         "u": {
@@ -2518,8 +2523,8 @@
     },
     {
       "time": "2026-09-27T12:00:00Z",
-      "file": "snapshot-2026-09-27.f16g",
-      "sha256": "e4b253ad0edebe01064ee06d18fd1edec4ed9a1ec152d259d03eceef5b7e7859",
+      "file": "snapshot-2026-09-27.q12g",
+      "sha256": "2668140c33cfb1fe2b69cc6834b48d34b6438ef67b231f4d1b1e34ac105f0c32",
       "ocean_cells": 669800,
       "source_fields": {
         "u": {
@@ -2539,8 +2544,8 @@
     },
     {
       "time": "2026-09-28T12:00:00Z",
-      "file": "snapshot-2026-09-28.f16g",
-      "sha256": "25ddfe7d40c974fa182781b6cc43f054202c23ad3060476a606f4cd943dcf35b",
+      "file": "snapshot-2026-09-28.q12g",
+      "sha256": "2af947efeb9835162efa0a2f0b884f085a30397bd4f12ded3c675c5263c3cce9",
       "ocean_cells": 669773,
       "source_fields": {
         "u": {
@@ -2560,8 +2565,8 @@
     },
     {
       "time": "2026-09-29T12:00:00Z",
-      "file": "snapshot-2026-09-29.f16g",
-      "sha256": "b16a9b49ebe6cb4a7653e07499c046deab8e6af12d8acf0f7455d225aa89d619",
+      "file": "snapshot-2026-09-29.q12g",
+      "sha256": "4945ab23fb0fb333b9501aa45f5554e2020283adaa4236b9c7f49db6ee862062",
       "ocean_cells": 669767,
       "source_fields": {
         "u": {

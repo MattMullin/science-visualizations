@@ -322,7 +322,7 @@ export class OceanScene {
     this.sphere.material=this.surfaceMaterial;
     if(this.tick===0)for(let i=0;i<HISTORY_SEGMENTS;i++)this.step(this.options.trailHours?this.options.trailHours*3600/HISTORY_SEGMENTS:21600);
     if(this.pendingStepSeconds>0){this.step(this.pendingStepSeconds);this.pendingStepSeconds=0;}
-    for(let next=b+1;next<=b+2&&next<this.manifest.snapshots.length;next++){
+    for(let next=b+1;next<=b+4&&next<this.manifest.snapshots.length;next++){
       this.cache.get(next).catch(()=>{});
     }
   }
