@@ -225,7 +225,7 @@ export class OceanScene {
       vertexShader:surfaceVertex,fragmentShader:surfaceFragment});
     this.paceMaterial=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{map0:{value:null},map1:{value:null},blend:{value:0},opacity:{value:0}},
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:'uniform sampler2D map0;uniform sampler2D map1;uniform float blend;uniform float opacity;varying vec2 vUv;void main(){vec2 q=vec2(mod(vUv.x+.25,1.),vUv.y);vec4 a=texture2D(map0,q),b=texture2D(map1,q);gl_FragColor=vec4(mix(a.rgb,b.rgb,blend),mix(a.a,b.a,blend)*opacity);\n#include <colorspace_fragment>\n}' });
+      fragmentShader:'uniform sampler2D map0;uniform sampler2D map1;uniform float blend;uniform float opacity;varying vec2 vUv;void main(){vec2 q=vec2(mod(vUv.x+.25,1.),vUv.y);vec4 a=texture2D(map0,q),b=texture2D(map1,q);float wa=(1.-blend)*a.a,wb=blend*b.a,total=wa+wb;vec3 color=total>0.?((a.rgb*wa+b.rgb*wb)/total):vec3(0.);gl_FragColor=vec4(color,total*opacity);\n#include <colorspace_fragment>\n}' });
     this.paceSphere=new THREE.Mesh(new THREE.SphereGeometry(R+.007,128,96),this.paceMaterial);this.paceSphere.visible=false;this.paceSphere.renderOrder=1;this.globe.add(this.paceSphere);
     this.paceNative.visible=false;this.globe.add(this.paceNative);
     for(let row=0;row<2;row++)for(let col=0;col<4;col++){
@@ -278,6 +278,7 @@ export class OceanScene {
     this.paceSphere.visible=opacity>0&&!this.paceNative.visible;
   }
   setPaceTransition(start:number,end:number){this.paceBlendWindow=[start,end];this.updatePaceTransition()}
+  getPaceBlend(){return this.paceMaterial.uniforms.blend.value as number}
   private updatePaceTransition(){if(!this.paceBlendWindow)return;const [start,end]=this.paceBlendWindow;
     const x=Math.max(0,Math.min(1,(this.simClock-start)/(end-start)));this.paceMaterial.uniforms.blend.value=x*x*(3-2*x);}
   setPaceOpacity(opacity:number){this.paceMaterial.uniforms.opacity.value=opacity;
