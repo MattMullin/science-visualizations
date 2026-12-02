@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ocean in Motion · Methods</title>
+  <style>html{font:16px/1.65 system-ui,sans-serif;color:#e8f5f7;background:#071923}body{max-width:760px;margin:0 auto;padding:40px 22px 80px}h1,h2{line-height:1.2;letter-spacing:-.03em}h1{font-size:2.5rem}h2{margin-top:2rem}a{color:#93e6ee}code{color:#a9edf1}li{margin:.5rem 0}.small{color:#aac4ca}</style>
+</head>
+<body>
+  <p class="small">OCEAN IN MOTION · PROCESSING NOTES</p>
+  <h1>Methods and provenance</h1>
+  <p>NASA Cinema uses NASA Scientific Visualization Studio's rendered Perpetual Ocean 2 movies. Data Explorer is a separate particle visualization calculated from the selected ECCO2 or OSCAR numeric velocity field. The modes and current datasets have distinct sources and periods.</p>
+
+  <h2>Source and selection</h2>
+  <p>Data Explorer uses the public <a href="https://data.nas.nasa.gov/ecco/cs_510/">NASA NAS ECCO2 Cube92 quarter-degree archive</a>. Its <a href="https://data.nas.nasa.gov/ecco/cs_510/readme.txt">readme</a> documents 1440×720 latitude/longitude output, already rotated geographic UVEL/VVEL in m/s, THETA in °C, 50 levels, and 3-day mean 3D files. The prepared global series contains 85 available source times spanning July 24, 2007 through July 24, 2008. It has 29 missing intervals, listed in the manifest. Only the top layer centered at 5 m was extracted.</p>
+  <p>The recent-current choice uses <a href="https://podaac.jpl.nasa.gov/dataset/oscar_l4_oc_nrt_v2.0">OSCAR v2 near-real-time currents</a>, distributed by NASA PO.DAAC. Its daily total u and v cover the global ocean on a native 0.25° grid and represent the average mixed-layer current over the top 30 m. The selected manifest records the actual dates and grid. OSCAR is NASA funded and NASA hosted; its source metadata cites Copernicus altimetry and winds among its inputs. This choice does not require Copernicus Marine login.</p>
+
+  <h2>Preparation</h2>
+  <ol>
+    <li>List matching UVEL, VVEL, and THETA granules from the NAS archive.</li>
+    <li>Read NetCDF headers and only the top velocity and temperature slabs via HTTP byte ranges.</li>
+    <li>Verify source times, geographic orientation, coordinates, units, depth, and missing values.</li>
+    <li>Write a masked float32 quarter-degree grid and pack the native 1440×720 values as little-endian float16 gzip, without spatial resampling.</li>
+    <li>Draw the live current backdrop at screen resolution from the interpolated numeric U/V and temperature fields. Velocity-aligned fine texture is illustrative visual ink; it does not add measured detail. No prerendered current image is loaded.</li>
+    <li>Load the separate <a href="https://svs.gsfc.nasa.gov/4439/">NASA SVS Blue Marble 8192×4096 land layer</a>, preserving its transparent ocean. Devices with less texture memory use a 4096×2048 version. A <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/">Natural Earth 1:10m</a> flat coastline remains as a fallback.</li>
+  </ol>
+  <p>The <a href="data/manifest.json">prepared manifest</a> records file names, source granules, actual timestamps, grid, depth, encoding, and SHA-256 checksums. The repository's <code>engines/ocean-currents/pipeline/</code> and <code>engines/ocean-in-motion/pipeline/</code> scripts reproduce the process.</p>
+
+  <h2>Particle model</h2>
+  <p>The WebGL2 particle pass bilinearly interpolates velocities in space and time between available source dates. ECCO2 has 29 listed missing intervals; the interface labels them while the timeline remains continuous. OSCAR's staged window has consecutive daily fields. No additional observations are claimed. The scene can loop the available dates. It uses midpoint RK2 integration, converting m/s into geographic degrees with latitude-dependent longitude scale. Longitude wraps globally. Invalid ocean cells stop a path. A new seed starts without a connecting segment. Seeking a date resets particles and their histories. The 12-, 24-, and 48-hour trail options sample 24 segments at fixed simulated intervals; color and particle density do not modify velocity. The horizontal current represents 5 m for ECCO2 and a top-30-m mixed-layer mean for OSCAR, with no invented vertical component.</p>
+
+  <h2>PACE AVW overlay</h2>
+  <p>The PACE layer reads numeric apparent visible wavelength (AVW) from NASA OCI Level-3 mapped 8-day composites. Its 118 periods run from March 2024 to September 2026. The Observed choice keeps the source values and gaps. Reconstructed is a separate visualization estimate: four trailing composites are combined, and unsupported cells in that window are filled using the linked Living Ocean project's documented PACE-based reconstruction. It is not a NASA Level-4 product. The fixed display palette clips to 450–500 nm; clicking a location reports the unclipped AVW value and source category.</p>
+  <p>The animated PACE overlay uses a 1024×512 numeric atlas. Its paused 4 km detail loads eight tiles from NASA's 8640×4320 mapped grid, preserving original values where observed; reconstructed tiles flag estimated cells. The native tiles are served from the adjacent Living Ocean archive in local development or a configured native tile host in production. PACE color never changes particle velocity.</p>
+  <p>With OSCAR selected, its current date selects the PACE 8-day composite whose start and end contain that date. Both layers use the current timeline. The staged 121 OSCAR dates all have a corresponding PACE period. ECCO2 predates PACE, so its PACE overlay is unavailable. Ocean color is not used as a velocity measurement or model forcing.</p>
+
+  <h2>Limits and validation</h2>
+  <p>NASA's film uses 2021–2023 ECCO2 output and 3D paths. The public quarter-degree archive used here ends in 2019; the exact film input files and geographic bounds for picker movies are unavailable in that archive. The two modes are labeled separately. Numeric checks cover masks, packed values, actual time variation, and a velocity-to-distance conversion. Browser checks cover video range seeking, globe alignment, date seeking, mobile controls, still export, and WebM capture. Browser clip capture depends on device support and media origin.</p>
+  <p class="small">Media and land basemap: NASA's Scientific Visualization Studio, Blue Marble land layer. Current data: ECCO Consortium, ECCO2 Cube92, from NASA NAS; Earth &amp; Space Research, OSCAR v2, from NASA PO.DAAC. Fallback shoreline: Natural Earth public domain land polygons. Viewer and particle renderer: this project.</p>
+</body>
+</html>

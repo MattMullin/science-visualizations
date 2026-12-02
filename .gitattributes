@@ -1,9 +1,7 @@
-*.geojson binary
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.json text eol=lf
-*.py text eol=lf
-*.md text eol=lf
-*.html text eol=lf
-*.yml text eol=lf
+* text=auto
+*.bin -text
+*.f16g -text
+*.jpg -text
+*.mp4 -text
+*.png -text
+*.webp -text

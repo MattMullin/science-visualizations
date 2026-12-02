@@ -1,0 +1,1206 @@
+{
+  "kind": "pace_avw_reconstruction",
+  "source_manifest": "/data/manifest.json",
+  "source_fingerprint": "3bbb029593868ebeca100f25da703db0f7b1c62603ecc68bf04b98e6a0a04e5a",
+  "created_utc": "2026-11-24T03:05:47.162574+00:00",
+  "method": "Four native 8-day AVW composites in a trailing window; rank-8 iterative low-rank space-time completion on a 256x128 grid; bilinear upscale plus locally smoothed AVW residual; observed window values held fixed.",
+  "caveat": "Derived visualization estimate, not a NASA Level-4 product or the NASA SVS 30-day average. No color is assigned to ocean cells with no PACE AVW in the entire source record.",
+  "provenance_encoding": "uint8: 0 land or no PACE support, 1 observed in trailing window, 2 reconstructed from PACE",
+  "units": "nm",
+  "scale": 10,
+  "grid": {
+    "width": 1024,
+    "height": 512,
+    "bbox": [
+      -180,
+      -90,
+      180,
+      90
+    ],
+    "encoding": "uint16 little endian, AVW nanometers \u00d7 10; zero means no observation"
+  },
+  "source_collection": "PACE_OCI_L3M_AOP",
+  "source_version": "3.2",
+  "frames": [
+    {
+      "start": "2024-03-05",
+      "end": "2024-03-12",
+      "source_sha256": "b64e0f124785700b61b7f7549c26eeeb2968d5f73c20df72264c469713bb8483",
+      "path": "/data/reconstructed/avw-2024-03-05.bin",
+      "provenance_path": "/data/reconstructed/source-2024-03-05.bin",
+      "window_coverage_fraction": 0.4882,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "14e64397d1b1d14bd89de545efa0aeac5d13f8b73db0d528717dc9de5cbdfbad"
+    },
+    {
+      "start": "2024-03-13",
+      "end": "2024-03-20",
+      "source_sha256": "151d380bc34f673edf99a91db1ee6cf73b7ce4664754d52de88bd2a10775a0d1",
+      "path": "/data/reconstructed/avw-2024-03-13.bin",
+      "provenance_path": "/data/reconstructed/source-2024-03-13.bin",
+      "window_coverage_fraction": 0.6275,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "dbf25f1c28d111eff45003c2f5a11aaca395fa958f29ef0c3810320f9443f845"
+    },
+    {
+      "start": "2024-03-21",
+      "end": "2024-03-28",
+      "source_sha256": "af6605cb6989761eed96b52c8a0a255a01c4b94f352b5fa2ad9cfb6b658b40c0",
+      "path": "/data/reconstructed/avw-2024-03-21.bin",
+      "provenance_path": "/data/reconstructed/source-2024-03-21.bin",
+      "window_coverage_fraction": 0.69,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "238442508dd0ef4e49ba7e0c352b141e06053a5f629d58b43ec4d29fafe6080e"
+    },
+    {
+      "start": "2024-03-29",
+      "end": "2024-04-05",
+      "source_sha256": "be0d84b1dc19f69f2bf70504ad6a3f81ec775828788958ea339d3a99713ab243",
+      "path": "/data/reconstructed/avw-2024-03-29.bin",
+      "provenance_path": "/data/reconstructed/source-2024-03-29.bin",
+      "window_coverage_fraction": 0.7352,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "7f0134cc63f43bc821f287ed5a03d7e9a9805e4aee71c6725760778059ea159e"
+    },
+    {
+      "start": "2024-04-06",
+      "end": "2024-04-13",
+      "source_sha256": "ced5ac0fbbbb7c930b10f43d6ea031342adf4f4a2c9956a1f3d6ccb0db120199",
+      "path": "/data/reconstructed/avw-2024-04-06.bin",
+      "provenance_path": "/data/reconstructed/source-2024-04-06.bin",
+      "window_coverage_fraction": 0.7358,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "61c37c86921f0b7c128fef1d1b83c10dbe1f7d00816c4955a45d5e7397ec7d24"
+    },
+    {
+      "start": "2024-04-14",
+      "end": "2024-04-21",
+      "source_sha256": "8a2337279a054c22487edc5732811f0ba69bc3b4fc74b9aca4ce472e4538bb87",
+      "path": "/data/reconstructed/avw-2024-04-14.bin",
+      "provenance_path": "/data/reconstructed/source-2024-04-14.bin",
+      "window_coverage_fraction": 0.7352,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a4bbdc70d3d64e767cb5fb16684186aa5190c8c2598dfa351dccb738571c32ca"
+    },
+    {
+      "start": "2024-04-22",
+      "end": "2024-04-29",
+      "source_sha256": "298bee01e531c0bd52db690dc3cb3d43824318dc720fa6acc9b5ede1dd552399",
+      "path": "/data/reconstructed/avw-2024-04-22.bin",
+      "provenance_path": "/data/reconstructed/source-2024-04-22.bin",
+      "window_coverage_fraction": 0.7311,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "3666303b24b7900f1317e24bf4feb191fa55b00eda27a8e374b6827f3bd1e3dd"
+    },
+    {
+      "start": "2024-04-30",
+      "end": "2024-05-07",
+      "source_sha256": "a01b02eed42aa7cef574be251618fa90bf75c140d90cf39818733d4871cdc307",
+      "path": "/data/reconstructed/avw-2024-04-30.bin",
+      "provenance_path": "/data/reconstructed/source-2024-04-30.bin",
+      "window_coverage_fraction": 0.7232,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "5ab21147d2c32046206efc1d885ddde3486b6035caa2dfa52b450ce6460d2244"
+    },
+    {
+      "start": "2024-05-08",
+      "end": "2024-05-15",
+      "source_sha256": "5f781286fe19117398efb3114706044c40ed295de98c9eb3ef388b6d962c8401",
+      "path": "/data/reconstructed/avw-2024-05-08.bin",
+      "provenance_path": "/data/reconstructed/source-2024-05-08.bin",
+      "window_coverage_fraction": 0.7051,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "ce1d2d6523309f86042937fcd890c293e129449fc7cbdce78bbe2b654d9614f6"
+    },
+    {
+      "start": "2024-05-16",
+      "end": "2024-05-23",
+      "source_sha256": "298f9ca714531f387c6138bddf82460fe6b8928e4258ebf1a3efab4a1ee6a122",
+      "path": "/data/reconstructed/avw-2024-05-16.bin",
+      "provenance_path": "/data/reconstructed/source-2024-05-16.bin",
+      "window_coverage_fraction": 0.6928,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "546699a3764e184ac49477f3bb3de0bb14796b8ab0b9a25009521e4fe8c702c5"
+    },
+    {
+      "start": "2024-05-24",
+      "end": "2024-05-31",
+      "source_sha256": "d3550d8d851da85a4333a470c7526b7006b3eafb9dab77cf0b63cd3adca9e5c6",
+      "path": "/data/reconstructed/avw-2024-05-24.bin",
+      "provenance_path": "/data/reconstructed/source-2024-05-24.bin",
+      "window_coverage_fraction": 0.664,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "85bf3115e1d1d9e030b1a12c1532cfa334bc41caca392adce351f4852865672a"
+    },
+    {
+      "start": "2024-06-01",
+      "end": "2024-06-08",
+      "source_sha256": "22147a27a694b39d3e9572994f6a37a38ab6f1fea2f41878503d337bc1a0bdb6",
+      "path": "/data/reconstructed/avw-2024-06-01.bin",
+      "provenance_path": "/data/reconstructed/source-2024-06-01.bin",
+      "window_coverage_fraction": 0.6511,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "4585e6322e3b09594a0d04e8a69aa8844949398080777f6f0af2b982eed4e583"
+    },
+    {
+      "start": "2024-06-09",
+      "end": "2024-06-16",
+      "source_sha256": "510e931d1a69ae3497844901c321d23f9b8d5a03ec7d387df465699e610a6042",
+      "path": "/data/reconstructed/avw-2024-06-09.bin",
+      "provenance_path": "/data/reconstructed/source-2024-06-09.bin",
+      "window_coverage_fraction": 0.6412,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "807e251886e9150620f41ea9674aa8f69a46ff8dbbe2e3461a5a025ddd16b961"
+    },
+    {
+      "start": "2024-06-17",
+      "end": "2024-06-24",
+      "source_sha256": "7bda2ea0a3a50eb5b882b3fc4fad0de31fe162000ad7a3ccf3254981115b723f",
+      "path": "/data/reconstructed/avw-2024-06-17.bin",
+      "provenance_path": "/data/reconstructed/source-2024-06-17.bin",
+      "window_coverage_fraction": 0.6304,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "409b02fc1e4145ff7d7fa0459dbd65bef4deeca261c1493a4c7a2f56e4eccb8c"
+    },
+    {
+      "start": "2024-06-25",
+      "end": "2024-07-02",
+      "source_sha256": "ce242b2a218c6cf1bbd6dcbfeda328b37fa6b71b45e00acab03c7c04fa48e1d1",
+      "path": "/data/reconstructed/avw-2024-06-25.bin",
+      "provenance_path": "/data/reconstructed/source-2024-06-25.bin",
+      "window_coverage_fraction": 0.6475,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "50964e34b9986ce86ccc4839512ffbfcd56f37e9289ad9a2b23353beccf80b90"
+    },
+    {
+      "start": "2024-07-03",
+      "end": "2024-07-10",
+      "source_sha256": "70f51be937ec27e68217eadd23dd526c2c1b72936c1a8c9e18a3ab2a76fbb740",
+      "path": "/data/reconstructed/avw-2024-07-03.bin",
+      "provenance_path": "/data/reconstructed/source-2024-07-03.bin",
+      "window_coverage_fraction": 0.6487,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "4049d250654d323540b13df27c50db20f151b205ebd12dee44a7e72a26ef3dfa"
+    },
+    {
+      "start": "2024-07-11",
+      "end": "2024-07-18",
+      "source_sha256": "e7213313efc801059f4f7df804c3f6931e0835ae082d14d808015d3539375306",
+      "path": "/data/reconstructed/avw-2024-07-11.bin",
+      "provenance_path": "/data/reconstructed/source-2024-07-11.bin",
+      "window_coverage_fraction": 0.6557,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "0845c469085569a4e30c46524a1cb96254a49efbfba2ffdfbdfbd0c622ad63fe"
+    },
+    {
+      "start": "2024-07-19",
+      "end": "2024-07-26",
+      "source_sha256": "6d84f6114ac865450390eb1c92b6c49a5b741000394e91e2a7eef04d7e06dc39",
+      "path": "/data/reconstructed/avw-2024-07-19.bin",
+      "provenance_path": "/data/reconstructed/source-2024-07-19.bin",
+      "window_coverage_fraction": 0.6662,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "5e1bdcb4d6ab8c19d604688c20131e40afda0a8be17cda8dbd5e6a72d9ce70dd"
+    },
+    {
+      "start": "2024-07-27",
+      "end": "2024-08-03",
+      "source_sha256": "62a6d38028bdab1f2a80981315b7b4540fbc03ce803f70d400ed6748b1385e04",
+      "path": "/data/reconstructed/avw-2024-07-27.bin",
+      "provenance_path": "/data/reconstructed/source-2024-07-27.bin",
+      "window_coverage_fraction": 0.6822,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "e28ab0d0e56fc66fbfe719ef7046378708aa7bccf37c6bcbeac4827f027c873d"
+    },
+    {
+      "start": "2024-08-04",
+      "end": "2024-08-11",
+      "source_sha256": "e16d01c3339d76d340d9784e19f0afc310d3b7dae9bab8c84d4f033e88e8a7c6",
+      "path": "/data/reconstructed/avw-2024-08-04.bin",
+      "provenance_path": "/data/reconstructed/source-2024-08-04.bin",
+      "window_coverage_fraction": 0.6998,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "523c158b8eb911739d5e9f75fc4c58d654189c1a2308c61a9fe6f017efa9ec10"
+    },
+    {
+      "start": "2024-08-12",
+      "end": "2024-08-19",
+      "source_sha256": "73854fc111a025ff99cd72615c8951cda613305facf95aa127a5b2a9f0039bd7",
+      "path": "/data/reconstructed/avw-2024-08-12.bin",
+      "provenance_path": "/data/reconstructed/source-2024-08-12.bin",
+      "window_coverage_fraction": 0.7141,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "0991ec33dca86aa1ecde2b8564605242a0bc5c03366dcda8e161872a6428a2a3"
+    },
+    {
+      "start": "2024-08-20",
+      "end": "2024-08-27",
+      "source_sha256": "ff747287d42742fc6fffbe8fef68eebc150f07d05cdc37bb265ecbe94b3aad51",
+      "path": "/data/reconstructed/avw-2024-08-20.bin",
+      "provenance_path": "/data/reconstructed/source-2024-08-20.bin",
+      "window_coverage_fraction": 0.73,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "70f6731d13a41fa9f9004e75859bb41f4e49636acec186cdf9a3985eb0886eef"
+    },
+    {
+      "start": "2024-08-28",
+      "end": "2024-09-04",
+      "source_sha256": "8b1b344f1efca58697d94f90afc988095a4a58ad5bee409daf8bd583f4c163fa",
+      "path": "/data/reconstructed/avw-2024-08-28.bin",
+      "provenance_path": "/data/reconstructed/source-2024-08-28.bin",
+      "window_coverage_fraction": 0.7412,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "e1a8d6b2d73230bfb84b98162e165bced30b584bc8af03d5a7cfaa5838739cb5"
+    },
+    {
+      "start": "2024-09-05",
+      "end": "2024-09-12",
+      "source_sha256": "1db3186e3ca7b015eb6be3229755895b6603f24d1a31b6090bc7ac69bf4328f9",
+      "path": "/data/reconstructed/avw-2024-09-05.bin",
+      "provenance_path": "/data/reconstructed/source-2024-09-05.bin",
+      "window_coverage_fraction": 0.7401,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "7bfe778936137574f2be98aa3e4aab649532d43022784d6e256544e44187ad21"
+    },
+    {
+      "start": "2024-09-13",
+      "end": "2024-09-20",
+      "source_sha256": "a5a5cd505685193767d16e4d569bba6473612eb51a5f3c4298cfbc54081f0cbb",
+      "path": "/data/reconstructed/avw-2024-09-13.bin",
+      "provenance_path": "/data/reconstructed/source-2024-09-13.bin",
+      "window_coverage_fraction": 0.7427,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "580293940bc5e138e0ff388dc9bd28c83382e3bb511ca6f95304dcff5e3dcfc8"
+    },
+    {
+      "start": "2024-09-21",
+      "end": "2024-09-28",
+      "source_sha256": "ed52425dbfebfa1374d2504d96a2e4dbbe266191402ae02bd55b7b4d90e7a2ae",
+      "path": "/data/reconstructed/avw-2024-09-21.bin",
+      "provenance_path": "/data/reconstructed/source-2024-09-21.bin",
+      "window_coverage_fraction": 0.7497,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a929b3ef8c6bb390747bb18a27e7e62cd4b82a56c14ba7376748ddac199f3aa9"
+    },
+    {
+      "start": "2024-09-29",
+      "end": "2024-10-06",
+      "source_sha256": "7a4d164aa9f22f3085522c70bccb84dde068273d26405aa0f8fb15059eca78bd",
+      "path": "/data/reconstructed/avw-2024-09-29.bin",
+      "provenance_path": "/data/reconstructed/source-2024-09-29.bin",
+      "window_coverage_fraction": 0.7503,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "ab02aeea8dc3b4b10864d9fd1ac4176422e77e8ba1164daaaa8e708e65ad4e6b"
+    },
+    {
+      "start": "2024-10-07",
+      "end": "2024-10-14",
+      "source_sha256": "72d9961c9a94a6ab3bedd090eba013cbafc4e35ec6bac8035329450235dbd606",
+      "path": "/data/reconstructed/avw-2024-10-07.bin",
+      "provenance_path": "/data/reconstructed/source-2024-10-07.bin",
+      "window_coverage_fraction": 0.7513,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "6a0a7568e057cbd2291f803f5ef9bf3dc3f2902ffe6e82f4294597f3c385e5ee"
+    },
+    {
+      "start": "2024-10-15",
+      "end": "2024-10-22",
+      "source_sha256": "4f7fb361a1995d6d6d2cdc093d49174fe21c2d538103b1fec9b98009138b1943",
+      "path": "/data/reconstructed/avw-2024-10-15.bin",
+      "provenance_path": "/data/reconstructed/source-2024-10-15.bin",
+      "window_coverage_fraction": 0.7437,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a49da1f8da8c99a6deaa8e185e7f043f772d71949050e838533caa422b83ff50"
+    },
+    {
+      "start": "2024-10-23",
+      "end": "2024-10-30",
+      "source_sha256": "40562996395b968476dd28465f7aa690c407402b06bcb95361842e1f1735ab78",
+      "path": "/data/reconstructed/avw-2024-10-23.bin",
+      "provenance_path": "/data/reconstructed/source-2024-10-23.bin",
+      "window_coverage_fraction": 0.7334,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "afebe6ea81d2ec08eaec33bac6082e80bd515f5964871fb1e3217076a0187634"
+    },
+    {
+      "start": "2024-10-31",
+      "end": "2024-11-07",
+      "source_sha256": "e5b51e7aa7f8c81c90c38ca49fad67e6fe109063a205434f1a61cc189e38b183",
+      "path": "/data/reconstructed/avw-2024-10-31.bin",
+      "provenance_path": "/data/reconstructed/source-2024-10-31.bin",
+      "window_coverage_fraction": 0.7293,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "104ce9981ff572896fb6260f5e7708dad80f2f10e756b66b41e627b42045c3d7"
+    },
+    {
+      "start": "2024-11-08",
+      "end": "2024-11-15",
+      "source_sha256": "3a4a9d8cc6ce60c5abaa94df79019ea3ff6637cedb6d159c0ff78781c0100b4c",
+      "path": "/data/reconstructed/avw-2024-11-08.bin",
+      "provenance_path": "/data/reconstructed/source-2024-11-08.bin",
+      "window_coverage_fraction": 0.7228,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "3d2d3e2ac40ce0781c7d4228a40212c896fddcb45a0f2ba9161551934707e1b6"
+    },
+    {
+      "start": "2024-11-16",
+      "end": "2024-11-23",
+      "source_sha256": "6115e1ceeedc46427019bc95c4a9ccb3208cc2265242ea84bee8185b4355f74c",
+      "path": "/data/reconstructed/avw-2024-11-16.bin",
+      "provenance_path": "/data/reconstructed/source-2024-11-16.bin",
+      "window_coverage_fraction": 0.7251,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "ae5b828018151bbcecedd146593a870be827c54a49f9777eb06382ff1ae5ae2b"
+    },
+    {
+      "start": "2024-11-24",
+      "end": "2024-12-01",
+      "source_sha256": "cf674bdf8c18692cab5865186fa667021e9b903af8e1817dbb62659fb7b48512",
+      "path": "/data/reconstructed/avw-2024-11-24.bin",
+      "provenance_path": "/data/reconstructed/source-2024-11-24.bin",
+      "window_coverage_fraction": 0.7197,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "cf659fe63cc500f7a947927514d2a765521ff4946f97af2ea059587eadbb29c4"
+    },
+    {
+      "start": "2024-12-02",
+      "end": "2024-12-09",
+      "source_sha256": "0aa6f9f07916100448c4ae62b4719135648d617626b8f3e1e2d3ee4183e9452f",
+      "path": "/data/reconstructed/avw-2024-12-02.bin",
+      "provenance_path": "/data/reconstructed/source-2024-12-02.bin",
+      "window_coverage_fraction": 0.7111,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "728054ffa0e423dad8aec64cc64dd68038119b87eec0608e4581ab8981a229fa"
+    },
+    {
+      "start": "2024-12-10",
+      "end": "2024-12-17",
+      "source_sha256": "73bb74004e754912b907fb368b7861aba6851795ef8001c81a6cfd9ab72d34ba",
+      "path": "/data/reconstructed/avw-2024-12-10.bin",
+      "provenance_path": "/data/reconstructed/source-2024-12-10.bin",
+      "window_coverage_fraction": 0.7101,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "ea447837aa72546c75ff35f6200dc762d0a9f273005077199aeba4f2aa61c5ce"
+    },
+    {
+      "start": "2024-12-18",
+      "end": "2024-12-25",
+      "source_sha256": "9a3db3525bc3a9776a0941073d801b1f6f7839347264c9cc4b5a55b8e8daee96",
+      "path": "/data/reconstructed/avw-2024-12-18.bin",
+      "provenance_path": "/data/reconstructed/source-2024-12-18.bin",
+      "window_coverage_fraction": 0.7073,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "511cde35a5da5e360a90fcc5d1f00c5b8eeace889c77b82642499f1ba2cebcd1"
+    },
+    {
+      "start": "2024-12-26",
+      "end": "2024-12-31",
+      "source_sha256": "c522d550b796d5919611947b78e9c9a0fb55aee5e53cb481b886d81963141c9c",
+      "path": "/data/reconstructed/avw-2024-12-26.bin",
+      "provenance_path": "/data/reconstructed/source-2024-12-26.bin",
+      "window_coverage_fraction": 0.7019,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "7d9d421ab61072bf99f091a9575287f82074e8e8e71644e76ce23fe2267b8e08"
+    },
+    {
+      "start": "2025-01-01",
+      "end": "2025-01-08",
+      "source_sha256": "82afa4d2339530bb90858871ad18d1a41a1b8c80b339e8a1e95f2711f0b13a2a",
+      "path": "/data/reconstructed/avw-2025-01-01.bin",
+      "provenance_path": "/data/reconstructed/source-2025-01-01.bin",
+      "window_coverage_fraction": 0.7054,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "35246d0253f6aad8b3658734af39354ad93159118b5b8c64a3c7e2b12122dfe2"
+    },
+    {
+      "start": "2025-01-09",
+      "end": "2025-01-16",
+      "source_sha256": "a17a1b44b209a5cbed81dc9900b1195192e4bae321ba09e993659f3b1af9579e",
+      "path": "/data/reconstructed/avw-2025-01-09.bin",
+      "provenance_path": "/data/reconstructed/source-2025-01-09.bin",
+      "window_coverage_fraction": 0.7164,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "e257ce09b82774538a83c3178a7ea535aff0f7c6a6b75f700d0f42f985f9bd4d"
+    },
+    {
+      "start": "2025-01-17",
+      "end": "2025-01-24",
+      "source_sha256": "a0ba3a928f185fff7d9cc8ffe13a93f1f25f22e79ae1a8cd139eb118f9d55dd2",
+      "path": "/data/reconstructed/avw-2025-01-17.bin",
+      "provenance_path": "/data/reconstructed/source-2025-01-17.bin",
+      "window_coverage_fraction": 0.7365,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "616c31d153491e7230e958334dd0b1ca78e42b89febbd26e541b311845b10330"
+    },
+    {
+      "start": "2025-01-25",
+      "end": "2025-02-01",
+      "source_sha256": "47ef2ec6d52c328a3649a91e1ed8d8183f13efcdf9f2c401bd9abb547bb58b5e",
+      "path": "/data/reconstructed/avw-2025-01-25.bin",
+      "provenance_path": "/data/reconstructed/source-2025-01-25.bin",
+      "window_coverage_fraction": 0.7501,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "0cbfe45e59a3f55fe01d8963d1215002ef36bf6699a7a94d066b9b1c77e5f10d"
+    },
+    {
+      "start": "2025-02-02",
+      "end": "2025-02-09",
+      "source_sha256": "6cca6f3073425200d97dd9dfb3765097405578578de3637ccee43a1915e6765d",
+      "path": "/data/reconstructed/avw-2025-02-02.bin",
+      "provenance_path": "/data/reconstructed/source-2025-02-02.bin",
+      "window_coverage_fraction": 0.76,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "094429cee8a2b19920b101b930d069fc0f2046a579e2751a29acbb5b8442cf61"
+    },
+    {
+      "start": "2025-02-10",
+      "end": "2025-02-17",
+      "source_sha256": "e8e7e3b3b563c2babd0634d12607ae3b331a2c92964bc57170323dc3953f81a3",
+      "path": "/data/reconstructed/avw-2025-02-10.bin",
+      "provenance_path": "/data/reconstructed/source-2025-02-10.bin",
+      "window_coverage_fraction": 0.7685,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "6687bdce71861a2ad39cd1c1d990c64f41d3d2231ebefcf1537bea81d7ddf784"
+    },
+    {
+      "start": "2025-02-18",
+      "end": "2025-02-25",
+      "source_sha256": "74d35c4d086036c02a0ae0f81a821373af1464a23ab228a9d3188a251bdfb717",
+      "path": "/data/reconstructed/avw-2025-02-18.bin",
+      "provenance_path": "/data/reconstructed/source-2025-02-18.bin",
+      "window_coverage_fraction": 0.7716,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "4af79b5767d3bce9813b8c556c7e8e27e1fd2933602bbb94e4932db6955260bc"
+    },
+    {
+      "start": "2025-02-26",
+      "end": "2025-03-05",
+      "source_sha256": "9d958bf70f6041cb55e0d2c32f4c51e7e5098cea5b9c7314fc82be76355101d0",
+      "path": "/data/reconstructed/avw-2025-02-26.bin",
+      "provenance_path": "/data/reconstructed/source-2025-02-26.bin",
+      "window_coverage_fraction": 0.7787,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "15beba56cdb1381ec5533b57c7aa374991858dea1e1cae9e4398e8aa2a9d98f5"
+    },
+    {
+      "start": "2025-03-06",
+      "end": "2025-03-13",
+      "source_sha256": "02ce46bbc5b7638e7339620dfd637cc894688809fe862940acef931f16a8199a",
+      "path": "/data/reconstructed/avw-2025-03-06.bin",
+      "provenance_path": "/data/reconstructed/source-2025-03-06.bin",
+      "window_coverage_fraction": 0.7866,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "b3ac8cff2a243e109499eaa5ee6843eb150cb1f8516e832d90397ae33e76f3b8"
+    },
+    {
+      "start": "2025-03-14",
+      "end": "2025-03-21",
+      "source_sha256": "4b792afd79473e0a91f975b1a5491d082b151af73ab43018247f2e8b2412f5c4",
+      "path": "/data/reconstructed/avw-2025-03-14.bin",
+      "provenance_path": "/data/reconstructed/source-2025-03-14.bin",
+      "window_coverage_fraction": 0.7885,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "f20f27f009705c83ca7b0d293b3e5f239ca26fdc82fc0773a89500c7455a22dd"
+    },
+    {
+      "start": "2025-03-22",
+      "end": "2025-03-29",
+      "source_sha256": "ae8b833565e6dcb8315e84e46cec4c1bcd744bbddf8edcacdaa0668895f21cde",
+      "path": "/data/reconstructed/avw-2025-03-22.bin",
+      "provenance_path": "/data/reconstructed/source-2025-03-22.bin",
+      "window_coverage_fraction": 0.788,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "412d49e5060f961112a2d96822cf7a03c4754dfb1235aa8ef4b7f7569d36006a"
+    },
+    {
+      "start": "2025-03-30",
+      "end": "2025-04-06",
+      "source_sha256": "521c567e74d5f26b0442097db3df9f649aca9ea1db61c6d898dad089ad73f64c",
+      "path": "/data/reconstructed/avw-2025-03-30.bin",
+      "provenance_path": "/data/reconstructed/source-2025-03-30.bin",
+      "window_coverage_fraction": 0.7835,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "d2156a01496091559d18889945eb91996667a5d6a0530c2cfc6c252b450537ab"
+    },
+    {
+      "start": "2025-04-07",
+      "end": "2025-04-14",
+      "source_sha256": "17645909152e8c813e5fe75ed6ce847db9978faf1e84c7e7c3c624f9134bc5d5",
+      "path": "/data/reconstructed/avw-2025-04-07.bin",
+      "provenance_path": "/data/reconstructed/source-2025-04-07.bin",
+      "window_coverage_fraction": 0.7718,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a1ae629c7a079d64799fe8d2be82fd51974a4be32465159c14fd3aa91b8bbe35"
+    },
+    {
+      "start": "2025-04-15",
+      "end": "2025-04-22",
+      "source_sha256": "c7da89b7628663589fddff31b6001803fb0bb25cc70eccb6b0909413d3c706ad",
+      "path": "/data/reconstructed/avw-2025-04-15.bin",
+      "provenance_path": "/data/reconstructed/source-2025-04-15.bin",
+      "window_coverage_fraction": 0.7555,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "c52fb2e39e5e5b19ee85a433dd82321f3869a1c9b1d79fe0506b8bb4c68bacf9"
+    },
+    {
+      "start": "2025-04-23",
+      "end": "2025-04-30",
+      "source_sha256": "6e33cb11aef73394b0f26559bd175171e14a8072c67c85025f54f80512a38a29",
+      "path": "/data/reconstructed/avw-2025-04-23.bin",
+      "provenance_path": "/data/reconstructed/source-2025-04-23.bin",
+      "window_coverage_fraction": 0.7364,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "1b4c81962b080579e7387da0aba804039b91e9e91bb66a25b7a903c03894ff0a"
+    },
+    {
+      "start": "2025-05-01",
+      "end": "2025-05-08",
+      "source_sha256": "ca94dd823501a7b2989f87cd9a84091bcfff98480adc9107c12a8e6c4304be8b",
+      "path": "/data/reconstructed/avw-2025-05-01.bin",
+      "provenance_path": "/data/reconstructed/source-2025-05-01.bin",
+      "window_coverage_fraction": 0.7207,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "e57b390aa0526671893600cf4f4cabb0075029518969ceead2db18a28ce8afca"
+    },
+    {
+      "start": "2025-05-09",
+      "end": "2025-05-16",
+      "source_sha256": "2822cf63df1db035860252312468f718f5b7f1415cd58e32003125617be86c82",
+      "path": "/data/reconstructed/avw-2025-05-09.bin",
+      "provenance_path": "/data/reconstructed/source-2025-05-09.bin",
+      "window_coverage_fraction": 0.7042,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "0c9a78d03dbfe038996d98877f4f0ee2a40c9ff3df685466a6970d664cdaa4bb"
+    },
+    {
+      "start": "2025-05-17",
+      "end": "2025-05-24",
+      "source_sha256": "d6f69ae6553fb247a1fadf2c1f5d8bfdf2babfe24ff3abfcf80107bcc5a8174a",
+      "path": "/data/reconstructed/avw-2025-05-17.bin",
+      "provenance_path": "/data/reconstructed/source-2025-05-17.bin",
+      "window_coverage_fraction": 0.6902,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "6dc7b8dd2476870db9662fee08edb576e157cca35f60618a1a1740feab6a1ab7"
+    },
+    {
+      "start": "2025-05-25",
+      "end": "2025-06-01",
+      "source_sha256": "c35d5a6da11c246deb8f586272764f1e992415fa8e05820eb4ed9c85dd9664a3",
+      "path": "/data/reconstructed/avw-2025-05-25.bin",
+      "provenance_path": "/data/reconstructed/source-2025-05-25.bin",
+      "window_coverage_fraction": 0.6741,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "c9a5c1c5580b37893e7336fc930a813295e160f4ccd6995e2403aff968aa3a65"
+    },
+    {
+      "start": "2025-06-02",
+      "end": "2025-06-09",
+      "source_sha256": "c1f74fec4df17d542d7c6a873d4812290eacab391d5a1b2654ab27414b2ab95b",
+      "path": "/data/reconstructed/avw-2025-06-02.bin",
+      "provenance_path": "/data/reconstructed/source-2025-06-02.bin",
+      "window_coverage_fraction": 0.665,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "abce152a45727aebc2444c8cbff8d61e95b7ec9e8cbcad2702d330f3896379d4"
+    },
+    {
+      "start": "2025-06-10",
+      "end": "2025-06-17",
+      "source_sha256": "2936054af8b2d1f4e6709b75bc980fa1f29d95c988f0513ed5fb6dcc9e774bcd",
+      "path": "/data/reconstructed/avw-2025-06-10.bin",
+      "provenance_path": "/data/reconstructed/source-2025-06-10.bin",
+      "window_coverage_fraction": 0.6522,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "51010016b6267d98e10413518e6a8d049a4d327459e0617e3bf0746615f14bdf"
+    },
+    {
+      "start": "2025-06-18",
+      "end": "2025-06-25",
+      "source_sha256": "121c883c07eba9ceee6e617e2e2a66053d708059b680a36f0fda8e463f692528",
+      "path": "/data/reconstructed/avw-2025-06-18.bin",
+      "provenance_path": "/data/reconstructed/source-2025-06-18.bin",
+      "window_coverage_fraction": 0.6437,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "418abaa977b53fea4d5fb806dc5638059f21244a508f24f8c820254764d182a5"
+    },
+    {
+      "start": "2025-06-26",
+      "end": "2025-07-03",
+      "source_sha256": "941e126b919cb5567006bf517340d98c01acb5904daed50d71996158dd3a7c7a",
+      "path": "/data/reconstructed/avw-2025-06-26.bin",
+      "provenance_path": "/data/reconstructed/source-2025-06-26.bin",
+      "window_coverage_fraction": 0.6443,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "88a53901ee343a64dee0e8a696ef8ee9f2b5773a549231d291294114db67d190"
+    },
+    {
+      "start": "2025-07-04",
+      "end": "2025-07-11",
+      "source_sha256": "a44eb7999107a630d96045b35a329afce62419345f86f87eb8626031c2b2f5ef",
+      "path": "/data/reconstructed/avw-2025-07-04.bin",
+      "provenance_path": "/data/reconstructed/source-2025-07-04.bin",
+      "window_coverage_fraction": 0.6472,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "57291dd3ea90f392181d21605c11119dd0d6ea8338b96929a95e4af754bfa5c6"
+    },
+    {
+      "start": "2025-07-12",
+      "end": "2025-07-19",
+      "source_sha256": "c8c12a693c6a4eacf5a90af5232ad545588ea38e5dc185397ed213162db6c301",
+      "path": "/data/reconstructed/avw-2025-07-12.bin",
+      "provenance_path": "/data/reconstructed/source-2025-07-12.bin",
+      "window_coverage_fraction": 0.6584,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "9ae787f5f476bca0cf05d00eb4e82a13f43e3e7fcfe71503448f04553e1ebbf6"
+    },
+    {
+      "start": "2025-07-20",
+      "end": "2025-07-27",
+      "source_sha256": "59ef08ff2ac49ef5dbdb6c000ad2be08c6f964045bf22de8fadcb3d8a1a8bbbe",
+      "path": "/data/reconstructed/avw-2025-07-20.bin",
+      "provenance_path": "/data/reconstructed/source-2025-07-20.bin",
+      "window_coverage_fraction": 0.6746,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a2920bba83f8103fddac1192182dd49c6a0a93e373454775c95238e613b86a16"
+    },
+    {
+      "start": "2025-07-28",
+      "end": "2025-08-04",
+      "source_sha256": "470dbad1c13ce7bbac8135c73991b22fefbdfab1f0a4ee44ff35bca08a2178fa",
+      "path": "/data/reconstructed/avw-2025-07-28.bin",
+      "provenance_path": "/data/reconstructed/source-2025-07-28.bin",
+      "window_coverage_fraction": 0.6795,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a2281c22527ccfac25ea2a916b547aac7f7c4cdfcb8ba6f8c80a6e7fcddcaeb7"
+    },
+    {
+      "start": "2025-08-05",
+      "end": "2025-08-12",
+      "source_sha256": "6313ed6cacdaa25b4415c6cf99484c6abb4a03c1011a747ccfbad3d474250845",
+      "path": "/data/reconstructed/avw-2025-08-05.bin",
+      "provenance_path": "/data/reconstructed/source-2025-08-05.bin",
+      "window_coverage_fraction": 0.6973,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "1e75df5e36778bbe9139b1e94410529a4ba0e88f0a7f68b32f6d717da1d922e0"
+    },
+    {
+      "start": "2025-08-13",
+      "end": "2025-08-20",
+      "source_sha256": "2bc8aab1d3cdb3fab6855173af18dbf10d83dad6218d0ebf7449ba49c64536fe",
+      "path": "/data/reconstructed/avw-2025-08-13.bin",
+      "provenance_path": "/data/reconstructed/source-2025-08-13.bin",
+      "window_coverage_fraction": 0.708,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "40f828a2e356f19f337f1ec4b9da8d750e156e2453415566b42a29ae42928a48"
+    },
+    {
+      "start": "2025-08-21",
+      "end": "2025-08-28",
+      "source_sha256": "666fd9a99f56bf2047d95e11cc419e5c5585912bc607ca3aafc3e1d1aa568531",
+      "path": "/data/reconstructed/avw-2025-08-21.bin",
+      "provenance_path": "/data/reconstructed/source-2025-08-21.bin",
+      "window_coverage_fraction": 0.7213,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "60eea400c245ce9915ddcce492dbbda9adac9d0706c21c305f3841ac53cd3947"
+    },
+    {
+      "start": "2025-08-29",
+      "end": "2025-09-05",
+      "source_sha256": "f70c623f24e062a2c6ad4f15bcb359232924f1fdaff15e0dca0bf5b8619f19ab",
+      "path": "/data/reconstructed/avw-2025-08-29.bin",
+      "provenance_path": "/data/reconstructed/source-2025-08-29.bin",
+      "window_coverage_fraction": 0.7425,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "db293a243dbfcab1bb826391c1e66277fd0ef1f9791cf72be83f66890b0b4dae"
+    },
+    {
+      "start": "2025-09-06",
+      "end": "2025-09-13",
+      "source_sha256": "82022fbe9bd51fe1bffab1cd331ffc4074f431bb3e4b519e67155f11ca3ce1a8",
+      "path": "/data/reconstructed/avw-2025-09-06.bin",
+      "provenance_path": "/data/reconstructed/source-2025-09-06.bin",
+      "window_coverage_fraction": 0.747,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "803e75161b583c18b00999453649f9f33daf4176bb979014a11f73fc9b6f7943"
+    },
+    {
+      "start": "2025-09-14",
+      "end": "2025-09-21",
+      "source_sha256": "9cc1cc54d9f1a863560da867c7aa4b54268ac65210fa954b6a96cb6782b1d27d",
+      "path": "/data/reconstructed/avw-2025-09-14.bin",
+      "provenance_path": "/data/reconstructed/source-2025-09-14.bin",
+      "window_coverage_fraction": 0.7537,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "3482a88baacb134cf6b5aad0736da523c254bf235088f1be98e17541ad5f33d4"
+    },
+    {
+      "start": "2025-09-22",
+      "end": "2025-09-29",
+      "source_sha256": "ee4104a2f8461423758c404f1a7c1250e664621b7ea4fd3d721db4ed963c36b6",
+      "path": "/data/reconstructed/avw-2025-09-22.bin",
+      "provenance_path": "/data/reconstructed/source-2025-09-22.bin",
+      "window_coverage_fraction": 0.7562,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "e979aaa5a09d3fb51ada11db09e6163959adfb4f48bf550e77eaf1e5b2b7455f"
+    },
+    {
+      "start": "2025-09-30",
+      "end": "2025-10-07",
+      "source_sha256": "ee1bac16bfd69290f5eeacaa3a2557ced93f98ed718da03df5cbe9aa28185ff6",
+      "path": "/data/reconstructed/avw-2025-09-30.bin",
+      "provenance_path": "/data/reconstructed/source-2025-09-30.bin",
+      "window_coverage_fraction": 0.7507,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "95004591e1bb665ba083d82f87c0a821724c97fba3399b4e9ee481d413b9a6b7"
+    },
+    {
+      "start": "2025-10-08",
+      "end": "2025-10-15",
+      "source_sha256": "167db0797840bdf7d8d15caf0d4e2909af98cee68e13d7de80c8430c15aa347f",
+      "path": "/data/reconstructed/avw-2025-10-08.bin",
+      "provenance_path": "/data/reconstructed/source-2025-10-08.bin",
+      "window_coverage_fraction": 0.7479,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "c839a7cc93ea2e8eb55160d52165da764e407011302242314c2e3ded0006a60d"
+    },
+    {
+      "start": "2025-10-16",
+      "end": "2025-10-23",
+      "source_sha256": "2529520a0cc62417e4370ac22280d5bcfa0cea79421376ccbea8a28f77475210",
+      "path": "/data/reconstructed/avw-2025-10-16.bin",
+      "provenance_path": "/data/reconstructed/source-2025-10-16.bin",
+      "window_coverage_fraction": 0.7385,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "9d1cc6daa9df1af23b9ab52167aa3aa51dd159334da1408ee4e2d78b2eacb78d"
+    },
+    {
+      "start": "2025-10-24",
+      "end": "2025-10-31",
+      "source_sha256": "2c82bf4e53cb32a0a01b87f5a42cbaf27e313f3bb6bc2a71bca3b8855a74f458",
+      "path": "/data/reconstructed/avw-2025-10-24.bin",
+      "provenance_path": "/data/reconstructed/source-2025-10-24.bin",
+      "window_coverage_fraction": 0.7315,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a67868551f286fd76639a4342208986fedb4ac347d161e3a7a083edbb505b252"
+    },
+    {
+      "start": "2025-11-01",
+      "end": "2025-11-08",
+      "source_sha256": "fd25f01473eb9d0193394cb9b7e1e4bebfc2b58e53bdef0a292f54a2dbccf702",
+      "path": "/data/reconstructed/avw-2025-11-01.bin",
+      "provenance_path": "/data/reconstructed/source-2025-11-01.bin",
+      "window_coverage_fraction": 0.7245,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "c45d0fb2fcb2a72e8bd28801b200e8a044d84763fff51f973ab333b564b31777"
+    },
+    {
+      "start": "2025-11-09",
+      "end": "2025-11-16",
+      "source_sha256": "f697de11161ceef93e19310534615acb0637eee64ddc2a1fec3cb87d6cf730cf",
+      "path": "/data/reconstructed/avw-2025-11-09.bin",
+      "provenance_path": "/data/reconstructed/source-2025-11-09.bin",
+      "window_coverage_fraction": 0.7267,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "be733ef6aed9ab85fbeac03aa7ad08ad1f8c234484ee929e14a505a3c1847259"
+    },
+    {
+      "start": "2025-11-17",
+      "end": "2025-11-24",
+      "source_sha256": "ea38851cfe04a6b66b1c40d083754d16141e26e98a8fd80ff5d6f4a7a53ad420",
+      "path": "/data/reconstructed/avw-2025-11-17.bin",
+      "provenance_path": "/data/reconstructed/source-2025-11-17.bin",
+      "window_coverage_fraction": 0.7234,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "f62850c6c45d08abe130c702898306ccd112873f9ce28d73dba8b94b55e0c162"
+    },
+    {
+      "start": "2025-11-25",
+      "end": "2025-12-02",
+      "source_sha256": "e5982de94b6a25ea24ef5513a6e67acffb9f3a345bef6bf3bd299ae615a1fdcc",
+      "path": "/data/reconstructed/avw-2025-11-25.bin",
+      "provenance_path": "/data/reconstructed/source-2025-11-25.bin",
+      "window_coverage_fraction": 0.7222,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "e3a2c8b459878e65d03b6f3b37d0b0f2ad2b3e0a05090737db3a5f88dc3066c6"
+    },
+    {
+      "start": "2025-12-03",
+      "end": "2025-12-10",
+      "source_sha256": "9da251c858247601a57a113043705a2158589d81b5ccad91d9a238471ab1df55",
+      "path": "/data/reconstructed/avw-2025-12-03.bin",
+      "provenance_path": "/data/reconstructed/source-2025-12-03.bin",
+      "window_coverage_fraction": 0.7188,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "d33ef955042160778a9375f7c7c7686c6d6afcc6d4d0ac06cc673682e13afa57"
+    },
+    {
+      "start": "2025-12-11",
+      "end": "2025-12-18",
+      "source_sha256": "dbe26e21e1695fc4f6180e4347a9461de2c4fe2519747c07f2dac681fa929c40",
+      "path": "/data/reconstructed/avw-2025-12-11.bin",
+      "provenance_path": "/data/reconstructed/source-2025-12-11.bin",
+      "window_coverage_fraction": 0.7172,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "752955e0fab1fe02db3063cdaee5afed37a192cd40ac19568b38068e8dd005bb"
+    },
+    {
+      "start": "2025-12-19",
+      "end": "2025-12-26",
+      "source_sha256": "3253c65220ee2970970b25a8feb4a9dbbc08a7239f61addac95b4836f31cff6b",
+      "path": "/data/reconstructed/avw-2025-12-19.bin",
+      "provenance_path": "/data/reconstructed/source-2025-12-19.bin",
+      "window_coverage_fraction": 0.7233,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "7e6d1c21f95fd85aa5b0c6ec510337528e9c9b8ee929a981cc312725607bdafa"
+    },
+    {
+      "start": "2025-12-27",
+      "end": "2025-12-31",
+      "source_sha256": "20586094d50e87c97222f4f8b241b644c89e3d9b2a2d162eabe249dfce5ce079",
+      "path": "/data/reconstructed/avw-2025-12-27.bin",
+      "provenance_path": "/data/reconstructed/source-2025-12-27.bin",
+      "window_coverage_fraction": 0.72,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "ff6e33f7573178ebf244fc49eadbc6401aaff5e3457dd53142a371d2e4376cd2"
+    },
+    {
+      "start": "2026-01-01",
+      "end": "2026-01-08",
+      "source_sha256": "78928a09736ce1b705f4ad8b2579c54123dde0d2a184305a6f18608837251b02",
+      "path": "/data/reconstructed/avw-2026-01-01.bin",
+      "provenance_path": "/data/reconstructed/source-2026-01-01.bin",
+      "window_coverage_fraction": 0.7254,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "93cf159926e5a4b60cf6cdf907bd0587bf2aa402f9130794ed190742ccf010ad"
+    },
+    {
+      "start": "2026-01-09",
+      "end": "2026-01-16",
+      "source_sha256": "e9c580ea5e92dbf98e8f4a634aa511e575b7d9d2c5f41c846e0bc82db53435ba",
+      "path": "/data/reconstructed/avw-2026-01-09.bin",
+      "provenance_path": "/data/reconstructed/source-2026-01-09.bin",
+      "window_coverage_fraction": 0.7347,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "c7b77a806f053a6ded99fddc7aade2cc06e62acff18df3a530b2ddbd54ce9efd"
+    },
+    {
+      "start": "2026-01-17",
+      "end": "2026-01-24",
+      "source_sha256": "2f10bf744f6542d93c780eb3341c7be6a731ce72d09ab22b033c35c76aa8df87",
+      "path": "/data/reconstructed/avw-2026-01-17.bin",
+      "provenance_path": "/data/reconstructed/source-2026-01-17.bin",
+      "window_coverage_fraction": 0.7406,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "d00944812d10c077f657ce975736d4459fc802fde2f5c31846ad967e4f263fc1"
+    },
+    {
+      "start": "2026-01-25",
+      "end": "2026-02-01",
+      "source_sha256": "3693b33540ca924f9aa790594029632b502431cb544574d8e009cdc138884cab",
+      "path": "/data/reconstructed/avw-2026-01-25.bin",
+      "provenance_path": "/data/reconstructed/source-2026-01-25.bin",
+      "window_coverage_fraction": 0.7513,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "0d12138e9b27413e0ef6cc6973d841f25061023e50540ac44f61844d0d371699"
+    },
+    {
+      "start": "2026-02-02",
+      "end": "2026-02-09",
+      "source_sha256": "89a9f745b50abbb450d1f89e358f05ea28db3a2f00be63a61bee977f92d729ec",
+      "path": "/data/reconstructed/avw-2026-02-02.bin",
+      "provenance_path": "/data/reconstructed/source-2026-02-02.bin",
+      "window_coverage_fraction": 0.7591,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "d5a236313c8b58a7c9573eb17ff36a161f9ac23ea476291b62555908f5191d18"
+    },
+    {
+      "start": "2026-02-10",
+      "end": "2026-02-17",
+      "source_sha256": "3943483c44acb449dba864f88605a7d0455a9c2cd7590bfee3dd271403c693f1",
+      "path": "/data/reconstructed/avw-2026-02-10.bin",
+      "provenance_path": "/data/reconstructed/source-2026-02-10.bin",
+      "window_coverage_fraction": 0.7659,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "d1287b83027e3f70550c48b1554c93e0462a6ef5351f110d0c1d26ce2a1912e9"
+    },
+    {
+      "start": "2026-02-18",
+      "end": "2026-02-25",
+      "source_sha256": "855c166adeae4854fcd23543d771cc90d6169463803b72cf9c4a6a43f9b99db1",
+      "path": "/data/reconstructed/avw-2026-02-18.bin",
+      "provenance_path": "/data/reconstructed/source-2026-02-18.bin",
+      "window_coverage_fraction": 0.7732,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "90ad296bb0d6fcfdaa9e35b114a689980f7263c4d063627df625af3571b72674"
+    },
+    {
+      "start": "2026-02-26",
+      "end": "2026-03-05",
+      "source_sha256": "64a6b98d94a65410244c40017967a620a9c477604e6736838f05d860d7def676",
+      "path": "/data/reconstructed/avw-2026-02-26.bin",
+      "provenance_path": "/data/reconstructed/source-2026-02-26.bin",
+      "window_coverage_fraction": 0.7742,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "4a5d4a5a7b9ce1b9bbbc0071f8246ad6370912b6cc02c016e63e0645ad6f097c"
+    },
+    {
+      "start": "2026-03-06",
+      "end": "2026-03-13",
+      "source_sha256": "65a4685212996a955fc0405a13546382f61ec5de929b59489a26fefe8bc41f87",
+      "path": "/data/reconstructed/avw-2026-03-06.bin",
+      "provenance_path": "/data/reconstructed/source-2026-03-06.bin",
+      "window_coverage_fraction": 0.7741,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "493e39a3aa2cbdcfefbb8954a4f45390e92c1c52478909981fff8d1ef3dc7b66"
+    },
+    {
+      "start": "2026-03-14",
+      "end": "2026-03-21",
+      "source_sha256": "0f42ed0cc5d99f5fc1221a612ed8cabe0589333c05a2bbeba9ced5d2953c786c",
+      "path": "/data/reconstructed/avw-2026-03-14.bin",
+      "provenance_path": "/data/reconstructed/source-2026-03-14.bin",
+      "window_coverage_fraction": 0.7738,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "bae50999908466b52fda4a6bf760e569e917950946145c02570eb56d7f444f54"
+    },
+    {
+      "start": "2026-03-22",
+      "end": "2026-03-29",
+      "source_sha256": "861e543a56373e5483944688e3d7b0dfd5130757c5612ae979cec5e9e05e66e4",
+      "path": "/data/reconstructed/avw-2026-03-22.bin",
+      "provenance_path": "/data/reconstructed/source-2026-03-22.bin",
+      "window_coverage_fraction": 0.7729,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "155e4a42609e1ffe282551644ed3be8cf2d5324a9afe2b411d41d314cd48ef86"
+    },
+    {
+      "start": "2026-03-30",
+      "end": "2026-04-06",
+      "source_sha256": "17b474c7f60afa7f79bf7d4fdb8a690071bf1a6ef1e4ec0c821a3a7ac389bcff",
+      "path": "/data/reconstructed/avw-2026-03-30.bin",
+      "provenance_path": "/data/reconstructed/source-2026-03-30.bin",
+      "window_coverage_fraction": 0.7792,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "abdc6d09dbffc237352247332c788d894ace9f78cff79cd02fda7eaaee88533b"
+    },
+    {
+      "start": "2026-04-07",
+      "end": "2026-04-14",
+      "source_sha256": "6e49f5dd6107c221f0879623af8a255719db277b00a71c667f89407b90603ffc",
+      "path": "/data/reconstructed/avw-2026-04-07.bin",
+      "provenance_path": "/data/reconstructed/source-2026-04-07.bin",
+      "window_coverage_fraction": 0.7711,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "2d2ab17f46e3bf7bbe6b7337a6dd4675483371f4f5d9d584995d1a8c3bfd9a20"
+    },
+    {
+      "start": "2026-04-15",
+      "end": "2026-04-22",
+      "source_sha256": "1bd1dfe28f23cac33c2d9286fe8065fc3e8090404b777ab0b7eac3dbbdd24641",
+      "path": "/data/reconstructed/avw-2026-04-15.bin",
+      "provenance_path": "/data/reconstructed/source-2026-04-15.bin",
+      "window_coverage_fraction": 0.7679,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "cbd7050c62bc72aa309e2ad8eccbfb470b559250e631d8be88b009b3667c5858"
+    },
+    {
+      "start": "2026-04-23",
+      "end": "2026-04-30",
+      "source_sha256": "ea400a07c7ccab20170d82ba6476223bf65c5a69057178aa8feba54e6c6a92c0",
+      "path": "/data/reconstructed/avw-2026-04-23.bin",
+      "provenance_path": "/data/reconstructed/source-2026-04-23.bin",
+      "window_coverage_fraction": 0.7501,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a5a7392f38d96a38643fa7282fcd3b86c1f75088bfc945caaac9953188d4529e"
+    },
+    {
+      "start": "2026-05-01",
+      "end": "2026-05-08",
+      "source_sha256": "ef202fd095f3acf9a245a23cf3c4162400be6922709ffba1d4690140e338999b",
+      "path": "/data/reconstructed/avw-2026-05-01.bin",
+      "provenance_path": "/data/reconstructed/source-2026-05-01.bin",
+      "window_coverage_fraction": 0.7352,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "628cb9117d465ee695b8c641ba0d0998e05ae5a05da59b33d5728814ab433b68"
+    },
+    {
+      "start": "2026-05-09",
+      "end": "2026-05-16",
+      "source_sha256": "59cd83fea2e3f38d47d95e12812296422dfbb4a7707370cad79cdcb1d6f5698b",
+      "path": "/data/reconstructed/avw-2026-05-09.bin",
+      "provenance_path": "/data/reconstructed/source-2026-05-09.bin",
+      "window_coverage_fraction": 0.7162,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a00d18c64d9e51125030f86477a0ec2e1272cc9b057e51d064df545195facb4a"
+    },
+    {
+      "start": "2026-05-17",
+      "end": "2026-05-24",
+      "source_sha256": "d2b906fee836846ecbc766cc2c4c2eefdbe74471549fd5a1fed80fb03a1767fe",
+      "path": "/data/reconstructed/avw-2026-05-17.bin",
+      "provenance_path": "/data/reconstructed/source-2026-05-17.bin",
+      "window_coverage_fraction": 0.6994,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "ff5d47f5af690faebcdd961112d1645ac88b0a55c4cb324e0472ecda561b2b7d"
+    },
+    {
+      "start": "2026-05-25",
+      "end": "2026-06-01",
+      "source_sha256": "6690070b6a6a800facc8f6d78c6684dfc6486ae74f0f96f53301153e37d81b48",
+      "path": "/data/reconstructed/avw-2026-05-25.bin",
+      "provenance_path": "/data/reconstructed/source-2026-05-25.bin",
+      "window_coverage_fraction": 0.6889,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "3500214f9af0d84fcf04db6a68863a0c9217a677dbfa361ed575851bf018f028"
+    },
+    {
+      "start": "2026-06-02",
+      "end": "2026-06-09",
+      "source_sha256": "6d8da82ebdaa76c679028d5731afd209c7eba7926d3bfd4aa98f926dc83bf3f9",
+      "path": "/data/reconstructed/avw-2026-06-02.bin",
+      "provenance_path": "/data/reconstructed/source-2026-06-02.bin",
+      "window_coverage_fraction": 0.6735,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "e47c142e472491b3933de1b34f09a99dd5fa5fdad4f7283dc9a9a5d490a95812"
+    },
+    {
+      "start": "2026-06-10",
+      "end": "2026-06-17",
+      "source_sha256": "e14802268128fce2094e96c9b6247249b7b14e76464e217dc4bef4089b7fd08c",
+      "path": "/data/reconstructed/avw-2026-06-10.bin",
+      "provenance_path": "/data/reconstructed/source-2026-06-10.bin",
+      "window_coverage_fraction": 0.6671,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "1c739049083e6cccf453c7b0a368a6cbcbc0755ca6048e876e6f6fcde492a101"
+    },
+    {
+      "start": "2026-06-18",
+      "end": "2026-06-25",
+      "source_sha256": "f42adc808b19b2a56d765ca43dd42138f7ed68ec84975a4570c3c34d6ecd0710",
+      "path": "/data/reconstructed/avw-2026-06-18.bin",
+      "provenance_path": "/data/reconstructed/source-2026-06-18.bin",
+      "window_coverage_fraction": 0.6574,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "778663c3f4d0670ba098b0f32742f9be675d88bba93609022e8671c750699858"
+    },
+    {
+      "start": "2026-06-26",
+      "end": "2026-07-03",
+      "source_sha256": "94195ed2f9558136fa15c601915945c91bc0cbf3272d4bfc2574059f11b6f8ed",
+      "path": "/data/reconstructed/avw-2026-06-26.bin",
+      "provenance_path": "/data/reconstructed/source-2026-06-26.bin",
+      "window_coverage_fraction": 0.6498,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "7d380280b147fa1d3de356e68794cd88c3baa5bd94df2bb31c1c4140b25668ae"
+    },
+    {
+      "start": "2026-07-04",
+      "end": "2026-07-11",
+      "source_sha256": "451fda7c2c464cce3d8dc5e5bf82b22bce2f309e7c2ad80809b627944ff05933",
+      "path": "/data/reconstructed/avw-2026-07-04.bin",
+      "provenance_path": "/data/reconstructed/source-2026-07-04.bin",
+      "window_coverage_fraction": 0.6495,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "d1a86f4f3731bfb8f5a9184c9b2d810dab1a7606833486a586b54e9a42f436eb"
+    },
+    {
+      "start": "2026-07-12",
+      "end": "2026-07-19",
+      "source_sha256": "1c50dcdee7f4fdf2e8e8a916a39142a367d14420ac6e5ecfec1848f686d42bcd",
+      "path": "/data/reconstructed/avw-2026-07-12.bin",
+      "provenance_path": "/data/reconstructed/source-2026-07-12.bin",
+      "window_coverage_fraction": 0.6573,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "49fe54aa251485b95abc1898942e85e6de2b01b1022a4579a927e9aded732fd9"
+    },
+    {
+      "start": "2026-07-20",
+      "end": "2026-07-27",
+      "source_sha256": "2ff5dd741d032d939e51a8c69f95c7f3536c99243390ddf02d80b2f7a57f6b26",
+      "path": "/data/reconstructed/avw-2026-07-20.bin",
+      "provenance_path": "/data/reconstructed/source-2026-07-20.bin",
+      "window_coverage_fraction": 0.6757,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "523386d8aeef0fddcc72c911fafe3ee71c145db4852cc219f814be3c05efa399"
+    },
+    {
+      "start": "2026-07-28",
+      "end": "2026-08-04",
+      "source_sha256": "e89fff30f90726c9190c9f7d32334358d055dc4c778962818fb927930678dc85",
+      "path": "/data/reconstructed/avw-2026-07-28.bin",
+      "provenance_path": "/data/reconstructed/source-2026-07-28.bin",
+      "window_coverage_fraction": 0.6908,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "7570bebb900165a17f482a85de17e4e9746782b310f4537431cb1972e71d3e26"
+    },
+    {
+      "start": "2026-08-05",
+      "end": "2026-08-12",
+      "source_sha256": "d14747238d89ec75b9d315e3b02c77f59c8fe91a07ec9cc761684565748bf4c8",
+      "path": "/data/reconstructed/avw-2026-08-05.bin",
+      "provenance_path": "/data/reconstructed/source-2026-08-05.bin",
+      "window_coverage_fraction": 0.7042,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "ff9b5453b509ade2f413bdd9b0ccd17ec79b8d5ec4bccfd466f90bb8940b29c0"
+    },
+    {
+      "start": "2026-08-13",
+      "end": "2026-08-20",
+      "source_sha256": "e66b0cbac721a00cef54800db3d65a26b977d226ca1675dd87df6ba19aa50f15",
+      "path": "/data/reconstructed/avw-2026-08-13.bin",
+      "provenance_path": "/data/reconstructed/source-2026-08-13.bin",
+      "window_coverage_fraction": 0.7182,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "a50d85405ddcd67a0caf8b64dc7fcdb5fcb6f8bc5df85867240031689b24a107"
+    },
+    {
+      "start": "2026-08-21",
+      "end": "2026-08-28",
+      "source_sha256": "1fb6928481aa0e72068a83aeba23b0a873a0fb011a3014797890409377c7ef04",
+      "path": "/data/reconstructed/avw-2026-08-21.bin",
+      "provenance_path": "/data/reconstructed/source-2026-08-21.bin",
+      "window_coverage_fraction": 0.7282,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "fbed1b54d9eea5df27a8f2bd2aeb788f854e84fec7b9a430e5115728a81feec0"
+    },
+    {
+      "start": "2026-08-29",
+      "end": "2026-09-05",
+      "source_sha256": "414a1d0faf3eeb1d077ee2bc890968d71e3991879c22b192f6f32be4b28b7a91",
+      "path": "/data/reconstructed/avw-2026-08-29.bin",
+      "provenance_path": "/data/reconstructed/source-2026-08-29.bin",
+      "window_coverage_fraction": 0.7403,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "7d9e619b61a43b8fa854837a08dd4de8ce72bbb936281c3dde124d988cad3088"
+    },
+    {
+      "start": "2026-09-06",
+      "end": "2026-09-13",
+      "source_sha256": "94c291edeb10875eea214681699af23b02b91ad4566d0675272d927778be8b8b",
+      "path": "/data/reconstructed/avw-2026-09-06.bin",
+      "provenance_path": "/data/reconstructed/source-2026-09-06.bin",
+      "window_coverage_fraction": 0.7553,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "7b6fa8e71602df7c281e6e6efa856396b107ffeaf3fb22b10d67c566e0fe582b"
+    },
+    {
+      "start": "2026-09-14",
+      "end": "2026-09-21",
+      "source_sha256": "7cdf5a70dbdc93a54ddd0c90c431061223f22d6883dc2562b0a0f65cbc1b0e67",
+      "path": "/data/reconstructed/avw-2026-09-14.bin",
+      "provenance_path": "/data/reconstructed/source-2026-09-14.bin",
+      "window_coverage_fraction": 0.7584,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "01122a5f638e1ab34ba26937d7ef8ebb73d4044c72e4eccf7f75b14b3d3789a0"
+    },
+    {
+      "start": "2026-09-22",
+      "end": "2026-09-29",
+      "source_sha256": "01238d8e1e69820ad2be66b600d94242521e8f10d3d383807f80c0efb929da96",
+      "path": "/data/reconstructed/avw-2026-09-22.bin",
+      "provenance_path": "/data/reconstructed/source-2026-09-22.bin",
+      "window_coverage_fraction": 0.7644,
+      "reconstructable_fraction": 0.8988,
+      "sha256": "e8a52d10ddec62497c0a5b9e2ad54a11dbf0126a275f82d12825a4218ddb606b"
+    }
+  ]
+}

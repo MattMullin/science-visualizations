@@ -1,6 +1,8 @@
 __pycache__/
 .pytest_cache/
 .venv/
+node_modules/
+*.pyc
 dist/
 output/
 .local/
@@ -9,4 +11,6 @@ private-automation/
 *.mov
 *.webm
 .env
+.env.*
+!engines/ocean-in-motion/.env.example
 

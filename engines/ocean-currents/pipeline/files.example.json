@@ -1,0 +1,5 @@
+[
+  {"url": "https://ecco.jpl.nasa.gov/drive/files/ECCO2/cube92_latlon_quart_90S90N/UVEL.nc/REPLACE_WITH_VERIFIED_UVEL_FILE.nc", "filename": "UVEL.nc"},
+  {"url": "https://ecco.jpl.nasa.gov/drive/files/ECCO2/cube92_latlon_quart_90S90N/VVEL.nc/REPLACE_WITH_VERIFIED_VVEL_FILE.nc", "filename": "VVEL.nc"},
+  {"url": "https://ecco.jpl.nasa.gov/drive/files/ECCO2/cube92_latlon_quart_90S90N/THETA.nc/REPLACE_WITH_VERIFIED_THETA_FILE.nc", "filename": "THETA.nc"}
+]
