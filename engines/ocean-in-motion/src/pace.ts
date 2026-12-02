@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import {colorForNm} from '../../living-ocean/src/numeric';
 
 export type PaceView='reconstructed'|'observed';
-export type PaceFrame={start:string;end:string;path:string;sha256:string;source_file:string};
+export type PaceFrame={start:string;end:string;path:string;sha256:string;source_file:string;display_image?:string};
 export type PaceManifest={kind:'numeric_avw';units:'nm';aggregation:string;grid:{width:number;height:number};source_item:string;frames:PaceFrame[]};
-type Reconstruction={kind:'pace_avw_reconstruction';caveat:string;frames:{start:string;end:string;path:string;provenance_path:string;sha256:string}[]};
+type Reconstruction={kind:'pace_avw_reconstruction';caveat:string;frames:{start:string;end:string;path:string;provenance_path:string;sha256:string;display_image?:string}[]};
 const base=`${import.meta.env.BASE_URL}pace/`;
 
 export async function loadPace():Promise<{manifest:PaceManifest;reconstruction:Reconstruction}>{
@@ -17,10 +17,12 @@ export async function loadPace():Promise<{manifest:PaceManifest;reconstruction:R
 }
 
 export class PaceAtlas {
-  private images=new Map<string,Promise<THREE.CanvasTexture>>();
+  private images=new Map<string,Promise<THREE.Texture>>();
   private values=new Map<string,Promise<Uint16Array>>();
   private sources=new Map<number,Promise<Uint8Array>>();
   private land?:Promise<HTMLImageElement>;
+  private protectedImages=new Set<string>();
+  private loader=new THREE.TextureLoader();
   private disposed=false;
   constructor(readonly manifest:PaceManifest,readonly reconstruction:Reconstruction){}
   private file(index:number,view:PaceView){return view==='observed'?this.manifest.frames[index].path:this.reconstruction.frames[index].path}
@@ -41,9 +43,31 @@ export class PaceAtlas {
     if(!this.land){const image=new Image();image.src=`${base}land.png`;this.land=image.decode().then(()=>image)}
     return this.land;
   }
-  texture(index:number,view:PaceView):Promise<THREE.CanvasTexture>{
+  keepImages(indices:number[],view:PaceView){
+    this.protectedImages=new Set(indices.filter(i=>i>=0&&i<this.manifest.frames.length).map(i=>`${view}:${i}`));
+    this.trimImages();
+  }
+  private trimImages(){
+    while(this.images.size>8){
+      const oldest=[...this.images.keys()].find(key=>!this.protectedImages.has(key));
+      if(!oldest)break;
+      const task=this.images.get(oldest)!;this.images.delete(oldest);task.then(t=>t.dispose()).catch(()=>{});
+    }
+  }
+  texture(index:number,view:PaceView):Promise<THREE.Texture>{
     const key=`${view}:${index}`,existing=this.images.get(key);if(existing)return existing;
-    const task=Promise.all([this.data(index,view),this.landImage()]).then(([values,land])=>{
+    const display=view==='observed'?this.manifest.frames[index].display_image:this.reconstruction.frames[index].display_image;
+    const task=(display?this.loader.loadAsync(this.url(display)).catch(()=>this.renderTexture(index,view)):this.renderTexture(index,view)).then(texture=>{
+      texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=THREE.RepeatWrapping;
+      texture.minFilter=THREE.LinearFilter;texture.magFilter=THREE.LinearFilter;
+      if(this.disposed)texture.dispose();
+      return texture;
+    });
+    this.images.set(key,task);task.catch(()=>this.images.delete(key));this.trimImages();
+    return task;
+  }
+  private renderTexture(index:number,view:PaceView):Promise<THREE.CanvasTexture>{
+    return Promise.all([this.data(index,view),this.landImage()]).then(([values,land])=>{
       const {width,height}=this.manifest.grid,canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
       const ctx=canvas.getContext('2d')!,image=ctx.createImageData(width,height);
       for(let i=0;i<values.length;i++){
@@ -54,12 +78,8 @@ export class PaceAtlas {
       ctx.putImageData(image,0,0);ctx.globalCompositeOperation='destination-out';ctx.drawImage(land,0,0,width,height);
       const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=THREE.RepeatWrapping;
       texture.minFilter=THREE.LinearFilter;texture.magFilter=THREE.LinearFilter;
-      if(this.disposed)texture.dispose();
       return texture;
     });
-    this.images.set(key,task);task.catch(()=>this.images.delete(key));
-    while(this.images.size>5){const oldest=this.images.keys().next().value!;const old=this.images.get(oldest)!;this.images.delete(oldest);old.then(t=>t.dispose()).catch(()=>{})}
-    return task;
   }
   private provenance(index:number):Promise<Uint8Array>{
     const existing=this.sources.get(index);if(existing)return existing;
