@@ -2,8 +2,7 @@ import * as THREE from 'three';
 import {Manifest, SnapshotCache, modelTimes, timePair} from './data';
 
 const R=2.5;
-const HISTORY_SEGMENTS=24;
-const HISTORY_SAMPLES=HISTORY_SEGMENTS+1;
+const MAX_TRAIL_PARTICLES=65536;
 const simVertex=`
 in vec3 position; out vec2 uv;
 void main(){uv=position.xy*.5+.5;gl_Position=vec4(position,1.);}`;
@@ -35,7 +34,11 @@ precision highp float; precision highp sampler2D;
 in vec2 uv;out vec4 outState;
 uniform sampler2D state;uniform float dt;uniform float tick;uniform float maxAge;uniform vec4 seedBounds;uniform float colorMode;
 ${fieldFunctions}
-float hash(float v){return fract(sin(v*127.1+tick*17.31)*43758.5453);}
+float hash(uint id,uint salt){
+  uint x=id*0x9e3779b9u+uint(tick)*0x85ebca6bu+salt;
+  x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;x^=x>>16;
+  return float(x)*(1./4294967295.);
+}
 vec2 velocityDeg(vec2 loc){
   vec4 f=field(loc);
   if(f.a<.5)return vec2(0.);
@@ -45,13 +48,13 @@ vec2 velocityDeg(vec2 loc){
 void main(){
   ivec2 ij=ivec2(gl_FragCoord.xy);
   vec4 s=texelFetch(state,ij,0);
-  float id=float(ij.y*textureSize(state,0).x+ij.x);
+  uint id=uint(ij.y*textureSize(state,0).x+ij.x);
   vec2 mid=s.xy+velocityDeg(s.xy)*dt*.5;
   vec2 next=s.xy+velocityDeg(mid)*dt;
   next.x=mod(next.x+720.,360.);
   vec4 f=field(next);
   if(s.z>=maxAge||abs(next.y)>82.||f.a<.5||length(next-s.xy)>10.){
-    next=vec2(mix(seedBounds.x,seedBounds.z,hash(id+1.)),periodicLon>.5?degrees(asin(mix(-.98,.98,hash(id+9.)))):mix(seedBounds.y,seedBounds.w,hash(id+9.)));
+    next=vec2(mix(seedBounds.x,seedBounds.z,hash(id,1u)),periodicLon>.5?degrees(asin(mix(-.98,.98,hash(id,9u)))):mix(seedBounds.y,seedBounds.w,hash(id,9u)));
     s.z=0.;s.w=-1.;
   }else{
     s.z+=dt;
@@ -96,6 +99,38 @@ void main(){
 const trailFragment=`
 precision highp float;in vec3 vColor;in float vAlpha;out vec4 color;
 void main(){color=vec4(vColor,vAlpha);}`;
+const headVertex=`
+precision highp float;precision highp sampler2D;
+in vec3 position;
+uniform sampler2D state;uniform mat4 modelViewMatrix;uniform mat4 projectionMatrix;
+uniform float colorMode;uniform float pointSize;uniform float headAlpha;
+out vec3 vColor;out float vAlpha;
+vec3 sphere(vec2 loc){float lat=radians(loc.y),lon=radians(loc.x);return vec3(cos(lat)*sin(lon),sin(lat),cos(lat)*cos(lon))*${R+0.016};}
+vec3 ramp(float t){
+  vec3 cold=vec3(.03,.16,.59),cyan=vec3(0.,.67,.79),green=vec3(.15,.81,.47),gold=vec3(.86,.88,.11),hot=vec3(.94,.18,.05);
+  if(t<.35)return mix(cold,cyan,t/.35);
+  if(t<.55)return mix(cyan,green,(t-.35)/.20);
+  if(t<.72)return mix(green,gold,(t-.55)/.17);
+  return mix(gold,hot,(t-.72)/.28);
+}
+vec3 speedRamp(float t){
+  vec3 deep=vec3(.06,.19,.46),blue=vec3(.20,.43,.69),pale=vec3(.63,.79,.87),white=vec3(.97,.99,.97);
+  if(t<.34)return mix(deep,blue,t/.34);
+  if(t<.72)return mix(blue,pale,(t-.34)/.38);
+  return mix(pale,white,(t-.72)/.28);
+}
+void main(){
+  int width=textureSize(state,0).x;ivec2 p=ivec2(gl_VertexID%width,gl_VertexID/width);
+  vec4 s=texelFetch(state,p,0);
+  vec3 base=colorMode<.5?ramp(max(0.,s.w)):speedRamp(sqrt(max(0.,s.w)));
+  vColor=mix(base,vec3(.38,.82,.96),.45);
+  vAlpha=s.w>=0.?headAlpha:0.;
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(sphere(s.xy),1.);
+  gl_PointSize=pointSize;
+}`;
+const headFragment=`
+precision highp float;in vec3 vColor;in float vAlpha;out vec4 color;
+void main(){float a=(1.-smoothstep(.1,.5,length(gl_PointCoord-.5)))*vAlpha;if(a<=0.)discard;color=vec4(vColor,a);}`;
 const surfaceVertex=`
 out vec2 vUv;
 void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
@@ -205,7 +240,7 @@ export class OceanScene {
   private prefetchGeneration=0;
   private stateTargets:THREE.WebGLRenderTarget[]=[];private histories:THREE.WebGLRenderTarget[]=[];private head=0;
   private quad:THREE.Mesh;private passScene=new THREE.Scene();private passCamera=new THREE.Camera();private simMaterial:THREE.RawShaderMaterial;private copyMaterial:THREE.RawShaderMaterial;
-  private trails:THREE.LineSegments[]=[];private side=0;private tick=0;private accumulator=0;private historySeconds=0;private pendingStepSeconds=0;
+  private trails:THREE.LineSegments[]=[];private heads?:THREE.Points;private historySegments=24;private side=0;private tick=0;private accumulator=0;private historySeconds=0;private pendingStepSeconds=0;
   private showGlobe=false;
   private disposed=false;private observer:ResizeObserver;private eventController=new AbortController();private landMap?:THREE.Texture;private landOverlay?:THREE.Mesh;
   private pointers=new Map<number,{x:number,y:number}>();private pointerStarts=new Map<number,{x:number,y:number}>();private yaw=-.8;private pitch=.32;private distance=9;
@@ -269,7 +304,7 @@ export class OceanScene {
   private uniforms(){return {state:{value:null},field0:{value:null},field1:{value:null},blend:{value:0},grid:{value:new THREE.Vector4()},gridStep:{value:new THREE.Vector2()},periodicLon:{value:1},seedBounds:{value:new THREE.Vector4(0,-80,360,80)},dt:{value:0},tick:{value:0},maxAge:{value:86400*8},colorMode:{value:0}};}
   setData(manifest:Manifest){this.prefetchGeneration++;this.manifest=manifest;this.cache=new SnapshotCache(manifest);this.simClock=new Date(manifest.snapshots[0].time).valueOf();this.exportStepClock=this.simClock;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.surfaceModeLoaded='';this.resetParticles();}
   setTime(time:number){this.prefetchGeneration++;this.simClock=time;this.exportStepClock=time;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.tick=0;this.resetParticles();this.onTime?.(this.simClock,this.loading);}
-  setOptions(value:Partial<SceneOptions>){const oldDensity=this.options.density,oldTrailHours=this.options.trailHours,oldColorMode=this.options.colorMode;this.options={...this.options,...value};this.surfaceMaterial.uniforms.brightness.value=this.options.surfaceBrightness??1;this.surfaceMaterial.uniforms.colorMode.value=this.options.colorMode==='speed'?1:0;if(oldDensity!==this.options.density||oldTrailHours!==this.options.trailHours||oldColorMode!==this.options.colorMode)this.resetParticles();}
+  setOptions(value:Partial<SceneOptions>){const oldDensity=this.options.density,oldTrailHours=this.options.trailHours,oldColorMode=this.options.colorMode;this.options={...this.options,...value};this.surfaceMaterial.uniforms.brightness.value=this.options.surfaceBrightness??1;this.surfaceMaterial.uniforms.colorMode.value=this.options.colorMode==='speed'?1:0;if(oldDensity!==this.options.density||oldTrailHours!==this.options.trailHours||oldColorMode!==this.options.colorMode)this.resetParticles(!!this.field0&&!this.loading);}
   setDisplayMode(showGlobe:boolean){this.showGlobe=showGlobe;}
   setPaceLayer(map0:THREE.Texture,map1:THREE.Texture,blend:number,opacity:number){
     this.paceBlendWindow=undefined;
@@ -300,24 +335,32 @@ export class OceanScene {
   preset(name:string){const p:Record<string,[number,number,number]>={gulf:[-42,32,9.2],kuroshio:[150,32,9.2],agulhas:[29,-36,9.2],pacific:[-150,0,9.5],southern:[20,-52,10],global:[-35,15,11]};const [lon,lat,dist]=p[name]||p.gulf;this.targetYaw=lon*Math.PI/180;this.targetPitch=lat*Math.PI/180;this.targetDistance=dist;}
   resetView(){this.preset('gulf');}
   private target(side:number){return new THREE.WebGLRenderTarget(side,side,{type:THREE.FloatType,format:THREE.RGBAFormat,magFilter:THREE.NearestFilter,minFilter:THREE.NearestFilter,depthBuffer:false,stencilBuffer:false});}
-  private resetParticles(){
+  private resetParticles(warm=false){
     if(!this.manifest)return;
     this.side=Math.ceil(Math.sqrt(this.options.density));
+    this.historySegments=this.options.density>262144?8:this.options.density>65536?12:24;
     this.stateTargets.forEach(t=>t.dispose());this.histories.forEach(t=>t.dispose());const oldGeometry=this.trails[0]?.geometry;this.trails.forEach(t=>{this.globe.remove(t);(t.material as THREE.Material).dispose();});oldGeometry?.dispose();
-    this.stateTargets=[this.target(this.side),this.target(this.side)];this.histories=Array.from({length:HISTORY_SAMPLES},()=>this.target(this.side));this.trails=[];this.head=0;this.tick=0;this.historySeconds=0;
+    if(this.heads){this.globe.remove(this.heads);this.heads.geometry.dispose();(this.heads.material as THREE.Material).dispose();this.heads=undefined}
+    this.stateTargets=[this.target(this.side),this.target(this.side)];this.histories=Array.from({length:this.historySegments+1},()=>this.target(this.side));this.trails=[];this.head=0;this.tick=0;this.historySeconds=0;
     const initial=new Float32Array(this.side*this.side*4),g=this.manifest.grid!;
     const periodic=g.width*g.dlon>359;
     for(let i=0;i<this.side*this.side;i++){initial[i*4]=periodic?seeded(i+3)*360:g.lon0+seeded(i+3)*(g.width-1)*g.dlon;initial[i*4+1]=periodic?Math.asin(seeded(i+17)*1.96-.98)*180/Math.PI:g.lat0+seeded(i+17)*(g.height-1)*g.dlat;initial[i*4+2]=seeded(i+31)*86400*8;initial[i*4+3]=-1;}
     const seed=new THREE.DataTexture(initial,this.side,this.side,THREE.RGBAFormat,THREE.FloatType);seed.needsUpdate=true;
     this.copyMaterial.uniforms.state.value=seed;this.pass(this.copyMaterial,this.stateTargets[0]);seed.dispose();
     this.clearHistory();
-    const geom=new THREE.InstancedBufferGeometry();geom.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));geom.instanceCount=Math.min(this.options.density,this.side*this.side);
-    for(let i=0;i<HISTORY_SEGMENTS;i++){
+    const geom=new THREE.InstancedBufferGeometry();geom.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));geom.instanceCount=Math.min(this.options.density,MAX_TRAIL_PARTICLES);
+    for(let i=0;i<this.historySegments;i++){
       const material=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:trailVertex,fragmentShader:trailFragment,
         uniforms:{older:{value:null},newer:{value:null},trailAlpha:{value:0},colorMode:{value:0}},
         transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
       const line=new THREE.LineSegments(geom,material);line.frustumCulled=false;line.renderOrder=2;this.globe.add(line);this.trails.push(line);
     }
+    const headGeometry=new THREE.BufferGeometry();headGeometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(this.options.density*3),3));
+    const headMaterial=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:headVertex,fragmentShader:headFragment,
+      uniforms:{state:{value:this.stateTargets[0].texture},colorMode:{value:this.options.colorMode==='temperature'?0:1},pointSize:{value:Math.min(devicePixelRatio,2)*2.4},headAlpha:{value:Math.min(innerWidth<700?.18:.4,.24*Math.sqrt(65536/this.options.density))}},
+      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+    this.heads=new THREE.Points(headGeometry,headMaterial);this.heads.frustumCulled=false;this.heads.renderOrder=3;this.globe.add(this.heads);
+    if(warm)for(let i=0;i<this.historySegments;i++)this.step(this.options.trailHours?this.options.trailHours*3600/this.historySegments:21600);
   }
   private clearHistory(){if(!this.histories.length)return;this.copyMaterial.uniforms.state.value=this.stateTargets[0].texture;for(const h of this.histories)this.pass(this.copyMaterial,h);this.head=0;this.historySeconds=0;}
   private pass(material:THREE.RawShaderMaterial,target:THREE.WebGLRenderTarget){const prev=this.quad.material;this.quad.material=material;this.renderer.setRenderTarget(target);const gl=this.renderer.getContext();gl.disable(gl.BLEND); // Alpha stores particle validity and must never blend into the state texture.
@@ -328,7 +371,7 @@ export class OceanScene {
     this.field0=field0;this.field1=field1;this.fieldPair=key;this.surfaceModeLoaded=mode;
     this.updateFieldUniforms(this.surfaceMaterial.uniforms);
     this.sphere.material=this.surfaceMaterial;
-    if(this.tick===0)for(let i=0;i<HISTORY_SEGMENTS;i++)this.step(this.options.trailHours?this.options.trailHours*3600/HISTORY_SEGMENTS:21600);
+    if(this.tick===0)for(let i=0;i<this.historySegments;i++)this.step(this.options.trailHours?this.options.trailHours*3600/this.historySegments:21600);
     if(this.pendingStepSeconds>0){this.step(this.pendingStepSeconds);this.pendingStepSeconds=0;}
     const cache=this.cache,limit=Math.min(b+4,this.manifest.snapshots.length-1),generation=++this.prefetchGeneration;
     void (async()=>{for(let next=b+1;next<=limit;next++){
@@ -353,10 +396,10 @@ export class OceanScene {
   private step(seconds:number){
     if(!this.field0||!this.field1)return;
     if(!this.options.trailHours){this.advanceState(seconds);this.saveHistory();return;}
-    const interval=this.options.trailHours*3600/HISTORY_SEGMENTS;
+    const interval=this.options.trailHours*3600/this.historySegments;
     let remaining=seconds;
     while(remaining>1e-4){
-      const dt=Math.min(remaining,interval-this.historySeconds,7200);
+      const dt=Math.min(remaining,interval-this.historySeconds,this.historySegments<24?21600:7200);
       this.advanceState(dt);remaining-=dt;this.historySeconds+=dt;
       if(this.historySeconds>=interval-1e-4){this.saveHistory();this.historySeconds=0;}
     }
@@ -407,12 +450,14 @@ export class OceanScene {
     const cp=Math.cos(this.pitch);this.camera.position.set(this.distance*cp*Math.sin(this.yaw),this.distance*Math.sin(this.pitch),this.distance*cp*Math.cos(this.yaw));this.camera.lookAt(0,0,0);
     for(let i=0;i<this.trails.length;i++){
       const line=this.trails[i],u=(line.material as THREE.RawShaderMaterial).uniforms;
-      if(this.options.trailHours){u.newer.value=i===0?this.stateTargets[0].texture:this.histories[(this.head-i+1+HISTORY_SAMPLES)%HISTORY_SAMPLES].texture;u.older.value=this.histories[(this.head-i+HISTORY_SAMPLES)%HISTORY_SAMPLES].texture;}
-      else{u.newer.value=this.histories[(this.head-i+HISTORY_SAMPLES)%HISTORY_SAMPLES].texture;u.older.value=this.histories[(this.head-i-1+HISTORY_SAMPLES)%HISTORY_SAMPLES].texture;}
-      u.trailAlpha.value=i<this.options.trailLength&&this.field0?Math.pow(1-i/Math.max(1,this.options.trailLength),1.4)*.68:0;
+      if(this.options.trailHours){u.newer.value=i===0?this.stateTargets[0].texture:this.histories[(this.head-i+1+this.histories.length)%this.histories.length].texture;u.older.value=this.histories[(this.head-i+this.histories.length)%this.histories.length].texture;}
+      else{u.newer.value=this.histories[(this.head-i+this.histories.length)%this.histories.length].texture;u.older.value=this.histories[(this.head-i-1+this.histories.length)%this.histories.length].texture;}
+      const visibleSegments=Math.min(this.options.trailLength,this.historySegments);
+      u.trailAlpha.value=i<visibleSegments&&this.field0?Math.pow(1-i/Math.max(1,visibleSegments),1.4)*.68:0;
       u.colorMode.value=this.options.colorMode==='temperature'?0:1;
       line.visible=!!this.field0&&i<this.options.trailLength;
     }
+    if(this.heads){const material=this.heads.material as THREE.RawShaderMaterial;material.uniforms.state.value=this.stateTargets[0].texture;material.uniforms.colorMode.value=this.options.colorMode==='temperature'?0:1;this.heads.visible=!!this.field0;}
     if(this.sphere.material===this.surfaceMaterial&&this.manifest)this.surfaceMaterial.uniforms.blend.value=timePair(this.manifest,this.simClock)[2];
     this.updatePaceTransition();
     this.renderer.render(this.scene,this.camera);
@@ -466,6 +511,7 @@ export class OceanScene {
     this.disposed=true;cancelAnimationFrame(this.raf);this.observer.disconnect();this.eventController.abort();this.cache?.dispose();
     this.stateTargets.forEach(t=>t.dispose());this.histories.forEach(t=>t.dispose());
     const geometry=this.trails[0]?.geometry;this.trails.forEach(line=>(line.material as THREE.Material).dispose());geometry?.dispose();
+    this.heads?.geometry.dispose();if(this.heads)(this.heads.material as THREE.Material).dispose();
     this.clearPaceNative();for(const child of this.paceNative.children){(child as THREE.Mesh).geometry.dispose();((child as THREE.Mesh).material as THREE.Material).dispose()}
     this.landMap?.dispose();this.sphere.geometry.dispose();this.baseMaterial.dispose();this.surfaceMaterial.dispose();
     for(const child of this.globe.children){if(child instanceof THREE.Mesh&&child!==this.sphere){child.geometry.dispose();(child.material as THREE.Material).dispose()}}
