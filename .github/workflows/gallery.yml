@@ -45,6 +45,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # The Pages artifact API can lag behind a successful upload for this large site.
+      - run: sleep 30
       - id: deploy
         uses: actions/deploy-pages@v4
 
