@@ -1,6 +1,6 @@
 # Ocean in Motion
 
-A two-mode public-facing ocean-current portal. **NASA Cinema** plays [NASA SVS Perpetual Ocean 2](https://svs.gsfc.nasa.gov/5505/) rendered media. **Data Explorer** animates this project's GPU particles through actual ECCO2 Cube92 velocity grids. The two modes show different years and different dimensionality.
+A public-facing ocean-current portal that animates GPU particles through real NASA OSCAR v2 or ECCO2 Cube92 numeric velocity grids. PACE ocean color can be layered over matching OSCAR dates.
 
 ## Run locally
 
@@ -9,24 +9,23 @@ From the repository root, with Node 20+ and Python 3.11:
 ```powershell
 npm install
 py -3.11 -m pip install -r engines/ocean-currents/pipeline/requirements.txt
-py -3.11 engines/ocean-in-motion/pipeline/nasa_media.py --verify-media --ingest-global
 py -3.11 engines/ocean-in-motion/pipeline/stage_pace.py
 npm run dev:ocean-in-motion
 ```
 
-Open the Local URL from Vite. `--ingest-global` downloads only NASA's 75 MB, 2048×1024 accelerated globe movie into ignored `static/nasa/`. The 70 regional 4096×2048 movies stay at NASA and load only when selected. Optionally run `py -3.11 engines/ocean-in-motion/pipeline/nasa_media.py --ingest-id level1_A_1` to cache that one regional movie under ignored `static/nasa/regions/`; set `VITE_NASA_REGIONAL_BASE_URL` to the published folder containing it. Do **not** download NASA's multi-terabyte frame archive. The prepared Data Explorer files contain 85 real global ECCO2 dates from July 2007 to July 2008 at the native 1440×720 quarter-degree resolution. The staged PACE numeric atlases add about 296 MB. Source NetCDF files stay in ignored `.local/`.
+Open the Local URL from Vite. The prepared ECCO2 files contain 85 real global dates from July 2007 to July 2008 at the native 1440×720 quarter-degree resolution. OSCAR supplies the recent daily current series. The staged PACE numeric atlases add about 296 MB. Source NetCDF files stay in ignored `.local/`.
 
-Build the static site with `npm run build:ocean-in-motion`. It writes `dist/ocean-in-motion/`; the locally ingested global movie is copied into this build. Put that directory on any static host. The host must serve MP4 with byte ranges for seeking, `.f16g`, `.q12g`, and `.q8g` as binary without recompression, WebP images, and JSON. Set suitable cache headers on versioned files. A separate data or media CDN must permit browser `GET` from the frontend origin. See `.env.example` for build-time URLs. Keep large media outside Git and publish it through object storage or a CDN, not a short-lived serverless proxy.
+Build the static site with `npm run build:ocean-in-motion`. It writes `dist/ocean-in-motion/`. Put that directory on a static host. The host must serve `.f16g`, `.q12g`, and `.q8g` as binary without recompression, WebP images, and JSON. Set suitable cache headers on versioned files. A separate data CDN must permit browser `GET` from the frontend origin. See `.env.example` for build-time URLs.
 
-NASA currently sends `Access-Control-Allow-Origin: https://tempo.multiverse.music` on the global MP4 and all 70 picker movies. A browser video element can play an original regional file directly, as tested, but that CORS policy prevents a normal cross-origin WebGL video texture or canvas export. The ingestion script is therefore required for the globe film unless a CDN hosts it with the correct CORS policy. The regional player uses the original NASA URL unless a regional CDN base is configured, and preserves its 2:1 aspect ratio. It does not render regional footage on the globe, since the picker provides no verified geographic bounds. PNG and WebM capture are available for same-origin globe and Data Explorer canvases; regional movie capture is disabled. PNG stills render at up to twice the live pixel ratio, capped at 4096 pixels on the longest side and the device's texture limit. The export notice reports the actual dimensions. For larger, deterministic offline video, use the existing [frame exporter](../ocean-currents/README.md#capture-and-export) with an appropriately prepared period and FFmpeg.
+PNG and WebM capture are available from the rendered globe. PNG stills render at up to twice the live pixel ratio, capped at 4096 pixels on the longest side and the device's texture limit. The export notice reports the actual dimensions. For larger, deterministic offline video, use the existing [frame exporter](../ocean-currents/README.md#capture-and-export) with an appropriately prepared period and FFmpeg.
 
 ## Provenance and the exact product limit
 
-NASA's [visualization page](https://svs.gsfc.nasa.gov/5425/) and [equirectangular media page](https://svs.gsfc.nasa.gov/5505/) describe the **2021–2023 ECCO2** input and depth-aware rendered particles. The [ECCO product guide](https://ecco-group.org/products.htm) lists ECCO Cube92 through 2023 on its native 18–30 km cube-sphere grid. The public [NASA NAS quarter-degree Cube92 archive readme](https://data.nas.nasa.gov/ecco/cs_510/readme.txt), however, explicitly ends at **2019-03-31**. A range request for `UVEL.1440x720x50.20221113.nc` returned HTTP 500 on November 23, 2026; the exact 2021–2023 film input files and their native-grid rotation metadata were not found in this public regular-grid archive. This project does not claim to reproduce NASA's film.
+The [ECCO product guide](https://ecco-group.org/products.htm) lists ECCO Cube92 through 2023 on its native 18–30 km cube-sphere grid. The public [NASA NAS quarter-degree Cube92 archive readme](https://data.nas.nasa.gov/ecco/cs_510/readme.txt) ends at **2019-03-31**. This portal uses the accessible quarter-degree product for its historical ECCO2 view.
 
-Data Explorer uses an **older, accessible product from the same ECCO2 Cube92 family**: the NASA NAS quarter-degree, 1440×720, latitude/longitude output. Its readme states that native vectors are already rotated to geographic east/north in this derivative. It supplies 3-day mean UVEL and VVEL in m/s, THETA in °C, and 50 depth levels. This portal uses only the top layer centered at **5 m**, with **horizontal** motion. Salinity and vertical velocity were not prepared, so there are no salinity or volumetric motion controls. The frontend does not substitute ECCO V4 or procedural flow. The 2007–2008 dates must never be interpreted as aligned with NASA's 2021–2023 film.
+The ECCO2 view uses the NASA NAS quarter-degree, 1440×720, latitude/longitude output. Its readme states that native vectors are already rotated to geographic east/north in this derivative. It supplies 3-day mean UVEL and VVEL in m/s, THETA in °C, and 50 depth levels. This portal uses only the top layer centered at **5 m**, with **horizontal** motion. Salinity and vertical velocity were not prepared, so there are no salinity or volumetric motion controls.
 
-The general [ECCO citation guidance](https://ecco-group.org/products.htm) requires the product and associated reference. Cite: ECCO Consortium, *ECCO2 Cube92*, dataset accessed November 23, 2026 from [NASA NAS](https://data.nas.nasa.gov/ecco/cs_510/), together with the product's scientific reference. NASA Cinema media credit: **NASA's Scientific Visualization Studio**. The viewer, interface, and Data Explorer particle renderer are this project's own code.
+The general [ECCO citation guidance](https://ecco-group.org/products.htm) requires the product and associated reference. Cite: ECCO Consortium, *ECCO2 Cube92*, dataset accessed November 23, 2026 from [NASA NAS](https://data.nas.nasa.gov/ecco/cs_510/), together with the product's scientific reference. The viewer, interface, and particle renderer are this project's own code.
 
 ## PACE ocean color layer
 

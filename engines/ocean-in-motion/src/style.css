@@ -75,3 +75,5 @@
   .pace-card label,.pace-date-help,.pace-unavailable p,.pace-caveat,.pace-scale-label,.legend small{font-size:12px}
   .pace-card .pace-title{font-size:12px}
 }
+
+@media(max-width:650px){.header{display:flex;justify-content:space-between;align-items:center}.header-actions{grid-area:auto}}
