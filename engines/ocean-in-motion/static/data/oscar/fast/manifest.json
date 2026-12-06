@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "ready",
-  "source": "OSCAR v2 near real time daily mixed layer currents, NASA PO.DAAC (8-day fast visual preview)",
+  "source": "OSCAR v2 near real time daily mixed layer currents, NASA PO.DAAC (compact daily fast visual preview)",
   "sourceUrl": "https://podaac.jpl.nasa.gov/dataset/oscar_l4_oc_nrt_v2.0",
   "product_id": "OSCAR_L4_OC_NRT_V2.0",
   "averaging_period": {
@@ -41,83 +41,7 @@
     "backdrop": "screen-resolution shading from numeric OSCAR u and v"
   },
   "provenance_note": "OSCAR is NASA funded and distributed through PO.DAAC; source metadata cites Copernicus altimetry and winds among its inputs.",
-  "gaps": [
-    {
-      "from": "2026-06-01T12:00:00Z",
-      "to": "2026-06-09T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-06-09T12:00:00Z",
-      "to": "2026-06-17T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-06-17T12:00:00Z",
-      "to": "2026-06-25T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-06-25T12:00:00Z",
-      "to": "2026-07-03T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-07-03T12:00:00Z",
-      "to": "2026-07-11T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-07-11T12:00:00Z",
-      "to": "2026-07-19T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-07-19T12:00:00Z",
-      "to": "2026-07-27T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-07-27T12:00:00Z",
-      "to": "2026-08-04T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-08-04T12:00:00Z",
-      "to": "2026-08-12T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-08-12T12:00:00Z",
-      "to": "2026-08-20T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-08-20T12:00:00Z",
-      "to": "2026-08-28T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-08-28T12:00:00Z",
-      "to": "2026-09-05T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-09-05T12:00:00Z",
-      "to": "2026-09-13T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-09-13T12:00:00Z",
-      "to": "2026-09-21T12:00:00Z",
-      "days": 7
-    },
-    {
-      "from": "2026-09-21T12:00:00Z",
-      "to": "2026-09-29T12:00:00Z",
-      "days": 7
-    }
-  ],
+  "gaps": [],
   "snapshots": [
     {
       "time": "2026-06-01T12:00:00Z",
@@ -141,6 +65,153 @@
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260601.nc"
     },
     {
+      "time": "2026-06-02T12:00:00Z",
+      "file": "snapshot-2026-06-02.q8g",
+      "sha256": "b1cb9fe1858f8cf0cd487a9508428069877083db69799963e5bad9c0c37bd772",
+      "ocean_cells": 669779,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-02T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-02T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260602.nc"
+    },
+    {
+      "time": "2026-06-03T12:00:00Z",
+      "file": "snapshot-2026-06-03.q8g",
+      "sha256": "01d5b825c1f9b7b33cc452a36f92bcf11f8198230a0848a05d8552ac40966a60",
+      "ocean_cells": 669827,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-03T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-03T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260603.nc"
+    },
+    {
+      "time": "2026-06-04T12:00:00Z",
+      "file": "snapshot-2026-06-04.q8g",
+      "sha256": "a3bcf0250d5e5ec0f1837234fbabcf58297733e9542b636d3bc3c5bf93b782e7",
+      "ocean_cells": 669813,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-04T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-04T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260604.nc"
+    },
+    {
+      "time": "2026-06-05T12:00:00Z",
+      "file": "snapshot-2026-06-05.q8g",
+      "sha256": "207a463d22e4b2031a73897ee3cec3a09a1e6087b12fe803b8052f9234c4254a",
+      "ocean_cells": 669799,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-05T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-05T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260605.nc"
+    },
+    {
+      "time": "2026-06-06T12:00:00Z",
+      "file": "snapshot-2026-06-06.q8g",
+      "sha256": "6b3c9ab62c2cfac3862d85014f3e93b9a0e46b3cf119daa68291c9d45ef6e296",
+      "ocean_cells": 669790,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-06T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-06T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260606.nc"
+    },
+    {
+      "time": "2026-06-07T12:00:00Z",
+      "file": "snapshot-2026-06-07.q8g",
+      "sha256": "751ce8d33037076359d791abeee2872e2cae21b6d04a5aca33853a87dbd9d247",
+      "ocean_cells": 669784,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-07T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-07T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260607.nc"
+    },
+    {
+      "time": "2026-06-08T12:00:00Z",
+      "file": "snapshot-2026-06-08.q8g",
+      "sha256": "be3fec1db2c55162e1ac66b042f14d8501f9f7221a2b6512a461fe3e828b3eb7",
+      "ocean_cells": 669789,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-08T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-08T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260608.nc"
+    },
+    {
       "time": "2026-06-09T12:00:00Z",
       "file": "snapshot-2026-06-09.q8g",
       "sha256": "849acb985b0290e545b9323b9e686eb2af28daaa88be3621a673b434119980a2",
@@ -160,6 +231,153 @@
         }
       },
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260609.nc"
+    },
+    {
+      "time": "2026-06-10T12:00:00Z",
+      "file": "snapshot-2026-06-10.q8g",
+      "sha256": "aa6ae7057031407e80db6d2e4c718e05c5ce225573a92dea289ee541158632a4",
+      "ocean_cells": 669792,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-10T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-10T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260610.nc"
+    },
+    {
+      "time": "2026-06-11T12:00:00Z",
+      "file": "snapshot-2026-06-11.q8g",
+      "sha256": "65f6cf1092f9ea607e86a124a3d5967463238261264d61f289db10851d44d035",
+      "ocean_cells": 669785,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-11T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-11T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260611.nc"
+    },
+    {
+      "time": "2026-06-12T12:00:00Z",
+      "file": "snapshot-2026-06-12.q8g",
+      "sha256": "14547cdf6e4dbfac068a68ad024a7e8faaf01d9f9df1e55744e9ae226d69a7ef",
+      "ocean_cells": 669787,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-12T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-12T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260612.nc"
+    },
+    {
+      "time": "2026-06-13T12:00:00Z",
+      "file": "snapshot-2026-06-13.q8g",
+      "sha256": "017d9ab53b79e3ad76b94d6b6d69407a0ca218a79cb9d06cc134462cd32ad767",
+      "ocean_cells": 669776,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-13T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-13T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260613.nc"
+    },
+    {
+      "time": "2026-06-14T12:00:00Z",
+      "file": "snapshot-2026-06-14.q8g",
+      "sha256": "67fc644ee8667caaad04089e4c42ae3098f003967a533098333d629e9841d1ef",
+      "ocean_cells": 669760,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-14T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-14T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260614.nc"
+    },
+    {
+      "time": "2026-06-15T12:00:00Z",
+      "file": "snapshot-2026-06-15.q8g",
+      "sha256": "d13034845d620ecda1aff1dc0fac85df86b002154deb742285f7f555610b4f69",
+      "ocean_cells": 669761,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-15T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-15T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260615.nc"
+    },
+    {
+      "time": "2026-06-16T12:00:00Z",
+      "file": "snapshot-2026-06-16.q8g",
+      "sha256": "1799ee223c306116579811765e20912a22f97274364f47b704a46683b528b3e2",
+      "ocean_cells": 669762,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-16T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-16T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260616.nc"
     },
     {
       "time": "2026-06-17T12:00:00Z",
@@ -183,6 +401,153 @@
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260617.nc"
     },
     {
+      "time": "2026-06-18T12:00:00Z",
+      "file": "snapshot-2026-06-18.q8g",
+      "sha256": "de9d710a81ad21370e546620f50dfe7a6241b47098bf57ff773b2cecd250e39b",
+      "ocean_cells": 669751,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-18T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-18T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260618.nc"
+    },
+    {
+      "time": "2026-06-19T12:00:00Z",
+      "file": "snapshot-2026-06-19.q8g",
+      "sha256": "fa84565b710ebeb4001fa73da7fb697a54af9b019f90b5d27655117301e49cc3",
+      "ocean_cells": 669758,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-19T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-19T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260619.nc"
+    },
+    {
+      "time": "2026-06-20T12:00:00Z",
+      "file": "snapshot-2026-06-20.q8g",
+      "sha256": "748bf94382602f0093f0ff567cf2766f06f640c59b88105d43ef0614f09d5135",
+      "ocean_cells": 669771,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-20T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-20T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260620.nc"
+    },
+    {
+      "time": "2026-06-21T12:00:00Z",
+      "file": "snapshot-2026-06-21.q8g",
+      "sha256": "3e33c44f3dfc5fe4555d89f9c1dcce0c0e433dab88eaebe4db295b864021c5e9",
+      "ocean_cells": 669777,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-21T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-21T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260621.nc"
+    },
+    {
+      "time": "2026-06-22T12:00:00Z",
+      "file": "snapshot-2026-06-22.q8g",
+      "sha256": "b64c39ceccf24caba14db6120dd70d3acda67d511381ed6a54238c01e5c3d026",
+      "ocean_cells": 669773,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-22T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-22T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260622.nc"
+    },
+    {
+      "time": "2026-06-23T12:00:00Z",
+      "file": "snapshot-2026-06-23.q8g",
+      "sha256": "bc188c2ab034361573b9cf43f38d17bf80902821606a065e5ff252718bca3006",
+      "ocean_cells": 669752,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-23T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-23T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260623.nc"
+    },
+    {
+      "time": "2026-06-24T12:00:00Z",
+      "file": "snapshot-2026-06-24.q8g",
+      "sha256": "538d469e8f06e85efc73abffe536e00146e0563f8cc478ead592d88c1660a2ee",
+      "ocean_cells": 669755,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-24T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-24T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260624.nc"
+    },
+    {
       "time": "2026-06-25T12:00:00Z",
       "file": "snapshot-2026-06-25.q8g",
       "sha256": "11dca2e734aeb90ac7fc649fa3d8d71c3413e4b6d43ab8f0ddd189db04cea50c",
@@ -202,6 +567,153 @@
         }
       },
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260625.nc"
+    },
+    {
+      "time": "2026-06-26T12:00:00Z",
+      "file": "snapshot-2026-06-26.q8g",
+      "sha256": "0f294b2578aae45e4a30813bfc19b1830341e60da7882e36169a4160867bfdbb",
+      "ocean_cells": 669771,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-26T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-26T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260626.nc"
+    },
+    {
+      "time": "2026-06-27T12:00:00Z",
+      "file": "snapshot-2026-06-27.q8g",
+      "sha256": "ffeaddc3b8acdd8d7231d2a9e9755d1c54fc48581266030cc4f588bfd9164a5d",
+      "ocean_cells": 669755,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-27T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-27T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260627.nc"
+    },
+    {
+      "time": "2026-06-28T12:00:00Z",
+      "file": "snapshot-2026-06-28.q8g",
+      "sha256": "d5d9f951a166d3af4ee9192c7c17ea6ef5949c5cb3ba9dab875c3d206896665d",
+      "ocean_cells": 669772,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-28T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-28T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260628.nc"
+    },
+    {
+      "time": "2026-06-29T12:00:00Z",
+      "file": "snapshot-2026-06-29.q8g",
+      "sha256": "5681e07e647e4b4a91e24c8383bcfd9b41fbd33d7a79d0ea29884a0efc822b50",
+      "ocean_cells": 669769,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-29T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-29T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260629.nc"
+    },
+    {
+      "time": "2026-06-30T12:00:00Z",
+      "file": "snapshot-2026-06-30.q8g",
+      "sha256": "5fa6a85cd2126fb7e3195c0faa04687bd809a8b89abc4810cf8d817b20697de0",
+      "ocean_cells": 669766,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-30T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-06-30T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260630.nc"
+    },
+    {
+      "time": "2026-07-01T12:00:00Z",
+      "file": "snapshot-2026-07-01.q8g",
+      "sha256": "98474cf4ffa26ae4c99e8673ff2ac0b131841cbb49753b5da708638da79ccb74",
+      "ocean_cells": 669764,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-01T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-01T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260701.nc"
+    },
+    {
+      "time": "2026-07-02T12:00:00Z",
+      "file": "snapshot-2026-07-02.q8g",
+      "sha256": "13039b54f0c1ad3ba7d80934430d7637e991030a5bfa7d0f1159ff41083a2412",
+      "ocean_cells": 669765,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-02T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-02T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260702.nc"
     },
     {
       "time": "2026-07-03T12:00:00Z",
@@ -225,6 +737,153 @@
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260703.nc"
     },
     {
+      "time": "2026-07-04T12:00:00Z",
+      "file": "snapshot-2026-07-04.q8g",
+      "sha256": "6e8011c473aaea81f8e05d9fbeacc0bd9caf425e46ddc17afe60e83f0aa745da",
+      "ocean_cells": 669744,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-04T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-04T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260704.nc"
+    },
+    {
+      "time": "2026-07-05T12:00:00Z",
+      "file": "snapshot-2026-07-05.q8g",
+      "sha256": "b7688e9c3dcb8fd4c86152854028cfa52c226ecd13da8e17578c4c2e2bffafb8",
+      "ocean_cells": 669755,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-05T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-05T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260705.nc"
+    },
+    {
+      "time": "2026-07-06T12:00:00Z",
+      "file": "snapshot-2026-07-06.q8g",
+      "sha256": "8d8df951a9c5864834b6c88002469acd29565f5d237b7d572a38fa66ab5d7e32",
+      "ocean_cells": 669768,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-06T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-06T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260706.nc"
+    },
+    {
+      "time": "2026-07-07T12:00:00Z",
+      "file": "snapshot-2026-07-07.q8g",
+      "sha256": "bc5f68fa04a6ab4170d08ab38622dbe54874475cfe4fedf5a92de61bfcddbe57",
+      "ocean_cells": 669752,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-07T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-07T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260707.nc"
+    },
+    {
+      "time": "2026-07-08T12:00:00Z",
+      "file": "snapshot-2026-07-08.q8g",
+      "sha256": "f91ea36f9275aa87c311b915231f0ad4eefed1b09693d2f456ba4fdba7c2068a",
+      "ocean_cells": 669754,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-08T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-08T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260708.nc"
+    },
+    {
+      "time": "2026-07-09T12:00:00Z",
+      "file": "snapshot-2026-07-09.q8g",
+      "sha256": "c284ebd876c1b382d5815fd561336eb61729a225cac9b680037a54a9ba0c04e7",
+      "ocean_cells": 669762,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-09T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-09T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260709.nc"
+    },
+    {
+      "time": "2026-07-10T12:00:00Z",
+      "file": "snapshot-2026-07-10.q8g",
+      "sha256": "2eff8c85bafb161768ef25027b7aef76042d2dd20ec639135972036002900aa8",
+      "ocean_cells": 669774,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-10T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-10T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260710.nc"
+    },
+    {
       "time": "2026-07-11T12:00:00Z",
       "file": "snapshot-2026-07-11.q8g",
       "sha256": "d647a2e12ed3ca2fe9288d60afc9b577a8c9c956b77f4b7767aecb7086b75d73",
@@ -244,6 +903,153 @@
         }
       },
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260711.nc"
+    },
+    {
+      "time": "2026-07-12T12:00:00Z",
+      "file": "snapshot-2026-07-12.q8g",
+      "sha256": "b8eb087b9151897f0130f505ebe57b283a23e53ef2b7f29ccf2ba3840904f5a2",
+      "ocean_cells": 669810,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-12T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-12T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260712.nc"
+    },
+    {
+      "time": "2026-07-13T12:00:00Z",
+      "file": "snapshot-2026-07-13.q8g",
+      "sha256": "0408aacec157e845cfbeac3f100c90de2731c8bd863534a7153b2f57a5daec03",
+      "ocean_cells": 669814,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-13T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-13T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260713.nc"
+    },
+    {
+      "time": "2026-07-14T12:00:00Z",
+      "file": "snapshot-2026-07-14.q8g",
+      "sha256": "02288961b5ea276c6885636d99c85fd2b15fdcca1e36eb7e3d96407100e91917",
+      "ocean_cells": 669816,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-14T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-14T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260714.nc"
+    },
+    {
+      "time": "2026-07-15T12:00:00Z",
+      "file": "snapshot-2026-07-15.q8g",
+      "sha256": "e53aef1772ae912630f3efc5cad21183ea458f4450eee9d03f3f0db38103bb3c",
+      "ocean_cells": 669823,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-15T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-15T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260715.nc"
+    },
+    {
+      "time": "2026-07-16T12:00:00Z",
+      "file": "snapshot-2026-07-16.q8g",
+      "sha256": "a73174fefc7c3dfc879ca204a73980a3724087c31d34f9d991c303979723f489",
+      "ocean_cells": 669811,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-16T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-16T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260716.nc"
+    },
+    {
+      "time": "2026-07-17T12:00:00Z",
+      "file": "snapshot-2026-07-17.q8g",
+      "sha256": "2b81898939e5e9446d03024335b529d6617c00a729acbea8d848e23c97729cf8",
+      "ocean_cells": 669805,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-17T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-17T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260717.nc"
+    },
+    {
+      "time": "2026-07-18T12:00:00Z",
+      "file": "snapshot-2026-07-18.q8g",
+      "sha256": "8dcb5e6ff30f6948b5e64094e7dbce0233d7c6622c735e954b802a36af5d3d0d",
+      "ocean_cells": 669790,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-18T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-18T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260718.nc"
     },
     {
       "time": "2026-07-19T12:00:00Z",
@@ -267,6 +1073,153 @@
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260719.nc"
     },
     {
+      "time": "2026-07-20T12:00:00Z",
+      "file": "snapshot-2026-07-20.q8g",
+      "sha256": "f1286bc5d1242ada6192356ae5207eb03a0391f5f02b7c8d090cfc3ffa629cde",
+      "ocean_cells": 669809,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-20T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-20T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260720.nc"
+    },
+    {
+      "time": "2026-07-21T12:00:00Z",
+      "file": "snapshot-2026-07-21.q8g",
+      "sha256": "bb11c7f702825168711d419a1295c00c7a7acd50e2a227d5efa55fee0b862e6f",
+      "ocean_cells": 669805,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-21T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-21T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260721.nc"
+    },
+    {
+      "time": "2026-07-22T12:00:00Z",
+      "file": "snapshot-2026-07-22.q8g",
+      "sha256": "703a7a1abd98ab968197a5da515a20226938af362c24fec3c5c7044bd89cba80",
+      "ocean_cells": 669793,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-22T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-22T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260722.nc"
+    },
+    {
+      "time": "2026-07-23T12:00:00Z",
+      "file": "snapshot-2026-07-23.q8g",
+      "sha256": "4974b6db96387d1e91dfdb995b526cb2930f4cb01c1b90c3d81a373de2d1fa8a",
+      "ocean_cells": 669789,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-23T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-23T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260723.nc"
+    },
+    {
+      "time": "2026-07-24T12:00:00Z",
+      "file": "snapshot-2026-07-24.q8g",
+      "sha256": "70b6dee4d625ba15c1ee363171299a0a7a9fe9c095b5ae4c5eb362c8db63e1ab",
+      "ocean_cells": 669774,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-24T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-24T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260724.nc"
+    },
+    {
+      "time": "2026-07-25T12:00:00Z",
+      "file": "snapshot-2026-07-25.q8g",
+      "sha256": "bbdf7ccc737c19ae9a18d5e0d56f3cb0246d132ac97edcf5be96756689a61ff2",
+      "ocean_cells": 669788,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-25T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-25T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260725.nc"
+    },
+    {
+      "time": "2026-07-26T12:00:00Z",
+      "file": "snapshot-2026-07-26.q8g",
+      "sha256": "78e01196fa87b11c0e1f11d5967e6b7d8676f7bad07e6178b385c8d10ef3b543",
+      "ocean_cells": 669802,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-26T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-26T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260726.nc"
+    },
+    {
       "time": "2026-07-27T12:00:00Z",
       "file": "snapshot-2026-07-27.q8g",
       "sha256": "8ed43087a7bdf2c072f7c6adc06a2bf1c0d89739875de9d26a78668f3280306b",
@@ -286,6 +1239,153 @@
         }
       },
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260727.nc"
+    },
+    {
+      "time": "2026-07-28T12:00:00Z",
+      "file": "snapshot-2026-07-28.q8g",
+      "sha256": "1d8d64185aec247b9d976e41eff5e48d2d4da170cc849f89f0e78bc9508f6999",
+      "ocean_cells": 669817,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-28T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-28T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260728.nc"
+    },
+    {
+      "time": "2026-07-29T12:00:00Z",
+      "file": "snapshot-2026-07-29.q8g",
+      "sha256": "b155e3764cc93bf879951bed659fd55a6fc4bfe9cbd03320ceda7df3c396b3c3",
+      "ocean_cells": 669818,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-29T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-29T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260729.nc"
+    },
+    {
+      "time": "2026-07-30T12:00:00Z",
+      "file": "snapshot-2026-07-30.q8g",
+      "sha256": "21c6c6f26bbac13ae47a6f8d3ee69dc360dabc3d2aab79f411af805ce04c3142",
+      "ocean_cells": 669825,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-30T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-30T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260730.nc"
+    },
+    {
+      "time": "2026-07-31T12:00:00Z",
+      "file": "snapshot-2026-07-31.q8g",
+      "sha256": "1da1cf9077d29ed825e7b2e6f81e33c1327b18a610af0baf74f4a4b0ada9a2b5",
+      "ocean_cells": 669792,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-31T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-07-31T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260731.nc"
+    },
+    {
+      "time": "2026-08-01T12:00:00Z",
+      "file": "snapshot-2026-08-01.q8g",
+      "sha256": "d1bd316c06a246f08f9d72f6c56538ed0f158c54fe7bd0f85c4da797a65c58d5",
+      "ocean_cells": 669791,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-01T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-01T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260801.nc"
+    },
+    {
+      "time": "2026-08-02T12:00:00Z",
+      "file": "snapshot-2026-08-02.q8g",
+      "sha256": "01bb9881261cfc1be67f4e25d723401a25cf1af6abbc26577532cd32d1f8e5c3",
+      "ocean_cells": 669785,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-02T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-02T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260802.nc"
+    },
+    {
+      "time": "2026-08-03T12:00:00Z",
+      "file": "snapshot-2026-08-03.q8g",
+      "sha256": "197165500177249d5979d2d2426504b0258eab7edc3e775f5f596fc46722ee22",
+      "ocean_cells": 669763,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-03T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-03T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260803.nc"
     },
     {
       "time": "2026-08-04T12:00:00Z",
@@ -309,6 +1409,153 @@
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260804.nc"
     },
     {
+      "time": "2026-08-05T12:00:00Z",
+      "file": "snapshot-2026-08-05.q8g",
+      "sha256": "0c6d07cfef4930910743bc95ca54e04fe061ddd8a05d7169f1c5c141bc5109b4",
+      "ocean_cells": 669754,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-05T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-05T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260805.nc"
+    },
+    {
+      "time": "2026-08-06T12:00:00Z",
+      "file": "snapshot-2026-08-06.q8g",
+      "sha256": "f0bf37b2488eb9029d87cc54dc591ec755bc3e6f152a842998d4a08b9ab0b4ec",
+      "ocean_cells": 669736,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-06T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-06T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260806.nc"
+    },
+    {
+      "time": "2026-08-07T12:00:00Z",
+      "file": "snapshot-2026-08-07.q8g",
+      "sha256": "cc0061e7500d1efa6561cd0fc5159855a9b5353db0cd0d9498fcd27c9d54a047",
+      "ocean_cells": 669748,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-07T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-07T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260807.nc"
+    },
+    {
+      "time": "2026-08-08T12:00:00Z",
+      "file": "snapshot-2026-08-08.q8g",
+      "sha256": "05aacc7af0e5efeed670189dcf2e7cac51056aff38bf80193385a7d13b3e86bf",
+      "ocean_cells": 669770,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-08T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-08T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260808.nc"
+    },
+    {
+      "time": "2026-08-09T12:00:00Z",
+      "file": "snapshot-2026-08-09.q8g",
+      "sha256": "ced053d82cd147a4cca740c961bdd2ffa26a95c8b559840989a1adfb09ed09e2",
+      "ocean_cells": 669759,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-09T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-09T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260809.nc"
+    },
+    {
+      "time": "2026-08-10T12:00:00Z",
+      "file": "snapshot-2026-08-10.q8g",
+      "sha256": "2700cf9944447655283e77e84b855f97ef9b9c223cfa956f7d2eb9a4cf989745",
+      "ocean_cells": 669782,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-10T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-10T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260810.nc"
+    },
+    {
+      "time": "2026-08-11T12:00:00Z",
+      "file": "snapshot-2026-08-11.q8g",
+      "sha256": "f120380ae3016053c98c1d9a11f1961decfdec5b68135c20546b5eb1f89786b4",
+      "ocean_cells": 669775,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-11T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-11T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260811.nc"
+    },
+    {
       "time": "2026-08-12T12:00:00Z",
       "file": "snapshot-2026-08-12.q8g",
       "sha256": "e59ff451740f9acf21d8f0a8f6ad5554ec54e0dc48c93cc8aacc97981c607fa9",
@@ -328,6 +1575,153 @@
         }
       },
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260812.nc"
+    },
+    {
+      "time": "2026-08-13T12:00:00Z",
+      "file": "snapshot-2026-08-13.q8g",
+      "sha256": "9ca9a0cdd58cba701562746d560fa6506e086db24a38de9de72f698ca8890d41",
+      "ocean_cells": 669765,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-13T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-13T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260813.nc"
+    },
+    {
+      "time": "2026-08-14T12:00:00Z",
+      "file": "snapshot-2026-08-14.q8g",
+      "sha256": "bba2b6cbe4b36034863028839e6f81f193f1828fad319748735e6767dffc94c1",
+      "ocean_cells": 669757,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-14T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-14T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260814.nc"
+    },
+    {
+      "time": "2026-08-15T12:00:00Z",
+      "file": "snapshot-2026-08-15.q8g",
+      "sha256": "4dcb616611c5efe531bf5992141ff26d1a74a8535ababecad019b79ae85b435d",
+      "ocean_cells": 669757,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-15T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-15T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260815.nc"
+    },
+    {
+      "time": "2026-08-16T12:00:00Z",
+      "file": "snapshot-2026-08-16.q8g",
+      "sha256": "1f2c2ab7f81940e50e98a9b75f929834fcf4a7ba9539273b372ebadcf87a8fa8",
+      "ocean_cells": 669766,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-16T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-16T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260816.nc"
+    },
+    {
+      "time": "2026-08-17T12:00:00Z",
+      "file": "snapshot-2026-08-17.q8g",
+      "sha256": "897fd91a718913106500f3aa9b234791994f58f2e87971137a8671b9d96057af",
+      "ocean_cells": 669769,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-17T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-17T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260817.nc"
+    },
+    {
+      "time": "2026-08-18T12:00:00Z",
+      "file": "snapshot-2026-08-18.q8g",
+      "sha256": "bd2a926689270c3f87146476e19beedbeb0136d213cbd1455faf154190c92586",
+      "ocean_cells": 669767,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-18T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-18T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260818.nc"
+    },
+    {
+      "time": "2026-08-19T12:00:00Z",
+      "file": "snapshot-2026-08-19.q8g",
+      "sha256": "70428404e2d72d6f3c3808f237d09691deaf8ff7e3f40cf433928d160ad0b0c3",
+      "ocean_cells": 669759,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-19T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-19T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260819.nc"
     },
     {
       "time": "2026-08-20T12:00:00Z",
@@ -351,6 +1745,153 @@
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260820.nc"
     },
     {
+      "time": "2026-08-21T12:00:00Z",
+      "file": "snapshot-2026-08-21.q8g",
+      "sha256": "e99550cc5afa2ae38032ac48218f0706a42c2b5b99a8bba69e57370ce9ad300a",
+      "ocean_cells": 669781,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-21T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-21T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260821.nc"
+    },
+    {
+      "time": "2026-08-22T12:00:00Z",
+      "file": "snapshot-2026-08-22.q8g",
+      "sha256": "3a975c3c8fb855b6937463e84457112240e0973bb723e1785c7c47d5b08d40c2",
+      "ocean_cells": 669776,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-22T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-22T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260822.nc"
+    },
+    {
+      "time": "2026-08-23T12:00:00Z",
+      "file": "snapshot-2026-08-23.q8g",
+      "sha256": "04cd6c3d564a5f443f3a1d5dead2b51bafe2cc60a2e8130cfe595fdcafa5de89",
+      "ocean_cells": 669766,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-23T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-23T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260823.nc"
+    },
+    {
+      "time": "2026-08-24T12:00:00Z",
+      "file": "snapshot-2026-08-24.q8g",
+      "sha256": "639c73d59a13b262d77f1fd348d1e70fccb391063ab859c343dcd01241698f9e",
+      "ocean_cells": 669760,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-24T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-24T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260824.nc"
+    },
+    {
+      "time": "2026-08-25T12:00:00Z",
+      "file": "snapshot-2026-08-25.q8g",
+      "sha256": "28b9f5bc4697ef5749658b94b1e7b4913270ab90e5bb0fb151cebc26459e6a02",
+      "ocean_cells": 669744,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-25T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-25T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260825.nc"
+    },
+    {
+      "time": "2026-08-26T12:00:00Z",
+      "file": "snapshot-2026-08-26.q8g",
+      "sha256": "51c447ae8db2b731998ee47d494edd0bac949dfe0775cb679cfc00511cf7ae2c",
+      "ocean_cells": 669761,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-26T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-26T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260826.nc"
+    },
+    {
+      "time": "2026-08-27T12:00:00Z",
+      "file": "snapshot-2026-08-27.q8g",
+      "sha256": "1eb43ec81176c7a0bb5aed1e49cf211cc29707189a43a26d28b117410b2cad18",
+      "ocean_cells": 669759,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-27T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-27T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260827.nc"
+    },
+    {
       "time": "2026-08-28T12:00:00Z",
       "file": "snapshot-2026-08-28.q8g",
       "sha256": "5215c53d428604e9f403d9d7f42dcbfcfb26142a76d600cad4e5d5bca255bc68",
@@ -370,6 +1911,153 @@
         }
       },
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260828.nc"
+    },
+    {
+      "time": "2026-08-29T12:00:00Z",
+      "file": "snapshot-2026-08-29.q8g",
+      "sha256": "3293ddb78ad71f08f9185ad4391b864040847a8a569a702d1193f972851fd4fb",
+      "ocean_cells": 669738,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-29T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-29T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260829.nc"
+    },
+    {
+      "time": "2026-08-30T12:00:00Z",
+      "file": "snapshot-2026-08-30.q8g",
+      "sha256": "369887ddcd92d07c6287549e02312bb8cb9bebfa939ef22eba30040d164c5456",
+      "ocean_cells": 669734,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-30T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-30T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260830.nc"
+    },
+    {
+      "time": "2026-08-31T12:00:00Z",
+      "file": "snapshot-2026-08-31.q8g",
+      "sha256": "e4b37877f83a42432653ec8dd63b38ef991fcc4c81c0213b8850e2e01693cb72",
+      "ocean_cells": 669727,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-31T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-08-31T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260831.nc"
+    },
+    {
+      "time": "2026-09-01T12:00:00Z",
+      "file": "snapshot-2026-09-01.q8g",
+      "sha256": "79f2f4212e5b5e89a2a93ca897100946da1f7ecb7936e4e2d42836777f76881f",
+      "ocean_cells": 669735,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-01T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-01T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260901.nc"
+    },
+    {
+      "time": "2026-09-02T12:00:00Z",
+      "file": "snapshot-2026-09-02.q8g",
+      "sha256": "ea418b8db139e37febb4506924708759dc73cf0d371da22e8335f5a0bf386dd9",
+      "ocean_cells": 669743,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-02T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-02T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260902.nc"
+    },
+    {
+      "time": "2026-09-03T12:00:00Z",
+      "file": "snapshot-2026-09-03.q8g",
+      "sha256": "862d72072a62e271c7c930dc03dc27c51f74299147f802338d4b2caa37c9e13d",
+      "ocean_cells": 669749,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-03T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-03T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260903.nc"
+    },
+    {
+      "time": "2026-09-04T12:00:00Z",
+      "file": "snapshot-2026-09-04.q8g",
+      "sha256": "1c6e8a08194f2de702d3f907e901f4471d90b7b2ded62e5fcd19ec46504eb608",
+      "ocean_cells": 669736,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-04T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-04T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260904.nc"
     },
     {
       "time": "2026-09-05T12:00:00Z",
@@ -393,6 +2081,153 @@
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260905.nc"
     },
     {
+      "time": "2026-09-06T12:00:00Z",
+      "file": "snapshot-2026-09-06.q8g",
+      "sha256": "53b2a88b201e23e2e11def562e2ab3c57610b53216043995009f7de71c5c9461",
+      "ocean_cells": 669752,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-06T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-06T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260906.nc"
+    },
+    {
+      "time": "2026-09-07T12:00:00Z",
+      "file": "snapshot-2026-09-07.q8g",
+      "sha256": "a976a4b6f7a2bb7dba176f0f52db15322c033f6e9c3fc1d60386f30dbfde144a",
+      "ocean_cells": 669754,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-07T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-07T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260907.nc"
+    },
+    {
+      "time": "2026-09-08T12:00:00Z",
+      "file": "snapshot-2026-09-08.q8g",
+      "sha256": "6f52831d7ea204d79e2e60f1ce00b45703a73eae620fe8a54075a1208a9f7694",
+      "ocean_cells": 669739,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-08T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-08T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260908.nc"
+    },
+    {
+      "time": "2026-09-09T12:00:00Z",
+      "file": "snapshot-2026-09-09.q8g",
+      "sha256": "075379e4588db891f5b9dbb041899cbbdbb92a5b1a9e55d2ac49cf9d3a8586b5",
+      "ocean_cells": 669755,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-09T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-09T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260909.nc"
+    },
+    {
+      "time": "2026-09-10T12:00:00Z",
+      "file": "snapshot-2026-09-10.q8g",
+      "sha256": "62b4514d8bf832de8254fe5280dab17f4da80fbf84b85c3beec2229ba5d8244e",
+      "ocean_cells": 669733,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-10T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-10T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260910.nc"
+    },
+    {
+      "time": "2026-09-11T12:00:00Z",
+      "file": "snapshot-2026-09-11.q8g",
+      "sha256": "c5fc6be5ccefe7d39c8be9f4b39d9b8f5da41b3cc426cd01e31f4c9c6690b96b",
+      "ocean_cells": 669718,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-11T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-11T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260911.nc"
+    },
+    {
+      "time": "2026-09-12T12:00:00Z",
+      "file": "snapshot-2026-09-12.q8g",
+      "sha256": "b34fa4cf988f45eaba92297664f3873be802c54854bba6f243a5644c4b26c3ed",
+      "ocean_cells": 669717,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-12T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-12T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260912.nc"
+    },
+    {
       "time": "2026-09-13T12:00:00Z",
       "file": "snapshot-2026-09-13.q8g",
       "sha256": "563902a36b77b46b70aa654c2d7f9318670bb46435d06345f1477ede1dac80c6",
@@ -414,6 +2249,153 @@
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260913.nc"
     },
     {
+      "time": "2026-09-14T12:00:00Z",
+      "file": "snapshot-2026-09-14.q8g",
+      "sha256": "96db7842af8910624d108a5fe2a43d0c73610a2bb61323f1e6e94be9b03830be",
+      "ocean_cells": 669718,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-14T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-14T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260914.nc"
+    },
+    {
+      "time": "2026-09-15T12:00:00Z",
+      "file": "snapshot-2026-09-15.q8g",
+      "sha256": "dd00736a7306897e7346e07dacf2e3d068914bdc8bdcce770f966062bb73bd9e",
+      "ocean_cells": 669729,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-15T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-15T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260915.nc"
+    },
+    {
+      "time": "2026-09-16T12:00:00Z",
+      "file": "snapshot-2026-09-16.q8g",
+      "sha256": "2b0d7198ea9deb62f8704c6070cc504f49e542bb2695a047509bbccb1ab62e1e",
+      "ocean_cells": 669719,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-16T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-16T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260916.nc"
+    },
+    {
+      "time": "2026-09-17T12:00:00Z",
+      "file": "snapshot-2026-09-17.q8g",
+      "sha256": "bbdcb8744583dc76e0bdebbf07d3af4b6e3cccdb77abb7b2532728e561351bfd",
+      "ocean_cells": 669718,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-17T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-17T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260917.nc"
+    },
+    {
+      "time": "2026-09-18T12:00:00Z",
+      "file": "snapshot-2026-09-18.q8g",
+      "sha256": "afeba3afeab04bbcb85b4854b37d8bda424444e3ed3cdcf1fab86bcdc8b90bd1",
+      "ocean_cells": 669760,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-18T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-18T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260918.nc"
+    },
+    {
+      "time": "2026-09-19T12:00:00Z",
+      "file": "snapshot-2026-09-19.q8g",
+      "sha256": "9b22f7db15ee557c4b8484b65d9329d6e3269a8907934fcc29da0168293fd014",
+      "ocean_cells": 669791,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-19T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-19T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260919.nc"
+    },
+    {
+      "time": "2026-09-20T12:00:00Z",
+      "file": "snapshot-2026-09-20.q8g",
+      "sha256": "59e824591a1b6b5c11b2d9f010b5e352b43d2b0fd583121d85c42bb6158ce7a9",
+      "ocean_cells": 669796,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-20T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-20T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260920.nc"
+    },
+    {
       "time": "2026-09-21T12:00:00Z",
       "file": "snapshot-2026-09-21.q8g",
       "sha256": "b4e39d580c48619c5f068b0aaa230dd92d61e6e732ac5213069357e72eaf7ace",
@@ -433,6 +2415,153 @@
         }
       },
       "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260921.nc"
+    },
+    {
+      "time": "2026-09-22T12:00:00Z",
+      "file": "snapshot-2026-09-22.q8g",
+      "sha256": "bd68ccc65e9430a4bb5d7824dabbb619c5b6e431951eaaa145259f4be7fd83e7",
+      "ocean_cells": 669804,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-22T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-22T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260922.nc"
+    },
+    {
+      "time": "2026-09-23T12:00:00Z",
+      "file": "snapshot-2026-09-23.q8g",
+      "sha256": "9d97d6fcb29ae114f18abd54f71c5f0adcb95628db544d679a46d492c22be1fb",
+      "ocean_cells": 669799,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-23T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-23T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260923.nc"
+    },
+    {
+      "time": "2026-09-24T12:00:00Z",
+      "file": "snapshot-2026-09-24.q8g",
+      "sha256": "8bc2914b933f97da7af622451b271ea5c3994e827bb0742222ef5ff7a6265a3d",
+      "ocean_cells": 669806,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-24T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-24T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260924.nc"
+    },
+    {
+      "time": "2026-09-25T12:00:00Z",
+      "file": "snapshot-2026-09-25.q8g",
+      "sha256": "46954803d0855edf71bf76f87d1454192cdd7ae79f99f10fba98646304ad1cb9",
+      "ocean_cells": 669800,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-25T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-25T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260925.nc"
+    },
+    {
+      "time": "2026-09-26T12:00:00Z",
+      "file": "snapshot-2026-09-26.q8g",
+      "sha256": "1069fbe057db0984730ea4a31a246f1426367b87b63449864db4a4790b6cc910",
+      "ocean_cells": 669810,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-26T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-26T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260926.nc"
+    },
+    {
+      "time": "2026-09-27T12:00:00Z",
+      "file": "snapshot-2026-09-27.q8g",
+      "sha256": "88dabc46c67143c3c904a3b220ac46b0bebb27344fe6eac1deb0b3a105b5bdfa",
+      "ocean_cells": 669800,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-27T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-27T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260927.nc"
+    },
+    {
+      "time": "2026-09-28T12:00:00Z",
+      "file": "snapshot-2026-09-28.q8g",
+      "sha256": "0917f0e10c124e5322345541547b99098fd7df2a78475d258c20801469c99104",
+      "ocean_cells": 669773,
+      "source_fields": {
+        "u": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-28T12:00:00Z"
+        },
+        "v": {
+          "units": "m s-1",
+          "depth_value": 0,
+          "depth_units": "mixed layer (top 30 m)",
+          "time": "2026-09-28T12:00:00Z"
+        }
+      },
+      "source_granule": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_NRT_V2.0/oscar_currents_nrt_20260928.nc"
     },
     {
       "time": "2026-09-29T12:00:00Z",
@@ -461,9 +2590,9 @@
     "source_kind": "near real time satellite analysis"
   },
   "fast_preview": {
-    "sample_every_days": 8,
+    "sample_every_days": 1,
     "source_dates": 121,
-    "sampled_dates": 16,
-    "note": "Visual interpolation between sampled NASA OSCAR daily fields; use normal speed for every source date."
+    "sampled_dates": 121,
+    "note": "All NASA OSCAR daily fields are present; velocities are compacted to 8-bit for fast playback."
   }
 }

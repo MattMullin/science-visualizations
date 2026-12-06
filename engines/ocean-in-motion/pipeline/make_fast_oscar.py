@@ -1,9 +1,8 @@
-"""Build a low-bandwidth, temporally sampled OSCAR preview for fast playback.
+"""Build low-bandwidth daily OSCAR fields for fast playback.
 
-The preview retains the original 0.25-degree geographic grid. It samples every
-eighth real daily field and quantizes velocity to one byte per component; the
-viewer labels interpolation between these source dates. Full daily fields stay
-available for normal playback and exact date inspection.
+The preview retains every real daily field on its original 0.25-degree grid,
+while quantizing velocity to one byte per component. Full 12-bit daily fields
+remain available for normal playback and exact date inspection.
 """
 from __future__ import annotations
 
@@ -18,12 +17,12 @@ from pathlib import Path
 import numpy as np
 
 
-def build(source: Path, target: Path, stride: int = 8) -> dict:
+def build(source: Path, target: Path, stride: int = 1) -> dict:
     manifest = json.loads((source / 'manifest.json').read_text(encoding='utf-8'))
     if manifest['encoding']['type'] != 'velocity12-gzip':
         raise ValueError('Expected staged OSCAR 12-bit fields')
-    if stride < 2 or len(manifest['snapshots']) < 2:
-        raise ValueError('Expected at least two source dates and a stride above one')
+    if stride < 1 or len(manifest['snapshots']) < 2:
+        raise ValueError('Expected at least two source dates and a positive stride')
     grid = manifest['grid']
     count = grid['width'] * grid['height']
     target.mkdir(parents=True, exist_ok=True)
@@ -56,7 +55,7 @@ def build(source: Path, target: Path, stride: int = 8) -> dict:
         (target / entry['file']).write_bytes(encoded)
         selected.append(entry)
     preview = copy.deepcopy(manifest)
-    preview['source'] = manifest['source'] + ' (8-day fast visual preview)'
+    preview['source'] = manifest['source'] + ' (compact daily fast visual preview)'
     preview['encoding'] = {
         'type': 'velocity8-gzip', 'byte_order': 'little',
         'layout': 'row-major, south-to-north, 0–360 longitude, 2 bytes per cell',
@@ -66,17 +65,15 @@ def build(source: Path, target: Path, stride: int = 8) -> dict:
         'mask_code': 255,
     }
     preview['snapshots'] = selected
-    preview['gaps'] = [
-        {'from': a['time'], 'to': b['time'],
-         'days': round((datetime.fromisoformat(b['time'].replace('Z', '+00:00'))
-                        - datetime.fromisoformat(a['time'].replace('Z', '+00:00'))).total_seconds() / 86400) - 1}
-        for a, b in zip(selected, selected[1:])
-    ]
+    preview['gaps'] = [gap for a, b in zip(selected, selected[1:])
+                       if (gap := {'from': a['time'], 'to': b['time'],
+                                   'days': round((datetime.fromisoformat(b['time'].replace('Z', '+00:00'))
+                                                  - datetime.fromisoformat(a['time'].replace('Z', '+00:00'))).total_seconds() / 86400) - 1})['days'] > 0]
     preview['fast_preview'] = {
         'sample_every_days': stride,
         'source_dates': len(manifest['snapshots']),
         'sampled_dates': len(selected),
-        'note': 'Visual interpolation between sampled NASA OSCAR daily fields; use normal speed for every source date.',
+        'note': 'All NASA OSCAR daily fields are present; velocities are compacted to 8-bit for fast playback.',
     }
     (target / 'manifest.json').write_text(json.dumps(preview, indent=2) + '\n', encoding='utf-8')
     return preview
@@ -86,6 +83,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=Path('engines/ocean-in-motion/static/data/oscar'))
     parser.add_argument('--target', type=Path, default=Path('engines/ocean-in-motion/static/data/oscar/fast'))
+    parser.add_argument('--stride', type=int, default=1, help='Keep every Nth real daily field (default: every day)')
     args = parser.parse_args()
-    result = build(args.source, args.target)
+    result = build(args.source, args.target, args.stride)
     print(f"Prepared {len(result['snapshots'])} fast OSCAR dates")

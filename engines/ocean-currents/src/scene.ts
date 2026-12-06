@@ -147,15 +147,44 @@ vec4 visualOne(sampler2D tex,vec2 loc){
   vec4 a=cell(tex,p),b=cell(tex,p+ivec2(1,0)),c=cell(tex,p+ivec2(0,1)),d=cell(tex,p+ivec2(1,1));
   vec4 weights=vec4((1.-t.x)*(1.-t.y),t.x*(1.-t.y),(1.-t.x)*t.y,t.x*t.y)*vec4(a.a,b.a,c.a,d.a);
   float valid=dot(weights,vec4(1.));
-  if(valid<.01)return vec4(0.);
-  return vec4((a.rgb*weights.x+b.rgb*weights.y+c.rgb*weights.z+d.rgb*weights.w)/valid,1.);
+  vec3 local=(a.rgb*weights.x+b.rgb*weights.y+c.rgb*weights.z+d.rgb*weights.w)/max(valid,.0001);
+  if(valid>.999)return vec4(local,1.);
+  // OSCAR's coarse land mask leaves square holes beside the finer land overlay.
+  // Extrapolate nearby ocean color for display only; particle advection still
+  // uses the original validity mask in sampleOne().
+  vec3 coastal=vec3(0.);float coastalWeight=0.;
+  for(int dy=-5;dy<=5;dy++)for(int dx=-5;dx<=5;dx++){
+    ivec2 probe=p+ivec2(dx,dy);
+    if(probe.y<0||probe.y>=textureSize(tex,0).y)continue;
+    vec4 neighbor=cell(tex,probe);
+    vec2 delta=vec2(probe)-q;
+    float weight=neighbor.a/(1.+dot(delta,delta));
+    coastal+=neighbor.rgb*weight;coastalWeight+=weight;
+  }
+  // Some source masks stop several degrees before the actual shoreline.
+  // Search outward only for those gaps, keeping the common path inexpensive.
+  if(coastalWeight<.001){
+    for(int radius=6;radius<=24;radius++){
+      for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
+        if(dx==0&&dy==0)continue;
+        ivec2 probe=p+ivec2(dx,dy)*radius;
+        if(probe.y<0||probe.y>=textureSize(tex,0).y)continue;
+        vec4 neighbor=cell(tex,probe);
+        float weight=neighbor.a/(1.+float(dx*dx+dy*dy));
+        coastal+=neighbor.rgb*weight;coastalWeight+=weight;
+      }
+      if(coastalWeight>.001)break;
+    }
+  }
+  if(coastalWeight<.001)return valid>.001?vec4(local,1.):vec4(0.);
+  return vec4(mix(coastal/coastalWeight,local,smoothstep(.2,1.,valid)),1.);
 }
 vec4 visualField(vec2 loc){
   vec4 a=visualOne(field0,loc),b=visualOne(field1,loc);
   if(a.a<.5)return b;if(b.a<.5)return a;
   return mix(a,b,blend);
 }
-float grain(vec2 p){return fract(sin(dot(floor(p),vec2(127.1,311.7)))*43758.5453);}
+float grain(vec3 p){return fract(sin(dot(floor(p),vec3(127.1,311.7,74.7)))*43758.5453);}
 void main(){
   // The globe UVs are shifted a quarter turn from the geographic grid.
   float q=mod(vUv.x+.25,1.);
@@ -169,7 +198,7 @@ void main(){
   vec3 warm=mix(vec3(.007,.045,.18),vec3(.03,.36,.43),smoothstep(.1,.55,temperature));
   warm=mix(warm,vec3(.65,.34,.08),smoothstep(.5,.9,temperature));
   vec3 base=mix(warm,blue,step(.5,colorMode));
-  // Short line-integral convolution follows the locally sampled ECCO velocity.
+  // Short line-integral convolution follows the locally sampled current velocity.
   // Geographic noise is only visual ink; current direction and intensity are data.
   vec2 direction=vec2(f.x/max(.16,cos(radians(loc.y))),f.y);
   float detail=1.-smoothstep(.10,.48,max(fwidth(vUv.x)*360.,fwidth(vUv.y)*180.));
@@ -179,7 +208,10 @@ void main(){
     for(int i=-8;i<=8;i++){
       float k=1.-abs(float(i))/9.;
       vec2 point=loc+direction*float(i)*.075;
-      total+=grain(vec2(point.x*cosLat,point.y)*36.)*k;kernel+=k;
+      // Embed longitude on a circle so the ink joins seamlessly at 0/360 degrees.
+      float angle=radians(point.x);
+      vec3 ink=vec3(cos(angle)*2062.648*cosLat,sin(angle)*2062.648*cosLat,point.y*36.)+vec3(.31,.37,.23);
+      total+=grain(ink)*k;kernel+=k;
     }
     float streak=(total/kernel-.5)*3.2;
     base+=vec3(.30,.47,.56)*max(0.,streak)*detail*speedTone;
@@ -228,7 +260,7 @@ function landTexture(geo:any):THREE.CanvasTexture {
   const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=THREE.RepeatWrapping;tex.offset.x=-.25;return tex;
 }
 
-export type SceneOptions={density:number;trailLength:number;trailHours?:number;colorMode:'temperature'|'speed';speed:number;playing:boolean;loop?:boolean;autoOrbit:boolean;surfaceBrightness?:number};
+export type SceneOptions={density:number;trailLength:number;trailHours?:number;colorMode:'temperature'|'speed';speed:number;playing:boolean;loop?:boolean;autoOrbit:boolean;orbitDirection?:1|-1;orbitSpeed?:number;surfaceBrightness?:number;traceBrightness?:number};
 export class OceanScene {
   renderer:THREE.WebGLRenderer;scene=new THREE.Scene();camera:THREE.PerspectiveCamera;
   globe:THREE.Group; options:SceneOptions={density:65536,trailLength:10,colorMode:'temperature',speed:2,playing:false,autoOrbit:false};
@@ -237,7 +269,7 @@ export class OceanScene {
   private paceNative=new THREE.Group();private paceNativeTextures:THREE.Texture[]=[];
   private clock=new THREE.Clock();private raf=0;private simClock=0;private lastTimeNotification=0;private exportStepClock=0;private exportAccumulator=0;private cache?:SnapshotCache;private manifest?:Manifest;
   private field0?:THREE.DataTexture;private field1?:THREE.DataTexture;private fieldPair='';private surfaceModeLoaded='';private loading=false;
-  private prefetchGeneration=0;
+  private prefetchGeneration=0;private loopPrefetched=false;
   private stateTargets:THREE.WebGLRenderTarget[]=[];private histories:THREE.WebGLRenderTarget[]=[];private head=0;
   private quad:THREE.Mesh;private passScene=new THREE.Scene();private passCamera=new THREE.Camera();private simMaterial:THREE.RawShaderMaterial;private copyMaterial:THREE.RawShaderMaterial;
   private trails:THREE.LineSegments[]=[];private heads?:THREE.Points;private historySegments=24;private side=0;private tick=0;private accumulator=0;private historySeconds=0;private pendingStepSeconds=0;
@@ -276,8 +308,10 @@ export class OceanScene {
     this.quad=new THREE.Mesh(quadGeometry,this.simMaterial);this.passScene.add(this.quad);
     this.attachControls();this.resize();this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas);
     const deviceMemory=(navigator as Navigator & {deviceMemory?:number}).deviceMemory??8;
-    const highRes=this.renderer.capabilities.maxTextureSize>=8192&&deviceMemory>=4&&innerWidth>=700;
-    const landFiles=[...(highRes?['land-blue-marble-8192.webp']:[]),'land-blue-marble-4096.webp','land-detail.png'];
+    const maxTextureSize=this.renderer.capabilities.maxTextureSize;
+    const ultraRes=maxTextureSize>=16384&&deviceMemory>=8&&innerWidth>=1000;
+    const highRes=maxTextureSize>=8192&&deviceMemory>=4&&innerWidth>=700;
+    const landFiles=[...(ultraRes?['land-blue-marble-16384.webp']:[]),...(highRes?['land-blue-marble-8192.webp']:[]),'land-blue-marble-4096.webp','land-detail.png'];
     const loader=new THREE.TextureLoader();
     const loadLand=async()=>{
       for(const file of landFiles){
@@ -302,9 +336,14 @@ export class OceanScene {
     this.animate();
   }
   private uniforms(){return {state:{value:null},field0:{value:null},field1:{value:null},blend:{value:0},grid:{value:new THREE.Vector4()},gridStep:{value:new THREE.Vector2()},periodicLon:{value:1},seedBounds:{value:new THREE.Vector4(0,-80,360,80)},dt:{value:0},tick:{value:0},maxAge:{value:86400*8},colorMode:{value:0}};}
-  setData(manifest:Manifest){this.prefetchGeneration++;this.manifest=manifest;this.cache=new SnapshotCache(manifest);this.simClock=new Date(manifest.snapshots[0].time).valueOf();this.exportStepClock=this.simClock;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.surfaceModeLoaded='';this.resetParticles();}
-  setTime(time:number){this.prefetchGeneration++;this.simClock=time;this.exportStepClock=time;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.tick=0;this.resetParticles();this.onTime?.(this.simClock,this.loading);}
-  setOptions(value:Partial<SceneOptions>){const oldDensity=this.options.density,oldTrailHours=this.options.trailHours,oldColorMode=this.options.colorMode;this.options={...this.options,...value};this.surfaceMaterial.uniforms.brightness.value=this.options.surfaceBrightness??1;this.surfaceMaterial.uniforms.colorMode.value=this.options.colorMode==='speed'?1:0;if(oldDensity!==this.options.density||oldTrailHours!==this.options.trailHours||oldColorMode!==this.options.colorMode)this.resetParticles(!!this.field0&&!this.loading);}
+  setData(manifest:Manifest){this.prefetchGeneration++;this.loopPrefetched=false;this.manifest=manifest;this.cache=new SnapshotCache(manifest);this.simClock=new Date(manifest.snapshots[0].time).valueOf();this.exportStepClock=this.simClock;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.surfaceModeLoaded='';this.resetParticles();}
+  setTime(time:number){this.prefetchGeneration++;this.loopPrefetched=false;this.simClock=time;this.exportStepClock=time;this.exportAccumulator=0;this.pendingStepSeconds=0;this.fieldPair='';this.tick=0;this.resetParticles();this.onTime?.(this.simClock,this.loading);}
+  setOptions(value:Partial<SceneOptions>){const oldDensity=this.options.density,oldTrailHours=this.options.trailHours,oldColorMode=this.options.colorMode;this.options={...this.options,...value};this.surfaceMaterial.uniforms.brightness.value=this.options.surfaceBrightness??1;this.surfaceMaterial.uniforms.colorMode.value=this.options.colorMode==='speed'?1:0;if(oldDensity!==this.options.density||oldColorMode!==this.options.colorMode)this.resetParticles(!!this.field0&&!this.loading);else if(oldTrailHours!==this.options.trailHours){
+    // Keep the existing particle state and history. New samples gradually
+    // replace the old spacing without a full-scene flash.
+    if(oldTrailHours&&this.options.trailHours)this.historySeconds*=this.options.trailHours/oldTrailHours;
+    else this.clearHistory();
+  }}
   setDisplayMode(showGlobe:boolean){this.showGlobe=showGlobe;}
   setPaceLayer(map0:THREE.Texture,map1:THREE.Texture,blend:number,opacity:number){
     this.paceBlendWindow=undefined;
@@ -331,8 +370,12 @@ export class OceanScene {
     for(const child of this.paceNative.children){const material=(child as THREE.Mesh).material as THREE.MeshBasicMaterial;material.map=null;material.needsUpdate=true}
     this.paceSphere.visible=this.paceMaterial.uniforms.opacity.value>0&&!!this.paceMaterial.uniforms.map0.value;
   }
-  clearPaceLayer(){this.paceBlendWindow=undefined;this.clearPaceNative();this.paceSphere.visible=false;}
-  preset(name:string){const p:Record<string,[number,number,number]>={gulf:[-42,32,9.2],kuroshio:[150,32,9.2],agulhas:[29,-36,9.2],pacific:[-150,0,9.5],southern:[20,-52,10],global:[-35,15,11]};const [lon,lat,dist]=p[name]||p.gulf;this.targetYaw=lon*Math.PI/180;this.targetPitch=lat*Math.PI/180;this.targetDistance=dist;}
+  clearPaceLayer(){
+    this.paceBlendWindow=undefined;this.clearPaceNative();this.paceSphere.visible=false;
+    this.paceMaterial.uniforms.map0.value=null;this.paceMaterial.uniforms.map1.value=null;
+    this.paceMaterial.uniforms.opacity.value=0;
+  }
+  preset(name:string){const p:Record<string,[number,number,number]>={gulf:[-42,32,9.2],kuroshio:[150,32,9.2],agulhas:[29,-36,9.2],pacific:[-150,0,9.5],southern:[20,-52,10],global:[-35,15,11]};const [lon,lat,dist]=p[name]||p.gulf;const desired=lon*Math.PI/180;this.targetYaw=this.yaw+Math.atan2(Math.sin(desired-this.yaw),Math.cos(desired-this.yaw));this.targetPitch=lat*Math.PI/180;this.targetDistance=dist;}
   resetView(){this.preset('gulf');}
   private target(side:number){return new THREE.WebGLRenderTarget(side,side,{type:THREE.FloatType,format:THREE.RGBAFormat,magFilter:THREE.NearestFilter,minFilter:THREE.NearestFilter,depthBuffer:false,stencilBuffer:false});}
   private resetParticles(warm=false){
@@ -348,7 +391,7 @@ export class OceanScene {
     const seed=new THREE.DataTexture(initial,this.side,this.side,THREE.RGBAFormat,THREE.FloatType);seed.needsUpdate=true;
     this.copyMaterial.uniforms.state.value=seed;this.pass(this.copyMaterial,this.stateTargets[0]);seed.dispose();
     this.clearHistory();
-    const geom=new THREE.InstancedBufferGeometry();geom.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));geom.instanceCount=Math.min(this.options.density,MAX_TRAIL_PARTICLES);
+    const geom=new THREE.InstancedBufferGeometry();geom.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));geom.instanceCount=this.options.density>=1000000?this.options.density:Math.min(this.options.density,MAX_TRAIL_PARTICLES);
     for(let i=0;i<this.historySegments;i++){
       const material=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:trailVertex,fragmentShader:trailFragment,
         uniforms:{older:{value:null},newer:{value:null},trailAlpha:{value:0},colorMode:{value:0}},
@@ -363,7 +406,7 @@ export class OceanScene {
     if(warm)for(let i=0;i<this.historySegments;i++)this.step(this.options.trailHours?this.options.trailHours*3600/this.historySegments:21600);
   }
   private clearHistory(){if(!this.histories.length)return;this.copyMaterial.uniforms.state.value=this.stateTargets[0].texture;for(const h of this.histories)this.pass(this.copyMaterial,h);this.head=0;this.historySeconds=0;}
-  private pass(material:THREE.RawShaderMaterial,target:THREE.WebGLRenderTarget){const prev=this.quad.material;this.quad.material=material;this.renderer.setRenderTarget(target);const gl=this.renderer.getContext();gl.disable(gl.BLEND); // Alpha stores particle validity and must never blend into the state texture.
+  private pass(material:THREE.RawShaderMaterial,target:THREE.WebGLRenderTarget){const prev=this.quad.material;this.quad.material=material;this.renderer.setRenderTarget(target); // Pass materials use NoBlending so alpha retains particle validity.
     this.renderer.render(this.passScene,this.passCamera);this.renderer.setRenderTarget(null);this.quad.material=prev;}
   private activatePair(a:number,b:number,field0:THREE.DataTexture,field1:THREE.DataTexture){
     if(!this.manifest||!this.cache||this.disposed)return;
@@ -419,13 +462,23 @@ export class OceanScene {
   captureReady(){return !!this.manifest&&!this.loading&&!!this.field0&&!!this.field1;}
   availableSeconds(){return this.manifest ? (new Date(this.manifest.snapshots.at(-1)!.time).valueOf()-this.simClock)/1000 : 0;}
   private animate=()=>{this.raf=requestAnimationFrame(this.animate);const elapsed=Math.min(this.clock.getDelta(),.1);
-    if(this.options.autoOrbit)this.targetYaw+=elapsed*.045;
+    if(this.options.autoOrbit&&this.pointers.size===0)this.targetYaw+=elapsed*(this.options.orbitSpeed??.045)*(this.options.orbitDirection??1);
     this.loadPair();
     if(this.options.playing&&this.manifest&&!this.loading&&this.field0&&this.field1){
       const times=modelTimes(this.manifest),end=times.at(-1)!;
+      if(this.options.loop&&this.cache&&!this.loopPrefetched&&end-this.simClock<=4*86400_000){
+        this.loopPrefetched=true;
+        void Promise.all([this.cache.get(0),this.cache.get(1)]).catch(()=>{this.loopPrefetched=false});
+      }
       const seconds=elapsed*this.options.speed*86400;
       if(this.simClock+seconds*1000>=end){
-        if(this.options.loop){this.setTime(times[0]);this.loadPair();}
+        if(this.options.loop){
+          // Keep particle positions and trails through the date wrap. Reallocating
+          // every render target here caused a visible flash in dense scenes.
+          this.prefetchGeneration++;this.simClock=times[0];this.exportStepClock=this.simClock;
+          this.pendingStepSeconds=0;this.fieldPair='';this.loopPrefetched=false;this.loadPair();
+          this.onTime?.(this.simClock,this.loading);
+        }
         else{this.simClock=end;this.options.playing=false;this.onPlaybackEnd?.();}
       }
       else{
@@ -447,17 +500,24 @@ export class OceanScene {
     if(!this.showGlobe)return;
     const ease=1-Math.exp(-elapsed*3);
     this.yaw+=(this.targetYaw-this.yaw)*ease;this.pitch+=(this.targetPitch-this.pitch)*ease;this.distance+=(this.targetDistance-this.distance)*ease;
+    if(Math.abs(this.yaw)>Math.PI*4){const turns=Math.trunc(this.yaw/(Math.PI*2));this.yaw-=turns*Math.PI*2;this.targetYaw-=turns*Math.PI*2;}
     const cp=Math.cos(this.pitch);this.camera.position.set(this.distance*cp*Math.sin(this.yaw),this.distance*Math.sin(this.pitch),this.distance*cp*Math.cos(this.yaw));this.camera.lookAt(0,0,0);
+    const zoomFraction=THREE.MathUtils.clamp((11-this.distance)/7.5,0,1);
+    const traceGain=THREE.MathUtils.clamp((this.options.traceBrightness??1)*(1+1.2*zoomFraction),.25,3.5);
     for(let i=0;i<this.trails.length;i++){
       const line=this.trails[i],u=(line.material as THREE.RawShaderMaterial).uniforms;
       if(this.options.trailHours){u.newer.value=i===0?this.stateTargets[0].texture:this.histories[(this.head-i+1+this.histories.length)%this.histories.length].texture;u.older.value=this.histories[(this.head-i+this.histories.length)%this.histories.length].texture;}
       else{u.newer.value=this.histories[(this.head-i+this.histories.length)%this.histories.length].texture;u.older.value=this.histories[(this.head-i-1+this.histories.length)%this.histories.length].texture;}
       const visibleSegments=Math.min(this.options.trailLength,this.historySegments);
-      u.trailAlpha.value=i<visibleSegments&&this.field0?Math.pow(1-i/Math.max(1,visibleSegments),1.4)*.68:0;
+      const densityOpacity=this.options.density>=1000000?Math.sqrt(MAX_TRAIL_PARTICLES/this.options.density):1;
+      // A segment shifts to the next history slot at each sampling boundary.
+      // Fade by its fractional age so that shift does not change its opacity.
+      const phase=this.options.trailHours?this.historySeconds/(this.options.trailHours*3600/this.historySegments):0;
+      u.trailAlpha.value=i<visibleSegments&&this.field0?Math.min(.95,Math.pow(Math.max(0,1-(i+phase)/Math.max(1,visibleSegments)),1.4)*.68*densityOpacity*traceGain):0;
       u.colorMode.value=this.options.colorMode==='temperature'?0:1;
       line.visible=!!this.field0&&i<this.options.trailLength;
     }
-    if(this.heads){const material=this.heads.material as THREE.RawShaderMaterial;material.uniforms.state.value=this.stateTargets[0].texture;material.uniforms.colorMode.value=this.options.colorMode==='temperature'?0:1;this.heads.visible=!!this.field0;}
+    if(this.heads){const material=this.heads.material as THREE.RawShaderMaterial;material.uniforms.state.value=this.stateTargets[0].texture;material.uniforms.colorMode.value=this.options.colorMode==='temperature'?0:1;const baseHeadAlpha=Math.min(innerWidth<700?.18:.4,.24*Math.sqrt(65536/this.options.density));material.uniforms.headAlpha.value=Math.min(.95,baseHeadAlpha*traceGain);this.heads.visible=!!this.field0;}
     if(this.sphere.material===this.surfaceMaterial&&this.manifest)this.surfaceMaterial.uniforms.blend.value=timePair(this.manifest,this.simClock)[2];
     this.updatePaceTransition();
     this.renderer.render(this.scene,this.camera);
