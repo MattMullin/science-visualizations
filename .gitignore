@@ -6,6 +6,7 @@ node_modules/
 dist/
 output/
 .local/
+engines/mars-laser-atlas/public/data/
 private-automation/
 *.mp4
 *.mov

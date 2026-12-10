@@ -1,0 +1,30 @@
+{
+  "chemcam": {
+    "Elk": {
+      "source": "https://pds-geosciences.wustl.edu/msl/msl-m-chemcam-libs-4_5-rdr-v1/mslccm_1xxx/extras/rmi_mosaics/0992_crm_ccam01992_elk.png",
+      "label": "ChemCam RMI mosaic · Elk · sol 992"
+    },
+    "Buckskin": {
+      "source": "https://pds-geosciences.wustl.edu/msl/msl-m-chemcam-libs-4_5-rdr-v1/mslccm_1xxx/extras/rmi_mosaics/1053_crm_ccam02053_buckskin.png",
+      "label": "ChemCam RMI mosaic · Buckskin · sol 1053"
+    },
+    "Indianola": {
+      "source": "https://pds-geosciences.wustl.edu/msl/msl-m-chemcam-libs-4_5-rdr-v1/mslccm_1xxx/extras/rmi_mosaics/0938_crm_ccam03937_indianola.png",
+      "label": "ChemCam RMI mosaic · Indianola · sol 938"
+    }
+  },
+  "supercam": {
+    "aegis_0910a": {
+      "source": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_supercam/data_special_rmi/sol_00910/ascam_sol0910_scam02910_mos_fr08_aft_rgb_lri_aegis_0910a__________p01.png",
+      "label": "SuperCam annotated RMI mosaic · AEGIS_0910A · sol 910"
+    },
+    "chignik": {
+      "source": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_supercam/data_special_rmi/sol_00680/ascam_sol0680_scam01680_mos_fr08_aft_rgb_l___chignik______________p01.png",
+      "label": "SuperCam annotated RMI mosaic · Chignik · sol 680"
+    },
+    "rainbow_curve": {
+      "source": "https://pds-geosciences.wustl.edu/m2020/urn-nasa-pds-mars2020_supercam/data_special_rmi/sol_00777/ascam_sol0777_scam01777_mos_fr08_aft_rgb_lri_rainbow_curve________p01.png",
+      "label": "SuperCam annotated RMI mosaic · Rainbow Curve · sol 777"
+    }
+  }
+}

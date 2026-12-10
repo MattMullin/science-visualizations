@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mars Laser Atlas</title>  <script type="module" crossorigin src="./assets/index-Eg16HjgK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CtMiJ0sm.css">
+</head>
+<body>
+  <div id="app">
+    <header><div class="brand"><span class="mark">◈</span><div><strong>MARS LASER ATLAS</strong><small id="subtitle">SuperCam · Jezero Crater</small></div></div><div class="topright"><span id="status">Loading PDS data…</span><a href="#about">Data & method ↗</a></div></header>
+    <main>
+      <aside class="controls">
+        <div class="eyebrow">EXPLORE THE CHEMISTRY</div>
+        <h1>Every point tells a story.</h1>
+        <p class="intro" id="intro">Follow Perseverance across real Martian terrain. Select a laser observation to inspect its measured light and estimated chemistry.</p>
+        <label>Rover & instrument <select id="mission"><option value="supercam">Perseverance · SuperCam</option><option value="chemcam">Curiosity · ChemCam</option></select></label>
+        <label>Mapped abundance <select id="metric"></select></label>
+        <div class="legend"><div class="ramp"></div><div><span id="low">Low</span><span id="high">High</span></div></div>
+        <label>Through sol <strong id="solValue"></strong><input id="sol" type="range" min="0" max="1" value="1"></label>
+        <label>Find a target <input id="search" type="search" placeholder="Name or sol…"></label><div id="results"></div>
+        <div class="featured-block"><div class="eyebrow">FEATURED SCIENCE TARGETS</div><p>Jump to a published finding and inspect a matching archived observation.</p><div id="featuredList"></div></div>
+        <div class="toggles"><label><input id="heat" type="checkbox" checked> Chemistry glow</label><label><input id="points" type="checkbox" checked> Observation points</label><label><input id="path" type="checkbox" checked> Rover route</label></div>
+        <div class="stats"><div><strong id="visibleCount">—</strong><span>visible spectra</span></div><div><strong id="totalCount">—</strong><span>archived spectra</span></div></div>
+        <p class="caveat">Markers show the rover's localized position when each target was measured. The laser spot can be several metres away. The glow is a visual aid around measured locations, not a prediction of unsampled ground.</p>
+      </aside>
+      <section class="scene"><div id="viewport"></div><div id="featuredPins" aria-label="Featured science target locations"></div><div class="maplabel"><span class="pulse"></span> <span id="mapname">JEZERO CRATER</span> · ORBITAL ELEVATION MODEL</div><div class="maphelp">DRAG TO ORBIT &nbsp; · &nbsp; SCROLL TO ZOOM &nbsp; · &nbsp; CLICK A POINT</div><button id="reset">Reset view ↗</button></section>
+      <aside class="details" id="details"><div class="eyebrow">SELECTED OBSERVATION</div><div id="empty"><div class="crosshair">◎</div><h2>Choose a laser point</h2><p>Click a colored observation or a featured science target to see its spectrum and chemistry.</p></div><div id="selected" hidden><div class="detailhead"><span id="targetSol"></span><span id="pointNumber"></span></div><h2 id="targetName"></h2><div id="finding" hidden><div class="eyebrow">WHY THIS TARGET MATTERS</div><strong id="findingTitle"></strong><p id="findingText"></p><p class="finding-evidence" id="findingEvidence"></p><a id="findingSource" target="_blank" rel="noopener">Read the research ↗</a></div><figure id="targetImage" hidden><a id="targetImageLink" target="_blank" rel="noopener"><img id="targetPhoto" alt="" loading="lazy"></a><figcaption><span id="targetImageCaption"></span><a id="targetImageSource" target="_blank" rel="noopener">Original PDS image ↗</a></figcaption></figure><div id="coords"></div><label class="nearbylabel">Spectra at this rover stop<select id="nearby"></select></label><div class="sectiontitle">ESTIMATED OXIDE ABUNDANCE <span>WT %</span></div><div id="composition"></div><div class="sectiontitle">CALIBRATED LIBS SPECTRUM</div><div class="shotrow"><span id="spectraState">Loading spectrum…</span><select id="shot"><option value="mean">Mean spectrum</option></select></div><svg id="spectrum" viewBox="0 0 360 190" preserveAspectRatio="none" aria-label="Spectrum plot"></svg><div class="axis">WAVELENGTH (NM) →</div><div class="sectiontitle">ELEMENT LINE GUIDE <span>REFERENCE NM</span></div><div id="lineGuide"></div><p id="lineReading"></p><p class="accuracy lineCaveat">LIBS peaks are light emitted by atoms or ions in the laser plasma. One line alone does not identify a mineral or prove an element is present. <a href="https://www.nist.gov/pml/atomic-spectra-database" target="_blank" rel="noopener">Line reference: NIST ↗</a></p><a id="sourceLink" target="_blank" rel="noopener">Open original PDS FITS ↗</a><p class="accuracy" id="locationNote">Chemistry is derived from calibrated spectra. Marker location is the rover position, not a surveyed laser spot.</p></div></aside>
+    </main>
+    <div id="about"><div class="eyebrow">DATA & METHOD</div><p id="methodText">Composition and observation metadata: NASA Planetary Data System. Rover localizations and orbital elevation model: mission PLACES archive. Each composition row is joined to the nearest localized rover clock. Point positions have not yet been offset to their exact laser target. Chemistry glow uses a small display radius around observations and must not be interpreted as continuous mineral coverage.</p><div class="source-links"><a id="instrumentSource" href="https://pds-geosciences.wustl.edu/missions/mars2020/supercam.htm" target="_blank">Instrument archive ↗</a><a id="placesSource" href="https://pds-geosciences.wustl.edu/missions/mars2020/places.htm" target="_blank">PLACES archive ↗</a></div></div>
+  </div>
+</body></html>

@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "mars-laser-atlas",
+    "id": "MARS-LIBS",
+    "title": "Mars Laser Atlas",
+    "summary": "Explore 46,159 archived ChemCam and SuperCam laser spectra on 3D Martian terrain. Select a rover observation to inspect calibrated shots, estimated chemistry, and a matching NASA image.",
+    "date": "INTERACTIVE ATLAS",
+    "dataset": "ChemCam and SuperCam PDS archives",
+    "provider": "NASA Planetary Data System",
+    "dataset_url": "https://pds-geosciences.wustl.edu/",
+    "source_url": "https://github.com/MattMullin/science-visualizations/tree/main/engines/mars-laser-atlas",
+    "thumbnail": "mars-laser-thumbnail.png"
+  }
+]

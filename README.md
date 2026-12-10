@@ -4,6 +4,8 @@ An open-source science visualization atlas designed for a 180-day publishing
 series. The first published project is [Saharan Dust](projects/001-saharan-dust/README.md),
 released on 23 November 2026. Explore it in the [public gallery](https://mattmullin.github.io/science-visualizations/science/).
 
+The gallery also features the [Mars Laser Atlas](https://mattmullin.github.io/science-visualizations/science/apps/mars-laser-atlas/), an interactive map of 46,159 archived ChemCam and SuperCam LIBS spectra. Its [source and data method](engines/mars-laser-atlas/README.md) are included here; spectra load on demand through the [public spectrum service](services/mars-spectrum-api/README.md).
+
 This checkout contains the **public project package and reusable renderer**.
 The private scheduling, credential and long-running worker infrastructure is
 kept outside this public repository.

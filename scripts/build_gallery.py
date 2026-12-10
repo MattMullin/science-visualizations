@@ -64,6 +64,29 @@ def build(out: Path, base_path="/science/", mock_state=None):
                 shutil.copy2(local_video, destination / "saharan-dust.mp4")
                 card["video"] = f"assets/{project.name}/saharan-dust.mp4"
         cards.append(card)
+    if not mock_state:
+        features = json.loads((ROOT / "gallery/features.json").read_text(encoding="utf-8"))
+        for feature in features:
+            slug = feature["slug"]
+            source_dir = ROOT / "gallery/apps" / slug
+            if not (source_dir / "index.html").is_file():
+                raise ValueError(f"Missing interactive feature: {source_dir}")
+            thumbnail = ROOT / "gallery" / feature["thumbnail"]
+            if not thumbnail.is_file():
+                raise ValueError(f"Missing feature thumbnail: {thumbnail}")
+            shutil.copytree(source_dir, out / "apps" / slug, dirs_exist_ok=True)
+            thumb_dest = out / "assets" / f"{slug}.png"
+            thumb_dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(thumbnail, thumb_dest)
+            cards.insert(0, {
+                "id": feature["id"], "title": feature["title"],
+                "summary": feature["summary"], "date": feature["date"],
+                "dataset": feature["dataset"], "provider": feature["provider"],
+                "thumbnail": f"assets/{slug}.png", "video": None,
+                "demo": f"apps/{slug}/", "source": feature["source_url"],
+                "source_label": "GitHub source", "dataset_url": feature["dataset_url"],
+                "button_label": "Open interactive atlas", "button_url": f"apps/{slug}/",
+            })
     (out / "catalog.json").write_text(json.dumps(cards, indent=2) + "\n", encoding="utf-8")
     card_html = "".join(card_markup(c) for c in cards)
     if not cards:
@@ -71,7 +94,7 @@ def build(out: Path, base_path="/science/", mock_state=None):
     page = (ROOT / "gallery/template.html").read_text(encoding="utf-8")
     page = page.replace("{{BASE_PATH}}", html.escape(base_path, quote=True))
     page = page.replace("{{COUNT}}", str(len(cards)))
-    page = page.replace("{{COUNT_LABEL}}", "local demo projects" if mock_state else "approved projects")
+    page = page.replace("{{COUNT_LABEL}}", "local demo projects" if mock_state else "atlas projects")
     page = page.replace("{{CARDS}}", card_html)
     (out / "index.html").write_text(page, encoding="utf-8")
     shutil.copy2(ROOT / "gallery/style.css", out / "style.css")
@@ -81,10 +104,12 @@ def build(out: Path, base_path="/science/", mock_state=None):
 
 def card_markup(c):
     esc = lambda x: html.escape(str(x), quote=True)
-    video = (f'<a class="button" href="{esc(c["video"])}" target="_blank" rel="noopener">Watch film</a>'
+    video = (f'<a class="button" href="{esc(c["button_url"])}" target="_blank" rel="noopener">{esc(c["button_label"])}</a>'
+             if c.get("button_url") else
+             f'<a class="button" href="{esc(c["video"])}" target="_blank" rel="noopener">Watch film</a>'
              if c["video"] else '<span class="muted">Film pending release</span>')
     demo = (f'<a class="text-link" href="{esc(c["demo"])}" target="_blank" rel="noopener">Interactive demo</a>'
-            if c["demo"] else '')
+            if c["demo"] and not c.get("button_url") else '')
     return f'''<article class="card">
       <div class="card-image"><img src="{esc(c['thumbnail'])}" alt="Map visualization for {esc(c['title'])}" loading="lazy"></div>
       <div class="card-body"><div class="eyebrow">{esc(c['date'])} <span>·</span> {esc(c['id'])}</div>
