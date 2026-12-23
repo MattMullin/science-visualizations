@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#03060c">
+  <title>Aerosols in Motion · Matt Mullin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Global aerosol optical depth. Drag to rotate or pan, scroll to zoom, click for a reading."></canvas>
+<header>
+  <a id="back" href="/projects/aerosols-in-motion" aria-label="Back to portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+  <div id="brand">
+    <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="22" cy="22" r="17"/>
+      <path d="M5 22Q10 24 22 18T39 18M5 27Q10 29 22 23T39 23M8 32Q12 33 23 28T38 28"/>
+    </svg>
+    <div><h1>Aerosols</h1><small id="source">NASA GMAO &nbsp;/&nbsp; GEOS-FP</small></div>
+  </div>
+  <div class="group" id="projection">
+    <button id="globe" aria-pressed="true" data-icon="globe">Globe</button>
+    <button id="map" aria-pressed="false" data-icon="map">Map</button>
+  </div>
+  <button id="info" title="About the data" data-icon="info"></button>
+  <button id="full" title="Full screen" data-icon="full"></button>
+</header>
+
+<div id="touchHint">Drag to rotate · Pinch to zoom · Tap to inspect</div>
+<aside>
+  <div class="group" id="mode">
+    <button id="data" aria-pressed="true">GEOS data</button>
+    <button id="film" aria-pressed="false">SVS film</button>
+  </div>
+  <div class="caption"><small id="caption">Layers</small><button id="resetLayers">Show all</button></div>
+  <div id="layers"></div>
+  <div id="hint">Click Earth to sample</div>
+</aside>
+<nav aria-label="Camera">
+  <button id="spin" title="Auto-rotate" data-icon="spin" aria-pressed="true"></button>
+  <div class="group"><button id="plus" title="Zoom in" data-icon="plus"></button>
+  <button id="minus" title="Zoom out" data-icon="minus"></button></div>
+  <button id="home" title="Reset view" data-icon="home"></button>
+</nav>
+<div id="pin" hidden></div>
+<div id="status" role="status">Preparing 45 days of GEOS data…</div>
+<footer>
+  <button id="play" title="Pause" data-icon="pause"></button>
+  <div id="clock"><strong id="date">01 Aug 2024</strong><span id="time">01:30 UTC</span></div>
+  <div id="track">
+    <div id="ticks"></div>
+    <input id="scrub" type="range" min="0" max="359" step="any" value="0" aria-label="Time">
+    <div id="labels"></div>
+  </div>
+  <button id="speed" title="Playback speed">3×</button>
+</footer>
+<dialog id="about">
+  <button id="close" title="Close" data-icon="close"></button>
+  <small>About the visualization</small>
+  <h2>Aerosols in motion</h2>
+  <label id="quality">Playback detail <select id="qualityMode"><option value="auto">Auto</option><option value="native">Native</option><option value="lite">Data saver</option></select></label>
+  <p id="qualityNote"></p>
+  <p>Watch Saharan dust stream across the Atlantic, black carbon rise from burning regions, and sea salt trace storms over the ocean. Sulfate can form from volcanic and industrial emissions.</p>
+  <p><b>GEOS data</b> shows NASA GMAO’s three-hour averages from 1 August through 14 September 2024. Select a location to sample the nearest displayed grid cell. The numbers are dimensionless aerosol optical thickness at 550 nm through the entire air column. Black carbon is one component of smoke. These fields do not measure local air quality.</p>
+  <p>Each layer has its own color scale. Playback blends available model times. While loading, the app starts with 18-hour spacing and fills in the three-hour steps. Pause for the native grid. Readings are approximate because the textures use logarithmic encoding and image compression. Drag to turn Earth. Pinch or double-tap to zoom. Tap a location to pause and read each layer. Use the reset arrow to return to the starting view. Drag the timeline to scrub, then release to resume if playing. The speed button cycles through playback rates. At 3×, 45 days pass in 24 seconds. Space pauses playback. Arrow keys step through time.</p>
+  <p><b>SVS film</b> maps NASA’s original composite onto the same globe. The film has its own clock and fixed colors. Its pixels are for viewing only.</p>
+  <p class="credits">Inspired by <a href="https://science.nasa.gov/svs/inside-the-visualization-aerosols-101/" target="_blank" rel="noopener">Inside the Visualization</a>. Film by Joseph V. Ardizzone and Helen-Nicole Kostis, <a href="https://science.nasa.gov/svs/geos-aerosols/" target="_blank" rel="noopener">NASA SVS #5572</a>. <a href="https://portal.nccs.nasa.gov/datashare/gmao/geos-fp/das/Y2024/" target="_blank" rel="noopener">GEOS-FP data</a> by NASA GMAO. Blue Marble and VIIRS Black Marble from NASA Earthdata GIBS.</p>
+</dialog>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

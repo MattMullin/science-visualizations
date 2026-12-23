@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>GEOS-FP · Aerosol data</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#080f18;color:#eef5fb;font:15px/1.5 "Segoe UI",sans-serif;--a:#92eddf;--b:#253545;--m:#acbdcc}
+body{max-width:1140px;padding:42px 30px;margin:auto}
+header,form,#legend,.links{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+header{justify-content:space-between;border-bottom:1px solid var(--b);padding-bottom:26px}
+h1,h2{font-weight:550;letter-spacing:-.035em;margin:6px 0}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.2}
+h2{font-size:22px}
+a{color:var(--a);text-underline-offset:4px}
+p,label{color:var(--m);margin:7px 0}
+small{color:var(--a);letter-spacing:.13em;font-size:12px;text-transform:uppercase}
+input,button,.button{display:block;border-radius:7px;padding:8px 14px;font:inherit;font-weight:550;text-decoration:none}
+input{width:125px;background:#101d29;color:white;border:1px solid #354556;display:block;margin-top:4px}
+button,.button{cursor:pointer;border:1px solid var(--a);color:#041913;background:var(--a)}
+form{align-items:flex-end;margin:22px 0 26px}
+form a{margin-left:auto;align-self:flex-end;padding:8px 0}
+label{font-size:14px;margin:0}
+#legend{margin:15px 0;gap:24px;font-size:14px}
+#legend span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--line);border-radius:50%;margin-right:8px}
+canvas{width:100%;height:250px;display:block;cursor:crosshair}
+#readout{font-size:14px;min-height:26px;font-variant-numeric:tabular-nums}
+section{margin-top:32px}
+.table{max-height:390px;overflow:auto;border:1px solid var(--b);border-radius:10px;margin-top:12px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:9px 13px;border-bottom:1px solid var(--b)}
+th{position:sticky;top:0;background:#192837;font-weight:550}
+td:first-child,th:first-child{text-align:left}
+tr:hover{background:#14212d}
+.links{margin-top:14px}
+#message{color:#ffa779}
+@media(max-width:600px){body{padding:25px 14px}form{gap:9px}input{width:100px}form a{margin:0}#legend{gap:10px}#readout{min-height:66px}th,td{padding:8px}}
+</style>
+<header><div><small>NASA GMAO &nbsp; / &nbsp; GEOS-FP &nbsp; / &nbsp; DFPT3NXAER</small>
+<h1>Aerosol optical thickness</h1>
+<p>1 August – 14 September 2024 &nbsp; · &nbsp; Global &nbsp; · &nbsp; 550 nm</p></div>
+<a class="button" href="GEOS-FP_AOT_20240801-20240914.nc4" download>Download global NetCDF ↓</a></header>
+<form id="lookup">
+<label>Latitude °N<input id="lat" required type="number" min="-90" max="90" step="any" value="20"></label>
+<label>Longitude °E<input id="lon" required type="number" min="-180" max="180" step="any" value="-30"></label>
+<button>Load cell</button>
+<a id="csv" hidden download>Download this cell as CSV ↓</a>
+</form>
+<p id="message" role="alert"></p>
+<h2 id="cell">Loading…</h2>
+<p>Nearest grid cell · 360 three-hour means · Dimensionless optical thickness through the air column</p>
+<div id="legend"></div>
+<canvas id="chart" aria-label="Aerosol optical thickness over time. All values are in the table below."></canvas>
+<p id="readout"></p>
+<section><h2>Native model values</h2>
+<p>Each timestamp marks the middle of its averaging interval. The source link opens the original NASA granule for that time.</p>
+<div class="table"><table><thead><tr><th>Time (UTC)</th><th>BCEXTTAU</th><th>DUEXTTAU</th><th>SSEXTTAU</th><th>SUEXTTAU</th><th>Source</th></tr></thead><tbody></tbody></table></div></section>
+<section><h2>Source files</h2>
+<p>The global file combines four unrounded float32 fields from NASA’s GEOS Forward Processing model. The model assimilates observations. These are column estimates, distinct from surface particulate concentrations.</p>
+<p>The <a href="https://science.nasa.gov/svs/geos-aerosols/">SVS animation</a> describes August 1 through September 14. Its dataset listing also includes September 15, provided separately below.</p>
+<div class="links"><a href="NASA-source-files.csv" download>NASA URLs &amp; time bounds</a><a href="GEOS-FP_AOT_20240801.nc4" download>August 1 NetCDF</a><a href="GEOS-FP_AOT_20240915.nc4" download>September 15 NetCDF</a><a href="sample-locations.csv" download>Four example cells (CSV)</a></div>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+const colors=['#ff8659','#ce9ffb','#82d1ff','#75ee86'], names=['Black carbon','Dust','Sea salt','Sulfate'];
+const query=new URLSearchParams(location.search);
+for(const id of ['lat','lon']) if(query.has(id)) $(id).value=query.get(id);
+$('legend').innerHTML=names.map((n,i)=>'<span style="--line:'+colors[i]+'">'+n+'</span>').join('');
+let rows=[], sources=[], left=60, width=1, active=-1, request=0;
+const canvas=$('chart'),ctx=canvas.getContext('2d');
+function plot(){
+ if(!rows.length)return;
+ const W=canvas.clientWidth,H=canvas.clientHeight,r=devicePixelRatio;
+ canvas.width=W*r;canvas.height=H*r;ctx.scale(r,r);
+ width=W-left-12;
+ const top=12,h=H-46;
+ const peak=Math.max(...rows.flatMap(v=>v.slice(3,7).map(Number)));
+ const scale=10**(Math.floor(Math.log10(peak||1))-1);
+ const max=Math.ceil(peak/scale/4)*scale*4||1;
+ const x=i=>left+i*width/359,y=v=>top+h*(1-v/max);
+ ctx.font='12px Segoe UI, sans-serif';ctx.fillStyle='#afc3d4';
+ ctx.textAlign='right';
+ for(let k=0;k<=4;k++){
+   const n=max*k/4, pos=y(n);
+   ctx.fillText(Number(n.toPrecision(4)),left-10,pos+4);
+   ctx.fillStyle='#243546';ctx.fillRect(left,pos,width,1);ctx.fillStyle='#afc3d4';
+ }
+ for(let i=0;i<360;i+=W>600?56:112){
+   ctx.textAlign=i===0?'left':i>320?'right':'center';
+   const d=new Date(rows[i][0]);
+   ctx.fillText(d.toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'}),x(i),H-9);
+ }
+ colors.forEach((color,j)=>{
+   ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.beginPath();
+   rows.forEach((d,i)=>ctx.lineTo(x(i),y(Number(d[j+3]))));
+   ctx.stroke();
+ });
+ if(active>=0){
+   ctx.fillStyle='#d5ffff88';ctx.fillRect(x(active),top,1,h);
+   const data=rows[active];
+   $('readout').textContent=data[0].slice(0,16).replace('T',' ')+' UTC   ·   '+names.map((n,i)=>n+' '+Number(data[i+3]).toPrecision(4)).join('   ·   ');
+ }else $('readout').textContent='Move over the chart to read a time step.';
+}
+canvas.onpointermove=e=>{active=Math.max(0,Math.min(359,Math.round((e.offsetX-left)*359/width)));plot()};
+canvas.onpointerleave=()=>{active=-1;plot()};
+window.onresize=plot;
+async function load(){
+ const seq=++request;
+ $('message').textContent='';
+ $('csv').hidden=true;
+ const args=new URLSearchParams({lat:$('lat').value,lon:$('lon').value});
+ const url='point.csv?'+args;
+ try{
+   const res=await fetch(url);
+   if(!res.ok)throw Error('Could not load this grid cell.');
+   const parsed=(await res.text()).trim().split(/\r?\n/).slice(1).map(line=>line.split(','));
+   if(seq!==request)return;
+   if(parsed.length!==360)throw Error('Incomplete time series.');
+   rows=parsed;
+   const coord=(v,pos,neg)=>Math.abs(v)+'° '+(v<0?neg:pos);
+   $('cell').textContent='Grid cell at '+coord(rows[0][1],'N','S')+', '+coord(rows[0][2],'E','W');
+   $('csv').href=url;$('csv').hidden=false;
+   document.querySelector('tbody').innerHTML=rows.map((v,i)=>'<tr><td>'+v[0].slice(0,16).replace('T',' ')+'</td>'+v.slice(3).map(x=>'<td>'+x+'</td>').join('')+'<td><a href="'+sources[i]+'">NASA ↗</a></td></tr>').join('');
+   document.querySelector('.table').scrollTop=0;
+   history.replaceState(null,'','?'+args);
+   active=-1;plot();
+ }catch(err){$('message').textContent=err.message}
+}
+$('lookup').onsubmit=e=>{e.preventDefault();load()};
+fetch('NASA-source-files.csv').then(res=>res.text()).then(text=>{
+ sources=text.trim().split(/\r?\n/).slice(1).map(line=>line.split(',').at(-1));load();
+});
+</script></html>

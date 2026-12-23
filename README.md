@@ -10,7 +10,7 @@ kept outside this public repository.
 
 ## Aerosols in Motion
 
-[Watch the 24-second globe timelapse on mattmullin.space](https://mattmullin.space/projects/aerosols-in-motion) · [Download the 4K MP4](https://mattmullin.space/aerosols/aerosols-in-motion-4k.mp4)
+[Explore the globe](https://mattmullin.space/aerosols/explore.html) · [Source code and setup](engines/aerosols/) · [NASA source files](engines/aerosols/NASA-source-files.csv) · [Watch the film](https://mattmullin.space/projects/aerosols-in-motion) · [Download the 4K MP4](https://mattmullin.space/aerosols/aerosols-in-motion-4k.mp4)
 
 Follow 45 days of atmospheric transport from August 1 through September 14, 2024. The globe uses 360 three-hour averages from [NASA GMAO’s GEOS-FP archive](https://portal.nccs.nasa.gov/datashare/gmao/geos-fp/das/Y2024/), collection `tavg3_2d_aer_Nx`. Each field measures dimensionless optical thickness at 550 nm through the entire air column.
 
