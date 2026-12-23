@@ -1,0 +1,8 @@
+cache/
+node_modules/
+__pycache__/
+*.mp4
+*.zip
+GEDI.html
+verification.json
+handoff.json

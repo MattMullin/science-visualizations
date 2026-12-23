@@ -1,0 +1,19 @@
+{
+  "granules": [
+    "GEDI01_B_2019211060844_O03562_03_T00848_02_006_02_V003",
+    "GEDI02_A_2019211060844_O03562_03_T00848_02_004_02_V003"
+  ],
+  "urls": [
+    "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/GEDI01_B.003/GEDI01_B_2019211060844_O03562_03_T00848_02_006_02_V003/GEDI01_B_2019211060844_O03562_03_T00848_02_006_02_V003.h5",
+    "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/GEDI02_A.003/GEDI02_A_2019211060844_O03562_03_T00848_02_004_02_V003/GEDI02_A_2019211060844_O03562_03_T00848_02_004_02_V003.h5"
+  ],
+  "station": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/i/ISS_stationary.glb",
+  "modis": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=-152,15,-92,55&WIDTH=4096&HEIGHT=3072&FORMAT=image/jpeg&TIME=2019-07-30",
+  "usgs": "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/CA_FEMA_Z4_B2_2018/ept.json",
+  "sha256": {
+    "L1.h5": "a6203d37119586d07914b6cb4feaf15031024a18eb8867355bbdf5cce4ee350e",
+    "L2.h5": "9d818f5cd480eff4b9af593e7d237dce7a55e011087c135d15aab1d13fae013b",
+    "iss.glb": "26dba905b4b7555edbcb0c5f5a61b5c18659f5166076ab27dbb0e64025759fca",
+    "earth.jpg": "5d7d8fb3837dd2b432f9c206e203f8668b386dab5c267d76f1e187d416b84e23"
+  }
+}
