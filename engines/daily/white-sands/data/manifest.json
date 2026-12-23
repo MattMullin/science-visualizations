@@ -1,0 +1,318 @@
+{
+  "park": [
+    {
+      "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2/query?where=UNIT_CODE%3D%27WHSA%27&outFields=%2A&outSR=26913&f=geojson",
+      "object": 1142,
+      "insideByMetres": 3745.6
+    },
+    {
+      "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/1/query?where=ALPHA%3D%27WHSA%27&outFields=%2A&outSR=26913&f=geojson",
+      "object": 230102,
+      "insideByMetres": 3745.6
+    }
+  ],
+  "surveys": [
+    {
+      "date": "2009-01-24",
+      "record": "https://portal.opentopography.org/lidarDataset?opentopoID=OTLAS.012013.26913.1",
+      "doi": "https://doi.org/10.5069/G9Q23X5P",
+      "campaignDensity": 4.19,
+      "prefix": "NM09_01Kocurek",
+      "url": "https://opentopography.s3.sdsc.edu/pc-bulk/NM09_01Kocurek/ot_024_000028_1.laz",
+      "bytes": 9128465,
+      "sha256": "45411988fa5cf880a23290ce6b7f7a84c8478b5387f67697d45fb0cb651bfd12",
+      "las": "1.0",
+      "pointFormat": 1,
+      "min": [
+        382000.0,
+        3633000.0,
+        1209.28
+      ],
+      "max": [
+        382999.99,
+        3633999.99,
+        1219.72
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "offset": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "points": 4609885,
+      "classes": {
+        "1": 4609885
+      },
+      "returns": {
+        "1": 4609859,
+        "2": 26
+      },
+      "withheld": 0,
+      "groundClassCells": 0,
+      "occupiedCells": 998992,
+      "screenedPoints": 4605939,
+      "localRejects": 3933,
+      "supportedCells": 999995
+    },
+    {
+      "date": "2009-09-26",
+      "record": "https://portal.opentopography.org/lidarDataset?opentopoID=OTLAS.012013.26913.2",
+      "doi": "https://doi.org/10.5069/G9ZK5DMD",
+      "campaignDensity": 5.63,
+      "prefix": "NM09_09Kocurek",
+      "url": "https://opentopography.s3.sdsc.edu/pc-bulk/NM09_09Kocurek/ot_382000_3633000_1.laz",
+      "bytes": 11279617,
+      "sha256": "90d82a9fb75ed401bdcb3dc05275feb668956a36ae9f8a7654ed1d908db49542",
+      "las": "1.0",
+      "pointFormat": 1,
+      "min": [
+        382000.0,
+        3633000.0,
+        1209.04
+      ],
+      "max": [
+        382999.99,
+        3633999.99,
+        1218.9
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "offset": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "points": 6057901,
+      "classes": {
+        "1": 6057901
+      },
+      "returns": {
+        "1": 6057883,
+        "2": 18
+      },
+      "withheld": 0,
+      "groundClassCells": 0,
+      "occupiedCells": 999958,
+      "screenedPoints": 6052574,
+      "localRejects": 5318,
+      "supportedCells": 999993
+    },
+    {
+      "date": "2010-06-06",
+      "record": "https://portal.opentopography.org/lidarDataset?opentopoID=OTLAS.022012.26913.1",
+      "doi": "https://doi.org/10.5069/G97D2S2D",
+      "campaignDensity": 4.62,
+      "prefix": "NM10_Kocurek",
+      "url": "https://opentopography.s3.sdsc.edu/pc-bulk/NM10_Kocurek/ot_382000_3633000.laz",
+      "bytes": 10409324,
+      "sha256": "ac0cac8ffcdff1330a8101d4fed9908474572071c9100505794f156a82ec825f",
+      "las": "1.0",
+      "pointFormat": 1,
+      "min": [
+        382000.0,
+        3633000.0,
+        1209.37
+      ],
+      "max": [
+        382999.99,
+        3633999.99,
+        1219.78
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "offset": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "points": 5084832,
+      "classes": {
+        "1": 5084832
+      },
+      "returns": {
+        "1": 5084810,
+        "2": 22
+      },
+      "withheld": 0,
+      "groundClassCells": 0,
+      "occupiedCells": 999618,
+      "screenedPoints": 5080135,
+      "localRejects": 4686,
+      "supportedCells": 999997
+    }
+  ],
+  "credit": "Gary Kocurek (PI), University of Texas at Austin. Airborne LiDAR collected by NCALM with NSF funding. Distributed via OpenTopography.",
+  "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Cropped, screened, gridded, co-registered to January, quantized and shaded. No NASA elevation data.",
+  "crs": "NAD83 (CORS96) / UTM zone 13N EPSG:26913 as reported by archive. NAVD88 (GEOID03) EPSG:5703. Metres.",
+  "grid": {
+    "west": 382000,
+    "south": 3633000,
+    "width": 1000,
+    "height": 1000,
+    "spacing_m": 1,
+    "commonCells": 995982,
+    "encoding": "Three date-major, south-to-north rows, west-to-east cell centres. Little endian signed int16 cm relative to 1210 m. -32768 = missing in any date.",
+    "sha256": "c4861a40c2c24dd5034d1821cf01b88d76a71702acb9212c164b73d23c7d3957"
+  },
+  "screening": "Class 1/2 last returns without withheld flag. Gaussian preliminary mean limited to 5x5 opening +0.46 m. Retain residuals (-0.38,+0.29) m. Unclassified sand proxy, no guaranteed bare-earth identification.",
+  "interpolation": "Gaussian weighted local plane, sigma 0.78 cells, 5x5 bins. Require occupied bin within 1.5 cells, covariance determinant >0.012 m^4 and slope <0.9. Bilinear XY alignment, intersect support, discard outer cell.",
+  "alignment": {
+    "reference": "2009-01-24",
+    "controls": "Assumed stable interdunes, January <1211.2 m, all 2 m smoothed slopes <0.065, eroded 4 cells. Checkerboard 100 m fit/test. Correlate 0.75 minus 2.1 m Gaussian detail within +/-2 cells, parabolic peaks, >=400 cells, SD >=9 mm, r >=0.6. Fit median XY, then median Z. No independent benchmarks.",
+    "trainCells": 64320,
+    "testCells": 87146,
+    "corrections": [
+      {
+        "sampleAtEastNorth_m": [
+          -0.017972118417788754,
+          -0.08106187525281022
+        ],
+        "subtractHeight_m": -0.31340339380543214,
+        "fitBlocks": 28,
+        "medianCorrelation": 0.9215886875368924
+      },
+      {
+        "sampleAtEastNorth_m": [
+          0.04367367990027884,
+          0.2522420395695698
+        ],
+        "subtractHeight_m": 0.07801012230532414,
+        "fitBlocks": 27,
+        "medianCorrelation": 0.8549982459744445
+      }
+    ],
+    "residualPairs": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "xyResidual_m": {
+          "n": 31,
+          "median": 0.08913033133054848,
+          "nmad": 0.05800118822794559,
+          "abs95": 0.3073458640627352
+        },
+        "zResidual_m": {
+          "n": 87146,
+          "median": 0.0,
+          "nmad": 0.014826000000000013,
+          "abs95": 0.050000000000000044
+        },
+        "medianXY_m": [
+          -0.024234871367242155,
+          0.020949369056473224
+        ]
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 2,
+        "xyResidual_m": {
+          "n": 31,
+          "median": 0.12627395045815615,
+          "nmad": 0.07383416421538341,
+          "abs95": 0.41937120623264956
+        },
+        "zResidual_m": {
+          "n": 87146,
+          "median": 0.009999999999999995,
+          "nmad": 0.029651999999999984,
+          "abs95": 0.07
+        },
+        "medianXY_m": [
+          0.06959894782751563,
+          0.0790179448822108
+        ]
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 2,
+        "xyResidual_m": {
+          "n": 30,
+          "median": 0.1805519910485862,
+          "nmad": 0.11541591097751347,
+          "abs95": 0.40002938593487636
+        },
+        "zResidual_m": {
+          "n": 87146,
+          "median": 0.0,
+          "nmad": 0.029652000000000026,
+          "abs95": 0.09999999999999998
+        },
+        "medianXY_m": [
+          0.025051572053801145,
+          0.04551921350394493
+        ]
+      }
+    ],
+    "worstXY95_m": 0.41937120623264956,
+    "worstZ95_m": 0.09999999999999998,
+    "displayThreshold_m": 0.6,
+    "thresholdRule": "Round up worst pair absolute Z p95 + 0.9 x worst pair radial XY block p95 + 0.10 m to 0.1 m. Empirical screen only, not a confidence interval for moving slopes."
+  },
+  "knownCells": [
+    {
+      "e": 382120.5,
+      "n": 3633125.5,
+      "z": [
+        1210.1,
+        1210.09,
+        1210.07
+      ]
+    },
+    {
+      "e": 382500.5,
+      "n": 3633500.5,
+      "z": [
+        1216.11,
+        1216.39,
+        1215.78
+      ]
+    },
+    {
+      "e": 382825.5,
+      "n": 3633725.5,
+      "z": [
+        1211.92,
+        1211.93,
+        1211.97
+      ]
+    }
+  ],
+  "selection": {
+    "area": "White Sands National Park, eastern gypsum dune field. WHSA federal fee tract 01-170. Entire crop inside both NPS polygons. No roads or buildings apparent in hillshade.",
+    "boundarySource": "NPS Land Resources Division, layers 1 and 2. For context only. No access guidance.",
+    "review": "https://www.nps.gov/whsa/learn/management/superintendentscompendium.htm",
+    "bulk": "https://opentopography.s3.sdsc.edu/pc-bulk?prefix={prefix}/",
+    "pointDensityUnits": "campaign points per square metre"
+  },
+  "display": {
+    "verticalMultiplier": 4,
+    "light": "Synthetic WNW low sun. For shading only, sigma 0.62 m smoothing and horizon shadows. No change to profile values.",
+    "comparisons": "Later minus earlier in aligned metres, same projected position. Uncolored through \u00b10.60 m. No time interpolation."
+  },
+  "transect": {
+    "exampleUTM": [
+      [
+        382410.5,
+        3633410.5
+      ],
+      [
+        382490.5,
+        3633410.5
+      ]
+    ],
+    "sample": "Triangular interpolation on common 1 m mesh. Equal steps no longer than 1 m.",
+    "match": "Five-sample moving average. Highest qualifying January local peak rising >=0.70 m over minima on both sides within 25 m. One candidate within 20 m on every date, including January. Require stability within 3 m under three- and nine-sample windows.",
+    "allowance": "Ceiling of worst pair XY p95 plus 1 m sampling allowance plus largest shift sensitivity to alternative windows. Heuristic only. Crest identity and line orientation are not bounded."
+  }
+}

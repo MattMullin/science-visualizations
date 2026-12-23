@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your town in 3D · Massachusetts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f16;color:#ecf3f4;font:16px/1.5 "Segoe UI",sans-serif}button,input{font:inherit;color:inherit;background:none;border:0;border-radius:3px}button{cursor:pointer;padding:10px 15px;touch-action:manipulation}button:hover{color:#9cf3d9}button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible{outline:2px solid #7de7c9;outline-offset:2px}
+main{min-height:100dvh;display:grid;grid-template-columns:minmax(325px,32%) 1fr;align-items:center;padding:5vh 5vw 5vh 7vw;gap:3vw}
+h1{font:normal clamp(39px,4.1vw,88px)/1.05 Georgia,serif;letter-spacing:-.055em;margin:14px 0 24px}
+small,figcaption,#msg{font:13px/1.5 Consolas,monospace;color:#aec1cc}
+small{color:#99e3cf;letter-spacing:.13em;text-transform:uppercase}
+p{color:#aec1cc;margin:0 0 30px;max-width:38ch}
+input{padding:13px 15px;width:100%;border:1px solid #627784;background:#0d1c27}
+#go{width:100%;background:#a1efd6;color:#07221d;font-weight:600;margin-top:14px;padding:13px}
+#go:hover{background:#cefff1}form:has(#list:not([hidden])) #go{visibility:hidden}
+#place{position:relative}#list{width:100%;position:absolute;top:100%;z-index:10;max-height:min(37vh,295px);overflow:auto;background:#112433;box-shadow:0 12px 30px #03090e}
+#list button{display:flex;width:100%;align-items:center;text-align:left;justify-content:space-between;gap:5px}
+#list button[aria-selected=true],#list button:hover{background:#234152}
+#list span{font-size:12px;color:#b3c5d2}
+#msg{display:block;padding-top:16px;min-height:60px}
+figure{margin:0;text-align:center;min-width:0}
+.preview{width:100%;height:min(67dvh,53vw);object-fit:contain;display:block}
+canvas.preview{padding:5%}
+#result{height:100dvh;display:flex;flex-direction:column}
+#tools{display:flex;align-items:center;font-size:14px;padding:3px 2vw;gap:6px;border-bottom:1px solid #23343d}
+#back{margin-right:auto}#save{color:#a1efd6}iframe{width:100%;flex:1;min-height:0;border:none}
+[hidden]{display:none!important}
+@media(max-width:750px) and (orientation:portrait){main{grid-template-columns:1fr;padding:5dvh 6vw;align-content:start;gap:2vh}h1{margin:8px 0 15px}p{font-size:15px;margin-bottom:18px}.preview{height:38dvh}#msg{min-height:42px}#tools{font-size:13px;gap:0}#tools button{padding:11px 7px}figcaption{font-size:11px}}
+@media(max-height:550px) and (orientation:landscape){main{padding:3vh 4vw;grid-template-columns:43% 1fr}h1{font-size:32px;margin:4px 0 10px}p{margin-bottom:10px;font-size:14px}#go,input{padding:9px}#msg{padding-top:8px;min-height:32px}#tools button{padding:4px 12px}#list{max-height:31vh}}
+</style></head>
+<body><main id="search"><section>
+<small>Massachusetts · 351 cities &amp; towns</small><h1>Your town in 3D</h1>
+<p>Explore the ground beneath the trees. Compare elevation with aerial photography inside your town line.</p>
+<form id="build"><div id="place"><input id="query" placeholder="Search for a city or town" type="search" autocomplete="off" role="combobox" aria-controls="list" aria-expanded="false" aria-autocomplete="list" aria-label="Massachusetts city or town"><div id="list" role="listbox" hidden></div></div>
+<button id="go" disabled>Build my map</button></form>
+<div id="msg" role="status">Loading town lines…</div></section>
+<figure><img class="preview" id="sample" src="data:image/webp;base64,__PREVIEW__" alt="Sandwich, Massachusetts, bare-earth relief"><canvas class="preview" id="outline" hidden></canvas><figcaption id="caption">Sandwich · MassGIS 2021 LiDAR</figcaption></figure>
+</main><div id="result" hidden><div id="tools"><button id="back">← Towns</button><button id="png">Save PNG</button><button id="video">Save clip</button><button id="save">Save HTML</button></div><iframe id="viewer" title="Town terrain" allowfullscreen></iframe></div>
+<script>__MAKER__</script></body></html>

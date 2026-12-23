@@ -1,0 +1,82 @@
+{
+  "cache/usda/2012-06-04.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/zk51vj169/bk128c50r/CropProg-06-04-2012.txt",
+    "retrieved": "2026-12-23T12:34:40.384819+00:00",
+    "sha256": "650ed25c63ec943e037bf47693529a878bd46ca829a03bb4c66eddfac32a8332"
+  },
+  "cache/usda/2012-06-11.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/r781wh607/2227mr27f/CropProg-06-11-2012.txt",
+    "retrieved": "2026-12-23T12:34:40.428102+00:00",
+    "sha256": "d9c0867d57d81db6a816dd47dd41beee052a0cec7993a939ed69cb564f8e560a"
+  },
+  "cache/usda/2012-06-18.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/2r36v0222/st74cs079/CropProg-06-18-2012.txt",
+    "retrieved": "2026-12-23T12:34:40.180742+00:00",
+    "sha256": "e9234a14fde528739c46ff107af50f8b91994127c947bd5d0ec0b6826087b7c8"
+  },
+  "cache/usda/2012-06-25.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/ms35t990c/pk02cc13c/CropProg-06-25-2012.txt",
+    "retrieved": "2026-12-23T12:34:40.542056+00:00",
+    "sha256": "8e0a6a26e2759a14dae7aba2ca6e079ddd76149577e8f7ec87302a8b3a30fd9d"
+  },
+  "cache/usda/2012-07-02.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/k3569577b/ng451k062/CropProg-07-02-2012.txt",
+    "retrieved": "2026-12-23T12:34:40.752894+00:00",
+    "sha256": "bb24f2f968eebf6ec71159517ad24092b4585f1bdaf59cd92a1d12f338c54721"
+  },
+  "cache/usda/2012-07-09.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/bn999816x/js956h279/CropProg-07-09-2012.txt",
+    "retrieved": "2026-12-23T12:34:40.845123+00:00",
+    "sha256": "d14f31dd3d7877d4a36b4a1fe10bad2f413cb447c7e4c52517ad775c13b36660"
+  },
+  "cache/usda/2012-07-16.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/7s75dd896/c821gm31d/CropProg-07-16-2012.txt",
+    "retrieved": "2026-12-23T12:34:40.944452+00:00",
+    "sha256": "538503b4ac6c552c46a9cef627362ef8c94d1afa876aae4dd5aee07d95b3c141"
+  },
+  "cache/usda/2012-07-23.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/vt150k900/12579t95q/CropProg-07-23-2012.txt",
+    "retrieved": "2026-12-23T12:34:41.083702+00:00",
+    "sha256": "756a0b0011178bf053215363bb39021edf2a60b14ab30a72d8e41973f9b126c3"
+  },
+  "cache/usda/2012-07-30.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/w6634509j/x633f235t/CropProg-07-30-2012.txt",
+    "retrieved": "2026-12-23T12:34:41.222766+00:00",
+    "sha256": "707e1071fdd80b6851ab67ee8fa93e0649ced9ffd39977edd0c9e17e0fb483fa"
+  },
+  "cache/usda/2012-08-06.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/9c67wp407/db78td62j/CropProg-08-06-2012.txt",
+    "retrieved": "2026-12-23T12:34:41.298537+00:00",
+    "sha256": "5b7f56d8518cbe21cb9ff53a456d2146839d53027eb2bfda300b0c3e36be88f8"
+  },
+  "cache/usda/2012-08-13.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/xg94hr04m/gf06g4152/CropProg-08-13-2012.txt",
+    "retrieved": "2026-12-23T12:34:41.450259+00:00",
+    "sha256": "ee071fa974f98afb6b5792986a99b451636355bb6f89a4f1029c72be77590e5a"
+  },
+  "cache/usda/2012-08-20.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/cz30pv33s/9w032440n/CropProg-08-20-2012.txt",
+    "retrieved": "2026-12-23T12:34:41.564315+00:00",
+    "sha256": "3438c9bb52bca2dac74a92d773aa16383cdb3ea764f3ee76e79ddeb862ed710c"
+  },
+  "cache/usda/2012-08-27.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/4f16c428c/kh04dr21j/CropProg-08-27-2012.txt",
+    "retrieved": "2026-12-23T12:34:41.630074+00:00",
+    "sha256": "4c6db0b816f512e4f4d3524a7db8e8a9d8aa2d880669b8c90d557308445bded2"
+  },
+  "cache/usda/2012-09-04.txt": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/fq977w49t/wd375z01x/CropProg-09-04-2012.txt",
+    "retrieved": "2026-12-23T12:34:41.766321+00:00",
+    "sha256": "e15cc8c345adee08b24fa1210c10d11e83c2d4cbe36d72af942a2a574758511e"
+  },
+  "cache/usda/area_production.parquet": {
+    "url": "https://huggingface.co/datasets/Project-AgML/usda_nass_crop_statistics/resolve/0773bd22d8507b0029e4ed27e4e05faa3c2fbad2/parquet/area_production.parquet",
+    "retrieved": "2026-12-23T12:34:33.843978+00:00",
+    "sha256": "904dac32eea96f614ba2645fc4857558c7d0d15d61e0bec9cb27d7ea6bfaca28"
+  },
+  "cache/usda/yield.parquet": {
+    "url": "https://huggingface.co/datasets/Project-AgML/usda_nass_crop_statistics/resolve/0773bd22d8507b0029e4ed27e4e05faa3c2fbad2/parquet/yield.parquet",
+    "retrieved": "2026-12-23T12:34:44.951127+00:00",
+    "sha256": "0ce997f297f9a18fdf22c08cf03aea7e6e41f77e7f24a5f2c2439464912f151d"
+  }
+}

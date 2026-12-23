@@ -1,0 +1,32 @@
+#drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(470px,100vw);max-width:none;border:0;color:var(--ink);background:var(--paper);padding:0;overscroll-behavior:contain;box-shadow:-8px 0 36px #1d272510}
+#drawer::backdrop{background:#18221e50}
+#drawer header{padding:24px 32px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--rule);z-index:1}
+#drawer h2,#drawer h3{font:450 34px/1.1 var(--serif);letter-spacing:-.032em;margin:0}
+#drawer h3{font-size:24px;margin:0 0 8px}
+#drawer header button{font:300 27px/1 var(--sans);border:1px solid var(--rule);border-radius:50%;width:36px;height:36px}
+#drawer .inside{padding:22px 32px 40px}
+#drawer p,#drawer label{display:block;font-size:14px;line-height:1.58;letter-spacing:-.015em;color:#47534a}
+#drawer .suggestion,#drawer article{display:block;border-bottom:1px solid var(--rule);padding:19px 0;width:100%;text-align:left;letter-spacing:-.015em}
+#drawer .suggestion{display:flex;justify-content:space-between;font-size:14px;gap:12px}
+#drawer .suggestion:after{content:'↗';font-size:15px;color:var(--rust)}
+#drawer .suggestion:hover,#drawer a:hover{color:var(--rust)}
+#drawer .overline{color:var(--rust);margin:26px 0 3px}
+#drawer form{margin-top:16px;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 16px;border:1px solid #838a82;border-radius:32px;background:#fcfaf4}
+#drawer form:focus-within{outline:2px solid var(--sage);outline-offset:2px}
+#drawer input{background:none;border:0;outline:0;font-size:16px;min-width:0;flex:1;cursor:text}
+#drawer form button{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:white;font:22px var(--sans)}
+#drawer a,#drawer .small{display:inline-block;margin-top:9px;color:#4e5e51;font-size:12px;line-height:1.5;text-underline-offset:3px;overflow-wrap:anywhere}
+#drawer #answer:not(:empty){padding:22px 0 16px;border-bottom:1px solid var(--rule)}
+#drawer #answer p{font:410 25px/1.24 var(--serif);color:var(--ink);letter-spacing:-.025em}
+#drawer .hint{font-size:12px;color:var(--quiet);margin-top:18px}
+#drawer a+a{margin-left:12px}
+@media(max-width:650px){
+ #drawer{width:100vw;height:87dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+ #drawer header{padding:20px}
+ #drawer .inside{padding:18px 22px 42px}
+ #drawer h2{font-size:30px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #drawer[open]{animation:enter .2s ease-out}
+ @keyframes enter{from{transform:translateY(12px);opacity:.4}}
+}

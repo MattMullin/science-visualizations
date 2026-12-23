@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sandwich, Massachusetts · Your town in LiDAR</title>
+<style>
+*{box-sizing:border-box}body{background:#09131c;color:#eef5f6;font:16px/1.4 "Segoe UI",Arial,sans-serif;margin:0}
+main{height:100dvh;min-height:335px;overflow:hidden;position:relative}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,#scale,nav,aside,.pair,.labels,#settings,#sources{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{position:absolute;left:3.2%;right:3.2%;pointer-events:none}
+header{top:4%;align-items:start}footer{bottom:3.4%;flex-direction:column;gap:15px}
+h1{font:normal clamp(34px,3.85vw,84px)/1.05 Georgia,serif;letter-spacing:-.05em;margin:5px 0 0}
+h1 span{color:#aebfc5;font-size:.62em;letter-spacing:-.035em}
+.small,#note,#hint,.labels,#amount,#distance,#credits,#datum{font:normal clamp(12px,.98vw,20px)/1.35 Consolas,monospace;color:#abc0c9}
+.small{text-transform:uppercase;letter-spacing:.115em;color:#8cdbce}
+#note{text-align:right}#note strong{font:500 clamp(16px,1.45vw,30px)/1.35 "Segoe UI",sans-serif;letter-spacing:-.02em;color:white}
+#datum{margin-top:7px}
+#scale,#settings,#sources{width:100%}#scale{align-items:end}
+.legend{width:clamp(225px,24vw,475px);font-size:clamp(13px,1.1vw,22px);color:#e8f2f5}
+#ramp{height:7px;margin:6px 0 4px;background:linear-gradient(90deg,#145378,#199690,#7ac598,#d8d980,#ffc769,#ee8750,#fff0d0)}
+#distance{text-align:center}
+#distance:before{content:"";display:block;height:5px;margin-bottom:4px;border:solid #bfd3d8;border-width:0 1px 1px}
+button,a,input{pointer-events:auto}button{font:500 15px/1.3 "Segoe UI",sans-serif;padding:9px 14px;color:inherit;background:#10212d;border:1px solid #364958;cursor:pointer;border-radius:5px;white-space:nowrap}
+nav{gap:0}nav button:not(:last-child){border-right:0;border-radius:5px 0 0 5px}nav button:nth-child(2){border-radius:0}nav button:last-child{border-radius:0 5px 5px 0}
+button[aria-pressed=true]{background:#b9efe4;color:#071822}button:hover{border-color:#b9efe4}button:focus-visible,input:focus-visible{outline:2px solid #fff5ba;outline-offset:3px}
+aside{flex:1;max-width:38%}input{flex:1;width:100%;min-width:50px;accent-color:#89e1d0;cursor:ew-resize}
+#amount{min-width:96px;color:#d3e3e8}
+#about{padding:0;border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;font:inherit}
+#sources,#credits,#hint{color:#9bb2be;font-size:clamp(11px,.89vw,18px)}
+#pin{position:absolute;transform:translate(-50%,-50%);height:13px;width:13px;border:3px solid white;background:#112736;border-radius:50%;box-shadow:0 0 0 1px #142b3d;pointer-events:none}
+#status{position:absolute;top:47%;width:100%;text-align:center;pointer-events:none}
+dialog{max-width:min(94vw,625px);background:#122430;color:#edf6ff;border:1px solid #4f6575;padding:22px;max-height:84dvh}
+dialog::backdrop{background:#000b}dialog button{float:right}dialog h2{font:normal 26px Georgia;margin:0}a{color:#abebdd}
+.movie #settings,.movie #hint,.movie #about,.outline .legend,.outline aside{display:none}
+.movie #credits{font-size:19px}.movie #datum{font-size:21px}
+.movie footer{gap:22px}.outline #scale{justify-content:flex-end}
+@media(max-width:950px){button{font-size:14px;padding:8px 10px}#hint{display:none}#settings{flex-wrap:wrap}aside{order:3;max-width:none;flex-basis:100%}footer{gap:10px}#amount{min-width:95px}}
+@media(max-width:620px){
+header{top:3%;display:block}h1{font-size:32px}.small{font-size:10px}#note{text-align:left;margin-top:8px}#note strong{font-size:15px}
+#datum{margin-top:0;font-size:11px}footer{bottom:2.4%}.legend{width:55%}.labels{font-size:10px;gap:0}#settings{gap:6px}.pair{gap:4px}
+button{padding:8px;font-size:12px}#sources{font-size:10px}#credits{max-width:64%;font-size:10px}
+}
+@media(max-width:365px){button{padding:7px 5px;font-size:11px}}
+@media(max-height:540px) and (orientation:landscape){
+header{display:flex;top:2.4%}h1{font-size:24px}#note{margin-top:0;text-align:right}#note strong{font-size:13px}.small,#datum,.labels,#amount,#distance,.legend{font-size:10px}
+#settings{flex-wrap:nowrap}aside{order:0;flex-basis:auto;gap:2px}#amount{min-width:77px}
+footer{gap:5px;bottom:2%}#settings,.pair{gap:5px}button{font-size:11px;padding:5px}
+#ramp{height:4px;margin:3px 0}.legend{width:155px}#sources,#credits{font-size:10px}
+}
+
+body{background:#080f16}
+header{top:3.8%}
+h1{font-size:clamp(32px,3.4vw,70px)}
+#settings{gap:16px}
+#settings aside{flex:1 1 200px;max-width:340px}
+#compare{flex:1 1 280px;display:flex;align-items:center;gap:10px;max-width:400px}
+#compare button{border:none;background:none;padding:9px 0;font-size:14px;color:#defbf5}
+#compare button:hover{text-decoration:underline}
+#amount{min-width:83px}
+#scale{align-items:end}
+#aerialKey{font:normal clamp(12px,1vw,20px)/1.35 Consolas,monospace;color:#d5e4e6;margin-bottom:5px}
+#aerialKey small{display:block;color:#9fb7bd;font-size:.93em}
+.legend{margin-left:auto;margin-right:4%;width:clamp(180px,21vw,480px)}
+.allphoto .legend,.alllidar #aerialKey,.outline #aerialKey{visibility:hidden}
+.outline #compare,.outline #handle{display:none}
+#distance{min-width:32px}
+#tour{color:#a9f2e0}
+#handle{position:absolute;top:49%;transform:translate(-50%,-50%);width:35px;height:35px;cursor:ew-resize;touch-action:none;background:#08131ade;border:1.5px solid #fff;border-radius:50%;text-align:center;color:white;font:17px/30px Arial,sans-serif;user-select:none}
+.movie #handle{display:none}
+.movie footer{gap:0;bottom:4%}
+.movie #credits{font:17px/1.1 "Segoe UI",sans-serif}
+.movie #sources{position:absolute;bottom:0;left:0}
+.movie #aerialKey{margin-bottom:26px}
+.movie #reading{font:400 27px/1.1 "Segoe UI",sans-serif}
+.movie #datum{font-size:25px;color:#9ae8d6}
+.movie #note,.movie header>div:first-child,.movie #scale,.movie #credits{text-shadow:0 1px 6px #000,0 1px 12px #000,0 1px 20px #000}
+.movie header,.movie footer{z-index:2}
+#stage:before,#stage:after{content:"";pointer-events:none;position:absolute;left:0;right:0;height:18%;z-index:1;opacity:var(--shade,0)}
+#stage:before{top:0;background:linear-gradient(#050b12e8,transparent)}
+#stage:after{bottom:0;background:linear-gradient(transparent,#050b12e8)}
+header,footer{z-index:2}
+@media(max-width:1100px){
+ #settings{flex-wrap:wrap;gap:8px 18px}
+ #settings aside,#compare{order:3;max-width:none;flex:1 1 42%}
+ #hint{display:none}
+ #settings .pair{margin-left:auto}
+}
+@media(max-width:620px){
+ #settings{gap:4px}
+ .legend{width:43%;margin:0;font-size:10px}
+ .labels{font-size:9px}
+ #distance,#aerialKey{font-size:10px}
+ #settings aside,#compare{flex-basis:100%;gap:7px}
+ #compare button{font-size:13px}
+ #settings button{padding:8px 6px}
+ #credits{max-width:73%}
+ #sources{gap:4px}
+ #amount{min-width:76px}
+ #handle{width:30px;height:30px;line-height:26px}
+}
+@media(max-width:365px){#settings button{padding:7px 4px}.pair{gap:3px}#aerialKey{font-size:9px}.labels span:nth-child(even){display:none}}
+@media(max-height:540px) and (orientation:landscape){
+ #settings{flex-wrap:nowrap;gap:8px}#settings aside,#compare{order:0;flex:1 1 auto;gap:4px}
+ #compare button,#aerialKey{font-size:11px;padding:3px}
+ #amount{min-width:65px}
+ h1{font-size:24px}
+}
+#stage:before,#stage:after{height:23%}
+#stage:before{background:linear-gradient(#050b12f5,rgba(5,11,18,.52) 46%,transparent)}
+#stage:after{background:linear-gradient(transparent,rgba(5,11,18,.48) 58%,#050b12f5)}
+.movie .legend{position:absolute;right:19%;bottom:0}
+.movie #distance{position:absolute;right:0;bottom:0}
+.movie #scale{height:75px}
+.movie #credits{color:#cfdee0}
+#tour{min-width:64px}
+@media(max-width:620px){#tour{min-width:44px} #handle{top:46%}}
+@media(max-height:540px) and (orientation:landscape){#handle{top:39%;width:28px;height:28px;line-height:24px}}
+button{touch-action:manipulation}.movie .legend{left:0;right:auto;bottom:33px;width:19vw}.movie #aerialKey{position:absolute;right:0;bottom:38px;text-align:right}
+.movie #credits{font-size:16px}.movie #distance{bottom:0}
+.movie #reading{font-size:28px}.movie #datum{font-size:22px}
+.movie #ramp{height:6px}.movie .labels{font-size:16px}
+.movie header h1{font-size:54px}.movie .legend{font-size:19px}
+@media(max-width:390px){#aerialKey{font-size:9px} #distance{font-size:9px}}
+</style></head>
+<body><main id="stage">
+<canvas id="view" aria-label="LiDAR relief model clipped to the municipal boundary of Sandwich, Massachusetts"></canvas>
+<header><div><div class="small">Your town in LiDAR &nbsp; / &nbsp; 01</div><h1>Sandwich<span>, Massachusetts</span></h1></div>
+<div id="note"><strong id="reading">Bare-earth elevation</strong><div id="datum">Spring 2021 &nbsp; · &nbsp; NAVD88</div></div></header>
+<div id="handle" hidden aria-hidden="true">‹ ›</div><div id="status">Loading Sandwich terrain…</div><div id="pin" hidden></div>
+<footer><div id="scale"><div id="aerialKey">USDA optical<small>22 Aug 2023</small></div><div class="legend">2021 LiDAR · ft NAVD88<div id="ramp"></div><div class="labels"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250</span><span>300</span></div></div><div id="distance">1 mi</div></div>
+<div id="settings"><nav aria-label="View"><button>3D</button><button>Map</button><button>Border</button></nav>
+<div id="compare"><button id="lidar">LiDAR</button><input type="range" min="0" max="1000" value="440" id="mix" aria-label="Aerial coverage"><button id="aerial">Optical</button></div><aside><label id="amount" for="height">Height 4×</label><input id="height" type="range" min="1" max="8" value="4" step="1" aria-label="Vertical exaggeration"></aside>
+<div class="pair"><button id="tour">Play</button><button id="spin">Orbit</button><button id="reset">Reset</button><button id="fullscreen" aria-label="Toggle fullscreen">⛶</button></div></div>
+<div id="sources"><span id="credits">MassGIS &nbsp;·&nbsp; 3DEP · MassDEP · USDA NAIP</span><span id="hint">Tap for elevation · Drag to orbit · Shift-drag to pan · Scroll to zoom</span><button id="about">Data &amp; controls</button></div></footer>
+<dialog id="info"><button id="close">Close</button><h2>Inside the town line</h2><div>MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS</div>
+<p>The outline follows all three parts of the MassGIS Sandwich municipal polygon, including the land across the Cape Cod Canal. The town line uses the detailed mapped coast. The outline is for geographic display.</p>
+<p>Drag to rotate the relief, pinch or scroll to zoom, and pan with two fingers or Shift + drag. Tap the terrain to sample elevation in feet relative to NAVD88. Choose Map for a north-up view. Border isolates the town outline. Move Height to 1× for true proportions.</p>
+<p>The spring 2021 survey measures bare earth. MassGIS removed trees and buildings from the terrain model. This view averages only in-town half-meter cells into 2.5 m squares. The mesh uses a 16 m interior grid with finer relief shading. The dark blue ponds and streams follow MassDEP water polygons. Their elevations describe the modeled surface, not water depth.</p>
+<p>Play runs a 19-second flight. Use the divider or slider to reveal the aerial view. Select LiDAR or Optical for a complete sweep. The USDA NAIP photo from August 22, 2023 is aligned to the 2021 terrain. Trees and rooftops appear in the photo. Their heights are absent from the model. The aerial image uses adjusted color and contrast with subtle relief shading.</p>
+<p>Colors and lighting illustrate elevation and terrain. The side walls are a graphic base. Exaggeration affects the shape only. The distance bar shows horizontal distance parallel to the screen.</p>
+<p><a href="https://www.mass.gov/info-details/massgis-data-lidar-terrain-data">MassGIS lidar</a> · <a href="https://www.mass.gov/info-details/massgis-data-municipalities">Town line</a> · <a href="https://www.mass.gov/info-details/massgis-data-massdep-hydrography-125000">Water</a> · <a href="https://planetarycomputer.microsoft.com/dataset/naip">USDA aerial imagery</a> · <a id="sourceLink" download="manifest.json">Source manifest</a></p>
+</dialog></main><script>__APP__</script></body></html>

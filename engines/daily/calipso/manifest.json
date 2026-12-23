@@ -1,0 +1,122 @@
+{
+  "sources": {
+    "APro": {
+      "query": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=CAL_LID_L2_05kmAPro-Standard-V5-00&temporal=2020-06-23T00:00:00Z,2020-06-23T23:59:59Z&bounding_box=-73,16,-67,21",
+      "id": "G3593275180-LARC_CLOUD",
+      "title": "CAL_LID_L2_05kmAPro-Standard-V5-00.2020-06-23T06-39-03ZN.hdf",
+      "collection_concept_id": "C3551627908-LARC_CLOUD",
+      "time_start": "2020-06-23T06:39:03.000Z",
+      "time_end": "2020-06-23T07:25:23.000Z",
+      "url": "https://data.asdc.earthdata.nasa.gov/asdc-prod-protected/CALIPSO/CAL_LID_L2_05kmAPro-Standard-V5-00_V5-00/2020.06.23/CAL_LID_L2_05kmAPro-Standard-V5-00.2020-06-23T06-39-03ZN.hdf",
+      "bytes": 153565938,
+      "sha256": "255626a92aa1194d7970dd373d00fbd1528dfcff8744319f1bb4a7eaf796484e"
+    },
+    "CPro": {
+      "query": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=CAL_LID_L2_05kmCPro-Standard-V5-00&temporal=2020-06-23T00:00:00Z,2020-06-23T23:59:59Z&bounding_box=-73,16,-67,21",
+      "id": "G3593293568-LARC_CLOUD",
+      "title": "CAL_LID_L2_05kmCPro-Standard-V5-00.2020-06-23T06-39-03ZN.hdf",
+      "collection_concept_id": "C3551627896-LARC_CLOUD",
+      "time_start": "2020-06-23T06:39:03.000Z",
+      "time_end": "2020-06-23T07:25:23.000Z",
+      "url": "https://data.asdc.earthdata.nasa.gov/asdc-prod-protected/CALIPSO/CAL_LID_L2_05kmCPro-Standard-V5-00_V5-00/2020.06.23/CAL_LID_L2_05kmCPro-Standard-V5-00.2020-06-23T06-39-03ZN.hdf",
+      "bytes": 129695350,
+      "sha256": "733f785cdc8c2af1524fb9e16eba5b8331e8c0518c09e2be52b4cccf92b15a68"
+    },
+    "L1": {
+      "query": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=CAL_LID_L1-Standard-V5-00&temporal=2020-06-23T00:00:00Z,2020-06-23T23:59:59Z&bounding_box=-73,16,-67,21",
+      "id": "G3398464334-LARC_CLOUD",
+      "title": "CAL_LID_L1-Standard-V5-00.2020-06-23T06-39-03ZN.hdf",
+      "collection_concept_id": "C3292851686-LARC_CLOUD",
+      "time_start": "2020-06-23T06:38:59.599Z",
+      "time_end": "2020-06-23T07:25:18.281Z",
+      "url": "https://data.asdc.earthdata.nasa.gov/asdc-prod-protected/CALIPSO/CAL_LID_L1-Standard-V5-00_V5-00/2020.06.23/CAL_LID_L1-Standard-V5-00.2020-06-23T06-39-03ZN.hdf",
+      "bytes": 452415743,
+      "sha256": "68854e2e6ec3f8463200ca5b556fdee0cf23802edab5556721bd165e78688cb4"
+    },
+    "map": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/june/world.topo.bathy.200406.3x21600x10800.jpg",
+      "bytes": 27947458,
+      "sha256": "d52c33cac35574937cbe3c07baf1e9b606a9d7010d7d7b02bee056b7969118a3"
+    },
+    "lights": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144897/BlackMarble_2016_B1_gray.jpg",
+      "bytes": 8388924,
+      "sha256": "19a3e114e0a3970577813ff54e81e60fe5f32b6c38148468625a8a02f594a33c"
+    },
+    "night": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144897/BlackMarble_2016_3km_gray.jpg",
+      "bytes": 3064569,
+      "sha256": "3fbc8aae3529dc1ebfcf3aa9361bd3dfc11d19950a6af6d8ed2df61bd8b0134d"
+    }
+  },
+  "section": {
+    "profile_count": 415,
+    "first": "2020-06-23T06:45:19.373Z",
+    "last": "2020-06-23T06:50:27.379Z",
+    "first_lat_lon": [
+      31.2518101,
+      -65.9228592
+    ],
+    "last_lat_lon": [
+      12.6246061,
+      -70.3675613
+    ],
+    "spacecraft_altitude_km": [
+      687.4408569335938,
+      688.9711303710938
+    ],
+    "APro": {
+      "bins": 11385,
+      "profiles": 241,
+      "qc2": 1854,
+      "min": 0.0038376380689442158,
+      "max": 1.2469011545181274,
+      "median": 0.23358942568302155,
+      "median_highest_retained_center_km": 4.109380722045898,
+      "max_retained_center_km": 4.468639373779297,
+      "dust_both_halves": 11385,
+      "profiles_with_opacity_or_no_signal_above_or_in_window": 5
+    },
+    "CPro": {
+      "bins": 113,
+      "profiles": 16,
+      "qc2": 0,
+      "min": 0.0008837790810503066,
+      "max": 2.163564443588257,
+      "median": 1.0065778493881226,
+      "median_highest_retained_center_km": 0.6964306831359863,
+      "max_retained_center_km": 5.965546607971191,
+      "dust_both_halves": null,
+      "profiles_with_opacity_or_no_signal_above_or_in_window": 5
+    },
+    "clear_air": {
+      "bins": 18200,
+      "profiles": 381
+    },
+    "L1B": {
+      "shots": 6225,
+      "levels": 200,
+      "valid_bins": 1176653,
+      "rejected_shots": 189
+    },
+    "track_km": 2112.5704997805024,
+    "27.3-28.1N_1.5_to_4km": {
+      "profiles": 18,
+      "bins": 756,
+      "clear": 736,
+      "dust": 0
+    },
+    "18-19N_1.5_to_4km": {
+      "profiles": 22,
+      "bins": 924,
+      "clear": 5,
+      "dust": 749
+    }
+  },
+  "processing": "See README.md and extract.py. All row indices are zero-based.",
+  "assets": {
+    "earth.webp": "ba049bb93a38ca3bd9f01241a25034a8f3db509c8eaf201bfccfa9de3b4fa4b2",
+    "island.webp": "84f933a4c90266efb07ab7df9d5667626b27b76e02503622ded9854704559a19",
+    "track.json": "3544f4f2426c85724c16a81065de94763d954d3655e34eb97de35ac606ad2da8"
+  }
+}

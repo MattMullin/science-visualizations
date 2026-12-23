@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="NASA / CNES CALIPSO. CALIOP V5.00 via NASA Langley ASDC. NASA Blue Marble and Black Marble context imagery.">
+<title>Saharan dust along the CALIPSO ground track</title>
+<style>
+@font-face{font-family:Study;src:local("AvenirNextLTPro-Regular"),local("AvenirNext-Regular"),local("Avenir-Book");font-weight:400}
+@font-face{font-family:Study;src:local("AvenirNextLTPro-Bold"),local("AvenirNext-Bold"),local("Avenir-Heavy");font-weight:700}
+@font-face{font-family:Study;src:local("AvenirNextLTPro-It"),local("AvenirNext-Italic"),local("Avenir-BookOblique");font-style:italic}
+:root{--face:Study,"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#020711;color:#f6fbff;font:14px var(--face);overflow:hidden;color-scheme:dark}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#hud{pointer-events:none}
+#gl{cursor:grab}
+#gl:active{cursor:grabbing}
+nav{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:5%;width:90%;display:flex;align-items:center;gap:12px;border-top:1px solid #c0ced438;padding-top:4px}
+button{appearance:none;border:0;border-radius:4px;color:inherit;background:none;font:inherit;cursor:pointer;min-height:44px;padding:0 6px;white-space:nowrap;text-shadow:inherit}
+button:hover,button:focus-visible{background:#b3dbff1f}
+button[aria-pressed=false]{color:#a9b6c0}
+button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#play,#camera{font-size:21px;width:42px}
+input{flex:1;min-width:0;height:36px;accent-color:#d3dce2;cursor:pointer}
+output{font:13px var(--face);font-variant-numeric:tabular-nums}
+#layers{display:flex;align-items:center;gap:8px}
+#aerosol::before,#cloud::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;background:#efa356}
+#cloud::before{background:#a6f1ff}
+#clear::before{content:'';display:inline-block;width:8px;height:8px;margin-right:6px;background:#527e90}
+#signal[aria-pressed=false]{color:#d1dfef;text-decoration:none}
+#signal[aria-pressed=true]{color:#f3e8cb}
+button:disabled{opacity:.35;cursor:default}
+@media(max-width:520px){#layers button{padding:0 2px;font-size:11.5px}#layers button::before{display:none}}
+button[aria-pressed=false]::before{opacity:.35}
+#status{position:absolute;left:5%;top:45%;color:#9be2e7}
+.capture nav,.capture #status{display:none}
+@media(max-width:850px){nav{flex-wrap:wrap;gap:0 8px;bottom:max(6px,env(safe-area-inset-bottom));font-size:12px}#layers{width:100%;justify-content:space-between;gap:0}output{font-size:12px}}
+</style>
+<canvas id="gl" aria-label="Orbit the CALIPSO track by dragging. Shift-drag or use two fingers to pan. Pinch or scroll to zoom. Tap a colored cell for its retrieval."></canvas>
+<canvas id="hud"></canvas>
+<div id="status">Loading CALIOP profiles…</div>
+<nav aria-label="Playback and layers">
+<button id="play" aria-label="Pause">Ⅱ</button>
+<input id="seek" aria-label="Scan time" type="range" min="-12" max="18" step=".001" value="0">
+<output id="utc"></output>
+<button id="camera" title="Restore camera" aria-label="Restore camera">⟲</button>
+<div id="layers">
+<button id="aerosol" aria-pressed="true">Dust</button>
+<button id="clear" aria-pressed="true">Clear air</button>
+<button id="cloud" aria-pressed="false">Cloud</button>
+<button id="strict" aria-pressed="false" title="Exclude lidar ratio reductions">QC 0–1</button>
+<button id="signal" aria-pressed="false" title="Switch between Level 1B backscatter and Level 2 classifications">Backscatter</button>
+<button id="help" aria-label="Show explanation" aria-expanded="false">Info</button>
+</div>
+</nav>
+<script>/*BUNDLE*/</script>
+</html>

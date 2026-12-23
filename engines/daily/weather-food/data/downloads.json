@@ -1,0 +1,137 @@
+{
+  "cache/20120529.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120529_M.zip",
+    "retrieved": "2026-12-23T12:29:55.102903+00:00",
+    "sha256": "19ce883d3e663e8de8c77d2c7329bafbba6ac5cbcf4e4041d3a4345082b39fde"
+  },
+  "cache/20120605.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120605_M.zip",
+    "retrieved": "2026-12-23T12:29:55.147960+00:00",
+    "sha256": "c731fabaab1cc4314e7afb31e2cd303e8f5882cb9801ec5eb330b17d1dc600ba"
+  },
+  "cache/20120612.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120612_M.zip",
+    "retrieved": "2026-12-23T12:29:55.112695+00:00",
+    "sha256": "6621046e4b3d5546ec4e6db1dd3a43d4147eac129e73d9700ec25739358d7bbe"
+  },
+  "cache/20120619.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120619_M.zip",
+    "retrieved": "2026-12-23T12:29:55.132699+00:00",
+    "sha256": "0c2c4c0c13bba785572a29cb0fa19d751bd32e7f0d694cbc44aa4ec5a9670956"
+  },
+  "cache/20120626.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120626_M.zip",
+    "retrieved": "2026-12-23T12:29:55.731440+00:00",
+    "sha256": "f8acf603ea08262fab6204744e50f3b52c0c3da3bf38e39be003ada44128eed4"
+  },
+  "cache/20120703.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120703_M.zip",
+    "retrieved": "2026-12-23T12:29:55.901650+00:00",
+    "sha256": "cb8ba1a4256d5fa517f9d4f8fe8fc4a7c0695e9b027dead7943b1c3e9767e957"
+  },
+  "cache/20120710.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120710_M.zip",
+    "retrieved": "2026-12-23T12:29:56.075999+00:00",
+    "sha256": "345d59da8382b5a19ffe22137cdc1b39052ab09fbeaf9bbb957114ede03f91dc"
+  },
+  "cache/20120717.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120717_M.zip",
+    "retrieved": "2026-12-23T12:29:55.790835+00:00",
+    "sha256": "f97885c53407aea85444d8373973e2102fe0dad21517485893d62767be67259a"
+  },
+  "cache/20120724.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120724_M.zip",
+    "retrieved": "2026-12-23T12:29:56.599529+00:00",
+    "sha256": "341dadc9553501e70675c32a4692da6e60b20d089046fa5423866ab62a087e91"
+  },
+  "cache/20120731.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120731_M.zip",
+    "retrieved": "2026-12-23T12:29:56.630630+00:00",
+    "sha256": "779cff0a054a6519cd10596532b696ad00faa68b34119c9cae0b0ea33e07faec"
+  },
+  "cache/20120807.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120807_M.zip",
+    "retrieved": "2026-12-23T12:28:58.427719+00:00",
+    "sha256": "f138ed1048313158172e69da159a1aefb49626d8c2b203872b808bc798ff973c"
+  },
+  "cache/20120814.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120814_M.zip",
+    "retrieved": "2026-12-23T12:29:56.836831+00:00",
+    "sha256": "00b8b893c19c7489aae774389b3ba85f5aa1a9ae5dc678aeb4572e6a2b5c953c"
+  },
+  "cache/20120821.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120821_M.zip",
+    "retrieved": "2026-12-23T12:29:56.717120+00:00",
+    "sha256": "82c124350751472b17203e0eb8cacf8f0fb8579d8ed8db548485ab18cbfa9a12"
+  },
+  "cache/20120828.zip": {
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120828_M.zip",
+    "retrieved": "2026-12-23T12:29:57.483537+00:00",
+    "sha256": "9efcc9480120acf1e08056a1e8dd47503898da346e545de279037ac7cea75f92"
+  },
+  "cache/us.json": {
+    "url": "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-10m.json",
+    "retrieved": "2026-12-23T12:26:32.308048+00:00",
+    "sha256": "145aaf5d1433352a6a1d8e86b5f149c7c653f9171baf14aaf75ee66575def1b0"
+  },
+  "cache/ers.csv": {
+    "url": "https://www.ers.usda.gov/media/5766/feed-grains-yearbook-tables-all-years.csv?v=22050",
+    "retrieved": "2026-12-23T12:26:33.460298+00:00",
+    "sha256": "1367a257efe4dcd6d6056b52e9b480f74b832d3a9f79a7579615aab6b727d865"
+  },
+  "vendor/d3.min.js": {
+    "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+    "retrieved": "2026-12-23T12:26:32.450561+00:00",
+    "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"
+  },
+  "vendor/d3-LICENSE.txt": {
+    "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/LICENSE",
+    "retrieved": "2026-12-23T12:29:56.849745+00:00",
+    "sha256": "3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4"
+  },
+  "vendor/atlas-LICENSE.txt": {
+    "url": "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/LICENSE",
+    "retrieved": "2026-12-23T12:29:56.844789+00:00",
+    "sha256": "8048290dfdb6e83fbed17e8985c8cfc4ce9da9b842642f3d3e497280790cfa31"
+  },
+  "vendor/newsreader-OFL.txt": {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5/LICENSE",
+    "retrieved": "2026-12-23T12:29:57.020422+00:00",
+    "sha256": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7"
+  },
+  "vendor/newsreader.woff2": {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5/files/newsreader-latin-wght-normal.woff2",
+    "retrieved": "2026-12-23T12:29:57.026390+00:00",
+    "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+  },
+  "vendor/newsreader-italic.woff2": {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5/files/newsreader-latin-wght-italic.woff2",
+    "retrieved": "2026-12-23T12:29:57.038205+00:00",
+    "sha256": "48bc8861b9b2ca9300747cad4fd6a3b4ac3028d364df00bd1b72097baa75e509"
+  },
+  "vendor/inter-OFL.txt": {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/LICENSE",
+    "retrieved": "2026-12-23T12:29:57.233635+00:00",
+    "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+  },
+  "vendor/inter.woff2": {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/files/inter-latin-wght-normal.woff2",
+    "retrieved": "2026-12-23T12:29:57.168933+00:00",
+    "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90"
+  },
+  "cache/usdm17.txt": {
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=17&startdate=5/29/2012&enddate=8/28/2012&statisticsType=1",
+    "retrieved": "2026-12-23T12:31:06.856451+00:00",
+    "sha256": "d83ee2a646b5e201f05b723cf434c7bf4028657c1c6b5d8116ea1978f4b52ba9"
+  },
+  "cache/usdm19.txt": {
+    "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=19&startdate=5/29/2012&enddate=8/28/2012&statisticsType=1",
+    "retrieved": "2026-12-23T12:31:11.908647+00:00",
+    "sha256": "b81a47367f98cdfc91fbbb5afb91107c33905083eb260ee7e9496ff94e48fb22"
+  },
+  "cache/nass.html": {
+    "url": "https://www.nass.usda.gov/newsroom/archive/2013/01-11-2013",
+    "retrieved": "2026-12-23T12:31:12.954398+00:00",
+    "sha256": "84c964f73340b21bb99814a7f1391bee24508a32d7f8c3451dc266772967f7bc"
+  }
+}

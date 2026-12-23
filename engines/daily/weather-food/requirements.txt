@@ -1,0 +1,7 @@
+numpy==1.26.4
+zarr==2.18.7
+numcodecs==0.15.2
+shapely==2.2.0
+pyshp==3.2.0
+pyproj==3.7.2
+duckdb==2.0.1

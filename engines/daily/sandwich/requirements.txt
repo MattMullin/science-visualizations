@@ -1,0 +1,10 @@
+geopandas
+rasterio
+requests
+numpy
+shapely>=2
+affine
+pyproj
+triangle
+scipy
+pillow

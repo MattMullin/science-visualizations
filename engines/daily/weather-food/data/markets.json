@@ -1,0 +1,121 @@
+{
+  "source": {
+    "url": "https://www.ers.usda.gov/data-products/feed-grains-database/feed-grains-yearbook-tables",
+    "vintage": "Historical revised series, see downloads.json for retrieval and file checksum",
+    "tables": "USDA ERS Feed Grains Yearbook. U.S. corn. Table 9 monthly prices received by farmers USD/bu calendar months. Table 1 marketing years starting September: price USD/bu, yield bu/ac, harvested million acres, production million bu. Table 4 Q1 close (Dec 1) and year-end stocks million bu."
+  },
+  "frames": [
+    {
+      "date": "2012-01",
+      "price": 6.07
+    },
+    {
+      "date": "2012-02",
+      "price": 6.28
+    },
+    {
+      "date": "2012-03",
+      "price": 6.35
+    },
+    {
+      "date": "2012-04",
+      "price": 6.34
+    },
+    {
+      "date": "2012-05",
+      "price": 6.34
+    },
+    {
+      "date": "2012-06",
+      "price": 6.37
+    },
+    {
+      "date": "2012-07",
+      "price": 7.14
+    },
+    {
+      "date": "2012-08",
+      "price": 7.63
+    },
+    {
+      "date": "2012-09",
+      "price": 6.89
+    },
+    {
+      "date": "2012-10",
+      "price": 6.78
+    },
+    {
+      "date": "2012-11",
+      "price": 7.01
+    },
+    {
+      "date": "2012-12",
+      "price": 6.87
+    },
+    {
+      "date": "2013-01",
+      "price": 6.96
+    },
+    {
+      "date": "2013-02",
+      "price": 7.04
+    },
+    {
+      "date": "2013-03",
+      "price": 7.13
+    },
+    {
+      "date": "2013-04",
+      "price": 6.97
+    },
+    {
+      "date": "2013-05",
+      "price": 6.97
+    },
+    {
+      "date": "2013-06",
+      "price": 6.97
+    },
+    {
+      "date": "2013-07",
+      "price": 6.79
+    },
+    {
+      "date": "2013-08",
+      "price": 6.21
+    }
+  ],
+  "annual": {
+    "2011": {
+      "harvested": 83.879,
+      "price": 6.22,
+      "production": 12313.956,
+      "yield": 146.8062,
+      "dec1": 9646.823,
+      "ending": 989.027
+    },
+    "2012": {
+      "harvested": 87.365,
+      "price": 6.89,
+      "production": 10755.111,
+      "yield": 123.1055,
+      "dec1": 8032.732,
+      "ending": 821.185
+    }
+  },
+  "release": {
+    "url": "https://www.nass.usda.gov/newsroom/archive/2013/01-11-2013",
+    "date": "2013-01-11",
+    "yieldBuAc": {
+      "2011": 147.2,
+      "2012": 123.4
+    },
+    "productionBillionBu": 10.8,
+    "productionChangePct": -13,
+    "goodPctJuly29": 24,
+    "goodPctPriorYear": 62,
+    "stocksBillionBuDec1": 8.03,
+    "stocksChangePct": -17
+  }
+}

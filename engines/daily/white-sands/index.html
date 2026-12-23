@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Moving Desert | White Sands LiDAR</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<main>
+<canvas id="scene" aria-label="3D airborne LiDAR surface. Drag to orbit, shift-drag or use two fingers to pan, scroll or pinch to zoom."></canvas>
+<svg id="overlay"></svg>
+<header>
+<div class="kicker"><svg viewBox="0 0 44 23" width="44" height="23" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 13Q10 12 18 4T43 8M1 18Q10 17 19 9T43 13M1 23Q10 22 20 14T43 18"/></svg>White Sands <i></i> New Mexico</div>
+<h1>The Moving Desert</h1>
+<div class="sub">Three airborne LiDAR surveys <span>·</span> 1 km² of gypsum dunes</div>
+</header>
+<nav>
+<button id="info" aria-label="About the data" title="Data and methods"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.6"/></svg><span>About</span></button>
+<button id="full" aria-label="Clean fullscreen" title="Clean fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</nav>
+<div id="tools">
+<div id="north">N<svg width="18" height="25" viewBox="0 0 18 25"><path fill="#bc4924" d="M9 0V17L1 23Z"/><path fill="currentColor" d="M9 0V17L17 23Z"/></svg></div>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Reset view" title="Reset view (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
+</div>
+<div id="meta"><span id="scale"></span><span id="relief">4× vertical scale</span></div>
+<div id="legend" hidden><b>Height change</b><span><i></i>Lower</span><span><i></i>Higher</span><small>Only |Δz| &gt; 0.60 m</small><button id="swipe">Swipe</button></div>
+<div id="divider" hidden><button aria-label="Drag to compare surveys" id="grip">↔</button></div>
+<div id="status" role="status">Loading LiDAR…</div>
+<aside id="profile" hidden>
+<div class="row"><strong>Elevation profile</strong><button id="example">Example</button><button id="redraw">Redraw</button><button id="close" aria-label="Close profile">×</button></div>
+<div id="instruction"></div>
+<div id="chartWrap" hidden>
+<canvas id="plot"></canvas>
+<div id="readings"></div><div id="match"></div>
+<button id="how">How crests are matched</button>
+</div>
+</aside>
+</main>
+<footer>
+<div id="modes">
+<button id="surface" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 18 7-12 4 7 3-5 6 10zm6-2 3-5"/></svg>Terrain</button>
+<button id="delta" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 19V5L3 9m4-4 4 4m6-4v14l-4-4m4 4 4-4"/></svg>Change</button>
+</div>
+<div id="dates" aria-label="Survey dates"></div>
+<button id="draw"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="m7 16 10-8"/></svg>Draw transect</button>
+</footer>
+<dialog id="about"><form method="dialog"><button aria-label="Close">×</button></form>
+<div class="kicker">White Sands &nbsp; / &nbsp; Field notes</div>
+<h2>Reading the dunes</h2>
+<p>Wind reshapes the gypsum. Choose a date to see the same view from another flight. Drag to orbit, shift-drag or use two fingers to pan, and pinch or scroll to zoom. R resets the view. F enters or leaves clean capture.</p>
+<p>These are three observations. The light is simulated from the west-northwest, and the view exaggerates heights fourfold. The scale bar is approximate at the camera target. Profiles use actual metres.</p>
+<h3>What changed?</h3>
+<p>Change compares the later surface with the earlier one. Blue shows a drop in height and rust shows a rise. Color starts beyond ±0.60 m and deepens to 3 m. Select Swipe and drag the divider to see the earlier survey on the left and the later one on the right. A change in height alone cannot establish how much sand moved.</p>
+<p>All returns in this crop were unclassified. We screened last returns for local outliers and fit a plane at each 1 m grid centre. Sparse plants and survey artifacts can remain. Grid spacing does not establish measurement accuracy. Only cells with support on all three dates appear.</p>
+<p>We aligned both later flights to January using small terrain features on low, gently sloping interdune flats assumed stable. On withheld flats the worst pairwise 95th percentiles were 0.10 m for absolute height residuals and 0.42 m for horizontal block offsets. The display cutoff includes slope effects and a 0.10 m margin. It is an empirical screen, not a confidence bound on dune slopes.</p>
+<h3 id="crestNotes">Matching a crest</h3>
+<p>Draw from A to B across a ridge. The profile samples at about 1 m intervals. We smooth over a 5 m window and pair the highest prominent January peak with a unique local peak within 20 m in each later profile. Each must rise at least 0.7 m above both flanks within 25 m. We reject ambiguous matches and peaks displaced more than 3 m by changing the smoothing window to 3 or 9 samples.</p>
+<p>Positive shifts point toward B. The allowance adds the 0.42 m horizontal residual, a metre for sampling, and sensitivity to smoothing, rounded up. It cannot account for mistaken identity or oblique crossings. A crest may change shape. This is a possible along-line shift, not a wind speed or tracking of individual grains.</p>
+<h3>Surveys &amp; credits</h3>
+<p>Gary Kocurek, University of Texas at Austin, principal investigator. Collected by NCALM with NSF support. Accessed through OpenTopography under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, screened, aligned and shaded for this visualization.</p>
+<div id="records"></div>
+<p>NAD83 (CORS96) / UTM 13N · NAVD88 (GEOID03), metres. <a href="data/manifest.json">Processing manifest</a></p>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>

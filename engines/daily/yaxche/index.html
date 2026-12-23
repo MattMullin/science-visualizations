@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yaxché · Kiuic, Yucatán</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<svg viewBox="0 0 40 40" class="mark" aria-hidden="true"><path d="M3 14L20 4l17 10-17 10zM3 20l17 10 17-10M3 26l17 10 17-10M12 14l8-5 8 5-8 5z"/></svg>
+<h1>Yaxché</h1><span class="place">Kiuic, Yucatán</span>
+<span class="credit">NASA G-LiHT &nbsp; / &nbsp; 2013</span>
+<button id="info" aria-label="About the data" title="About the data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg></button>
+<button id="full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</header>
+<main id="map">
+<canvas aria-label="Aligned NASA canopy and ground at the Yaxché Group. Drag the divider or use the arrow keys."></canvas>
+<input type="range" id="swipe" min="0" max="100" value="40" aria-label="Canopy share">
+<button class="side" id="trees">Canopy</button>
+<button class="side" id="earth">Ground</button>
+<div id="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg></div>
+<span id="status" role="status">Loading survey…</span>
+</main>
+<footer>
+<button id="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8Z" fill="currentColor"/></svg><span>Play reveal</span></button>
+<div class="group">
+<select id="mode" aria-label="Terrain visualization"><option value="sun">Hillshade</option><option value="relief">Local relief</option><option value="sky">Sky view</option><option value="support">Ground hits</option></select>
+<label for="lamp" title="Light azimuth"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><input type="range" id="lamp" min="0" max="360" value="315" aria-label="Light azimuth"><output id="angle">315°</output></label>
+</div>
+<button id="names" aria-pressed="true" title="Toggle field labels" aria-label="Field labels"><svg viewBox="0 0 24 24"><path d="M3 4h10l8 8-9 9-9-9z"/><circle cx="8" cy="9" r="1.4"/></svg><span>Labels</span></button>
+<div id="zoom"><button id="less" aria-label="Zoom out">−</button><button id="home" title="Reset view" aria-label="Reset view">1×</button><button id="more" aria-label="Zoom in">+</button></div>
+</footer>
+<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="Close">×</button></form>
+<small>PUUC REGION &nbsp; / &nbsp; MÉXICO</small>
+<h2 id="heading">Beneath the canopy</h2>
+<p>Look for the pyramid on the north side of Plaza Dzunun, then trace the raised edges around the plaza. Archaeologists mapped and excavated this Maya civic group before the 2013 flight. Kiuic is in a managed reserve with controlled access.</p>
+<p>Drag the line or tap a layer name. Drag elsewhere to pan, scroll to zoom, or use the buttons. The scale is in metres. North is up.</p>
+<h3>Two views of the same ground</h3>
+<p>NASA Goddard’s G-LiHT measured the forest for AMIGA-Carb. Green shows canopy height with first-return texture, lit from the northwest. Pale crowns generally stand higher. Grey marks nine missing cells. The median height is 11.9 m.</p>
+<p>In 11,374 of 12,715 cells with canopy above 10 m, at least one laser return was classified as ground. Choose <b>Ground hits</b> to check each 1 m cell. Teal marks at least one ground return. Orange marks none in the selected tile.</p>
+<p>All 121 cells in an 11 m square at Plaza Dzunun have ground returns. The same test at the mapped pyramid summit gives zero. NASA’s terrain model interpolates across that gap. The field plan establishes the pyramid’s identity. Its summit shape here is uncertain.</p>
+<p>Hillshade changes with the light. Local relief shows highs in gold and lows in blue relative to a 6 m Gaussian smooth. Sky view darkens enclosed ground. These are display treatments of the original NASA terrain.</p>
+<h3>Evidence</h3>
+<p><a href="https://glihtdata.gsfc.nasa.gov/files/G-LiHT/Kuiic1_Apr2013/metadata/Kuiic1_Apr2013_metadata.pdf">NASA Goddard · 2013</a> · <a href="https://www.mesoweb.com/resources/informes/Kiuic2006.pdf#page=29">Field plan · Fig. 1-6</a> · <a href="https://doi.org/10.1371/journal.pone.0249314">Ringle et al. · 2021</a></p>
+<p>Labels are approximate readings of the field plan. Britton’s 2026 reprocessing on OpenTopography covers separate strips. None crosses this site.</p>
+</dialog>
+<script src="app.js"></script>
+</body></html>

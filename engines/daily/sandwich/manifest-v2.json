@@ -1,0 +1,781 @@
+{
+  "municipality": "Sandwich, Barnstable County, Massachusetts",
+  "town_id": 261,
+  "agency": "MassGIS / USGS 3DEP",
+  "acquired": "Spring 2021",
+  "boundary": "https://www.mass.gov/info-details/massgis-data-municipalities",
+  "terrain": "https://www.mass.gov/info-details/massgis-data-lidar-terrain-data",
+  "hydro": "https://www.mass.gov/info-details/massgis-data-massdep-hydrography-125000",
+  "vector_files": [
+    "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/shapefiles/state/townssurvey_shp.zip",
+    "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/shapefiles/state/LIDARINDEX_POLY_CURRENT_BEST.zip",
+    "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/shapefiles/state/hydro25k.zip"
+  ],
+  "parts": 3,
+  "original_pixels": 454827334,
+  "missing_pixels": 0,
+  "bounds_utm19n": [
+    369352.460724258,
+    4610649.936528848,
+    384973.56764345604,
+    4627881.742013957
+  ],
+  "crs": "NAD83(2011) / UTM zone 19N, EPSG:6348",
+  "vertical": "NAVD88 meters (GEOID18), converted to international feet for display",
+  "method": "MassGIS TOWNSSURVEY_POLYM filtered by town 261. Intersecting 2021 Central-Eastern Massachusetts lidar DEM tiles clipped at native 0.5 m by cell center. In-town cells averaged into 2.5 m texture, encoded to nearest centimeter. Elevation tint and multiscale hillshade on a constrained triangular mesh with a 16 m interior grid. MassDEP POLY_CODE 6 marks water. Perimeter and bottom are illustrative. No ocean floor, surrounding land, tree or building layer.",
+  "tiles": [
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372621.zip",
+      "file": "be_19TCG372621.zip",
+      "bytes": 40431769,
+      "tif": "be_19TCG372621.tif",
+      "crc": 2909084328,
+      "sha256": "aa30e6b40efc64a8af6c001549741e8185979ce9303bb573f5526f0c13b889a8",
+      "masked_pixel_count": 4810065
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373621.zip",
+      "file": "be_19TCG373621.zip",
+      "bytes": 43251632,
+      "tif": "be_19TCG373621.tif",
+      "crc": 74483349,
+      "sha256": "6ee7a8fb22ad1b6664493bf3a3d9121ec25c07a4acad650707e1555acfe986ef",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG375621.zip",
+      "file": "be_19TCG375621.zip",
+      "bytes": 41551277,
+      "tif": "be_19TCG375621.tif",
+      "crc": 2841814604,
+      "sha256": "a057a13c1f07ee157874763af746ab0e667213a9424b4b53253c49677b5a4bcf",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG376621.zip",
+      "file": "be_19TCG376621.zip",
+      "bytes": 42352713,
+      "tif": "be_19TCG376621.tif",
+      "crc": 3369559262,
+      "sha256": "597b9c6b7289a59bd2af7767283c03638a5d30b234b3e585859c2424b42e7e07",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373626.zip",
+      "file": "be_19TCG373626.zip",
+      "bytes": 40270905,
+      "tif": "be_19TCG373626.tif",
+      "crc": 3939436777,
+      "sha256": "4c59e7de5d958202a6c1f784f30807a84ad5edd8ddd440093d390626ef5cbe07",
+      "masked_pixel_count": 6570453
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG375626.zip",
+      "file": "be_19TCG375626.zip",
+      "bytes": 9255262,
+      "tif": "be_19TCG375626.tif",
+      "crc": 3487338047,
+      "sha256": "c2da8b557f56d334cffa002cc7d914907f616eb66e4f3755800e5e4e2c576002",
+      "masked_pixel_count": 1508210
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG378621.zip",
+      "file": "be_19TCG378621.zip",
+      "bytes": 43513426,
+      "tif": "be_19TCG378621.tif",
+      "crc": 583453439,
+      "sha256": "9c9411566bf59b9fd46af7932cb2e3310bcbb946639e47cc65d53494d48d050c",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG379621.zip",
+      "file": "be_19TCG379621.zip",
+      "bytes": 44628529,
+      "tif": "be_19TCG379621.tif",
+      "crc": 188962735,
+      "sha256": "c9393e381a55adb3f6ec49e2e3dac8e5838fd4b852f0a822dd047d775119d812",
+      "masked_pixel_count": 8981172
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG381621.zip",
+      "file": "be_19TCG381621.zip",
+      "bytes": 34051653,
+      "tif": "be_19TCG381621.tif",
+      "crc": 1000906667,
+      "sha256": "8565423a25028b349f00c3a45bea22c2d8a3db0b1874c54128f071b1327d39c4",
+      "masked_pixel_count": 6837297
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG382621.zip",
+      "file": "be_19TCG382621.zip",
+      "bytes": 20324891,
+      "tif": "be_19TCG382621.tif",
+      "crc": 3577036132,
+      "sha256": "1fa1a0d8de98a4c33ca57318e5672a09d4fb44e2e576b772a218290b0e5b211f",
+      "masked_pixel_count": 4319769
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG384621.zip",
+      "file": "be_19TCG384621.zip",
+      "bytes": 12559087,
+      "tif": "be_19TCG384621.tif",
+      "crc": 2460148705,
+      "sha256": "89ae37f3819b363a8f789a18d5e62e257988de37452f2cb5a5a34eb4ba4c6ced",
+      "masked_pixel_count": 1450057
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372624.zip",
+      "file": "be_19TCG372624.zip",
+      "bytes": 38801779,
+      "tif": "be_19TCG372624.tif",
+      "crc": 2222354228,
+      "sha256": "64eb4c1e866923b0433b6fc933ad46df34ebb4bd453a15808931af416edd4e6c",
+      "masked_pixel_count": 547881
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373624.zip",
+      "file": "be_19TCG373624.zip",
+      "bytes": 35890175,
+      "tif": "be_19TCG373624.tif",
+      "crc": 3186957955,
+      "sha256": "bded895de84919ca14b0e8467a14002df14db449b166b7874407dcc68799386f",
+      "masked_pixel_count": 7051138
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG375624.zip",
+      "file": "be_19TCG375624.zip",
+      "bytes": 34675862,
+      "tif": "be_19TCG375624.tif",
+      "crc": 2629825716,
+      "sha256": "15df6d7a631226f150bacf797cfca8e813e2569a8049b9d55aa6b8460651b6bc",
+      "masked_pixel_count": 6817870
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG376624.zip",
+      "file": "be_19TCG376624.zip",
+      "bytes": 7907254,
+      "tif": "be_19TCG376624.tif",
+      "crc": 1361210100,
+      "sha256": "343ac5ecf2a782a7601c77cda65f493c079ad3903cfc13d46cfaaba95d8dffce",
+      "masked_pixel_count": 1481810
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372620.zip",
+      "file": "be_19TCG372620.zip",
+      "bytes": 40180316,
+      "tif": "be_19TCG372620.tif",
+      "crc": 338895884,
+      "sha256": "c5b806e301f1e6e6c735bed63db4f10c4b7c0f2f7cf0a00defee358e891d5ec8",
+      "masked_pixel_count": 6939124
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373620.zip",
+      "file": "be_19TCG373620.zip",
+      "bytes": 40117201,
+      "tif": "be_19TCG373620.tif",
+      "crc": 3729736589,
+      "sha256": "5a9d4208e4bef9d2e8d9ca2c43c7f5e3df1df885bb4f10998ce33962ba637cd5",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG375620.zip",
+      "file": "be_19TCG375620.zip",
+      "bytes": 42196288,
+      "tif": "be_19TCG375620.tif",
+      "crc": 3146441592,
+      "sha256": "e70fb79e7130682edad49d1920e0481f1e0d5eb4285e94d506edfd39d7aa1fc8",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372623.zip",
+      "file": "be_19TCG372623.zip",
+      "bytes": 41846731,
+      "tif": "be_19TCG372623.tif",
+      "crc": 4037144345,
+      "sha256": "71bd67793a0c263532f5bc197d1237935503f97b75562f262a259075bfdaaf26",
+      "masked_pixel_count": 2681032
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373623.zip",
+      "file": "be_19TCG373623.zip",
+      "bytes": 43416534,
+      "tif": "be_19TCG373623.tif",
+      "crc": 1409618901,
+      "sha256": "cd34bc681adad49e19e98a6296a23677fdcf8f268bb1d3467134b2021c50c12a",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG375623.zip",
+      "file": "be_19TCG375623.zip",
+      "bytes": 41932588,
+      "tif": "be_19TCG375623.tif",
+      "crc": 129206005,
+      "sha256": "599bd4643fc357ae0ee01155dfddd5321d3f43492b2090d70806e74887856d7e",
+      "masked_pixel_count": 8910239
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG376623.zip",
+      "file": "be_19TCG376623.zip",
+      "bytes": 41144655,
+      "tif": "be_19TCG376623.tif",
+      "crc": 1409379198,
+      "sha256": "f097e0869c77828df9d03022c2ff2a5df25831762f35a2119ca33c3fa0fd4deb",
+      "masked_pixel_count": 8063986
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG378623.zip",
+      "file": "be_19TCG378623.zip",
+      "bytes": 27903720,
+      "tif": "be_19TCG378623.tif",
+      "crc": 1592656786,
+      "sha256": "16a752f5193068e7e6d97b15fe9dae3c8f2881025719fabc6aad88cd934d3476",
+      "masked_pixel_count": 5536975
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG379623.zip",
+      "file": "be_19TCG379623.zip",
+      "bytes": 9249550,
+      "tif": "be_19TCG379623.tif",
+      "crc": 376322067,
+      "sha256": "cbcfa04c2430cc46fcfb46db60f8d8a27f99ae7b2d7264d893fb7cc35a8b4f3e",
+      "masked_pixel_count": 1778631
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG381623.zip",
+      "file": "be_19TCG381623.zip",
+      "bytes": 464324,
+      "tif": "be_19TCG381623.tif",
+      "crc": 1227651485,
+      "sha256": "6672a34fcb5ed553266d7644e6f7b5709f6817b3b12d414643645bde54f220c6",
+      "masked_pixel_count": 2053
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373627.zip",
+      "file": "be_19TCG373627.zip",
+      "bytes": 5802715,
+      "tif": "be_19TCG373627.tif",
+      "crc": 381443901,
+      "sha256": "fd4fb6b8cde416f55de2c77fecb9de667ffa4d3fed9c480cb92934c0f862d39a",
+      "masked_pixel_count": 239752
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG376620.zip",
+      "file": "be_19TCG376620.zip",
+      "bytes": 42288064,
+      "tif": "be_19TCG376620.tif",
+      "crc": 2712568314,
+      "sha256": "7a5df42109a22bc10c8af78b5f7e8191d55f6a5dd5d0514c25c0669297ffa93d",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG378620.zip",
+      "file": "be_19TCG378620.zip",
+      "bytes": 40750022,
+      "tif": "be_19TCG378620.tif",
+      "crc": 2948553683,
+      "sha256": "2d65b80c7cfaf5d65bb9619bdd3b14904fafae7ac08cfd70e68f7b426e867280",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG379620.zip",
+      "file": "be_19TCG379620.zip",
+      "bytes": 42197678,
+      "tif": "be_19TCG379620.tif",
+      "crc": 81207334,
+      "sha256": "3a211894d9f8721c5af7c7f02e1d44839a1bcb1639d98d7343a9e1f42234aeea",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG381620.zip",
+      "file": "be_19TCG381620.zip",
+      "bytes": 43761748,
+      "tif": "be_19TCG381620.tif",
+      "crc": 424837468,
+      "sha256": "ecab48e142b99b56f56c513a31dbdfd87934b8705716304fc4bbefd4e4fd7273",
+      "masked_pixel_count": 8850450
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG382620.zip",
+      "file": "be_19TCG382620.zip",
+      "bytes": 44700971,
+      "tif": "be_19TCG382620.tif",
+      "crc": 898530067,
+      "sha256": "015946119b22920e02e294475162a0ddb91b0cf7947c486abed34951e9c3c9cf",
+      "masked_pixel_count": 8524017
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG384620.zip",
+      "file": "be_19TCG384620.zip",
+      "bytes": 43449568,
+      "tif": "be_19TCG384620.tif",
+      "crc": 754651646,
+      "sha256": "1b9c9d4204f615aeb5f75cc69c7c552e9ea7202aa68e10e996f1589451dac306",
+      "masked_pixel_count": 1372844
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG370617.zip",
+      "file": "be_19TCG370617.zip",
+      "bytes": 40086936,
+      "tif": "be_19TCG370617.tif",
+      "crc": 849249121,
+      "sha256": "8dd39a877559f3a3ff4734a6aed640bd8f18c67cb2c33cc07154b8e571443af0",
+      "masked_pixel_count": 1219340
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372617.zip",
+      "file": "be_19TCG372617.zip",
+      "bytes": 38789280,
+      "tif": "be_19TCG372617.tif",
+      "crc": 2999866826,
+      "sha256": "9e851cc1bfc9190588ee71080d9f35e313acb08c4210747591ade2d727ecdc57",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373617.zip",
+      "file": "be_19TCG373617.zip",
+      "bytes": 39477585,
+      "tif": "be_19TCG373617.tif",
+      "crc": 3060242053,
+      "sha256": "7cdf455bd9b215e9a0bb1de6d6f4c0de65273ee148e58aebda50b29d43156713",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG375617.zip",
+      "file": "be_19TCG375617.zip",
+      "bytes": 38692435,
+      "tif": "be_19TCG375617.tif",
+      "crc": 2294697895,
+      "sha256": "1e150f0dc2b7dda62e0a3f5304a93dc1597fb4ff7b4c77fe4c58beaea32094b9",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG376617.zip",
+      "file": "be_19TCG376617.zip",
+      "bytes": 38147015,
+      "tif": "be_19TCG376617.tif",
+      "crc": 159829211,
+      "sha256": "2f0d9a9d0f02d83889bca6a74a62f4eeb0a7a37b70048a83287e5a08f652e3c6",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG378617.zip",
+      "file": "be_19TCG378617.zip",
+      "bytes": 33902271,
+      "tif": "be_19TCG378617.tif",
+      "crc": 1395450253,
+      "sha256": "f756ff16a285d2667edfeccfd18243e6b6a82c836ca2ba3503287b7673e34f07",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG379617.zip",
+      "file": "be_19TCG379617.zip",
+      "bytes": 34618087,
+      "tif": "be_19TCG379617.tif",
+      "crc": 1612787926,
+      "sha256": "d1b59b20b43ba8afc3d97d10516d4c9cbda7dc4d8377b5fb4c5dd3a4c3b4d97a",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG370609.zip",
+      "file": "be_19TCG370609.zip",
+      "bytes": 37722787,
+      "tif": "be_19TCG370609.tif",
+      "crc": 910326326,
+      "sha256": "41488498a5ff85a2c67627145f032208549eaec947a6fce07053fee0ee55c5f3",
+      "masked_pixel_count": 776515
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372609.zip",
+      "file": "be_19TCG372609.zip",
+      "bytes": 22237735,
+      "tif": "be_19TCG372609.tif",
+      "crc": 2986842022,
+      "sha256": "733e29ee01d458fc8fab3e52f05c361e2760f92f767eaa951668e1f483fa12ff",
+      "masked_pixel_count": 2032
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG381617.zip",
+      "file": "be_19TCG381617.zip",
+      "bytes": 41533453,
+      "tif": "be_19TCG381617.tif",
+      "crc": 4271029368,
+      "sha256": "85ff0ae0e5dd3f66985f901a74cecb7aaf7beb7eab7ec965e00c4d3250cea555",
+      "masked_pixel_count": 5004990
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG369612.zip",
+      "file": "be_19TCG369612.zip",
+      "bytes": 39056542,
+      "tif": "be_19TCG369612.tif",
+      "crc": 3686438757,
+      "sha256": "cfec4e5be59e0c6da7a1f36e659dd4e777c22c0f8393b3e3af12c5e1254b787b",
+      "masked_pixel_count": 3340588
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG370612.zip",
+      "file": "be_19TCG370612.zip",
+      "bytes": 35794729,
+      "tif": "be_19TCG370612.tif",
+      "crc": 1371891532,
+      "sha256": "4bdeb305c8a6091aa9692939f519dc380cd4ac7a3b03a00c927432383bb3e936",
+      "masked_pixel_count": 8994996
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372612.zip",
+      "file": "be_19TCG372612.zip",
+      "bytes": 36268590,
+      "tif": "be_19TCG372612.tif",
+      "crc": 56027254,
+      "sha256": "3cfc0d188dc451f00a22bb7db344bb7ca0a42ccc74dbee8739d380eb027698e9",
+      "masked_pixel_count": 8903963
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373612.zip",
+      "file": "be_19TCG373612.zip",
+      "bytes": 39238457,
+      "tif": "be_19TCG373612.tif",
+      "crc": 1700821330,
+      "sha256": "a7b1c2aadc39eb7e8d2c9ce752f757e34f56546df714e824f6b28e5ba47f3442",
+      "masked_pixel_count": 851503
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG376612.zip",
+      "file": "be_19TCG376612.zip",
+      "bytes": 37702271,
+      "tif": "be_19TCG376612.tif",
+      "crc": 2281298413,
+      "sha256": "a7de51d1e67f2401ac760e781975f6292065f23c2e72f1fe889be575fc04658b",
+      "masked_pixel_count": 3211515
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG378612.zip",
+      "file": "be_19TCG378612.zip",
+      "bytes": 37593690,
+      "tif": "be_19TCG378612.tif",
+      "crc": 1291970988,
+      "sha256": "4742180fd97432abb3c57a96900b6d25b3cde79c4fe8d69eab4e505bd9c13dbc",
+      "masked_pixel_count": 1344310
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG370615.zip",
+      "file": "be_19TCG370615.zip",
+      "bytes": 39933247,
+      "tif": "be_19TCG370615.tif",
+      "crc": 3222759970,
+      "sha256": "bb64decd0b99489b272a639b8718ce5091307253210dc8288db1c7903337bc0d",
+      "masked_pixel_count": 2280765
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372615.zip",
+      "file": "be_19TCG372615.zip",
+      "bytes": 37162379,
+      "tif": "be_19TCG372615.tif",
+      "crc": 2141311377,
+      "sha256": "b0d190a42c5d337115970fa911d6c95a07e4a3858c47fd339bb2d57df69e7dd3",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373615.zip",
+      "file": "be_19TCG373615.zip",
+      "bytes": 37490082,
+      "tif": "be_19TCG373615.tif",
+      "crc": 1533368878,
+      "sha256": "5b55845ec15471c9df5d8f13b59653f1f8d8a30bcb83291aa4b4764cb5e0efc0",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG375615.zip",
+      "file": "be_19TCG375615.zip",
+      "bytes": 31399824,
+      "tif": "be_19TCG375615.tif",
+      "crc": 3416365126,
+      "sha256": "33a49b7403a3fe586aa93ec8180291c94a411ef1837df8550f71d23638a22fa7",
+      "masked_pixel_count": 7800285
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG376615.zip",
+      "file": "be_19TCG376615.zip",
+      "bytes": 39060302,
+      "tif": "be_19TCG376615.tif",
+      "crc": 3983826998,
+      "sha256": "4e71fb3fdeac86cf4fcf6127140d1dcbafc694e2a68ff9952d9bd33a3f768832",
+      "masked_pixel_count": 8139276
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG378615.zip",
+      "file": "be_19TCG378615.zip",
+      "bytes": 34577467,
+      "tif": "be_19TCG378615.tif",
+      "crc": 667201961,
+      "sha256": "848123b23e3b02e30bc6ce3494200d00b507b6f17085343c0d94ec2fdb75c003",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG379615.zip",
+      "file": "be_19TCG379615.zip",
+      "bytes": 38871056,
+      "tif": "be_19TCG379615.tif",
+      "crc": 3723455733,
+      "sha256": "25d308393373225afde56e440507f3f62930d0f6764e76afa12d6a437df8033d",
+      "masked_pixel_count": 6887700
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG381615.zip",
+      "file": "be_19TCG381615.zip",
+      "bytes": 38796390,
+      "tif": "be_19TCG381615.tif",
+      "crc": 3775471015,
+      "sha256": "a02d838ae9f299a91146263b23a6f09d8c826533833ed6569ef427a67b513f84",
+      "masked_pixel_count": 168582
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG369611.zip",
+      "file": "be_19TCG369611.zip",
+      "bytes": 40156878,
+      "tif": "be_19TCG369611.tif",
+      "crc": 1445453843,
+      "sha256": "e1793c1c92811fb6f44c03e5d3a7c9e16020983edfb71135d34c4181cec7542b",
+      "masked_pixel_count": 4545194
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG370611.zip",
+      "file": "be_19TCG370611.zip",
+      "bytes": 38046844,
+      "tif": "be_19TCG370611.tif",
+      "crc": 202995793,
+      "sha256": "5ecfa228c0efe7dbac2c03801e0964a73f243a8be80d27d45180c7e16664d46a",
+      "masked_pixel_count": 8859676
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372611.zip",
+      "file": "be_19TCG372611.zip",
+      "bytes": 38148531,
+      "tif": "be_19TCG372611.tif",
+      "crc": 3265862008,
+      "sha256": "38ae01f3759e7fd42f398ce1c85527c32e69198a300a7e088ada60a4cfcb7f63",
+      "masked_pixel_count": 4795466
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG370614.zip",
+      "file": "be_19TCG370614.zip",
+      "bytes": 37938953,
+      "tif": "be_19TCG370614.tif",
+      "crc": 613901407,
+      "sha256": "2b542ddea6dc18c2a541b21dff241a5b4f64b0005d4617c508eb1bee32f671ca",
+      "masked_pixel_count": 5651855
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372614.zip",
+      "file": "be_19TCG372614.zip",
+      "bytes": 37251705,
+      "tif": "be_19TCG372614.tif",
+      "crc": 213199607,
+      "sha256": "d27d02eea2405acea8ff9edc30227c8da954e37dfe47113d3cb895a8672f1274",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373614.zip",
+      "file": "be_19TCG373614.zip",
+      "bytes": 39415976,
+      "tif": "be_19TCG373614.tif",
+      "crc": 2205050514,
+      "sha256": "084c93cb289ce6c590738bc65a7a2540c586f2b9db4ff4713a154fbd58d8b31d",
+      "masked_pixel_count": 5905755
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG375614.zip",
+      "file": "be_19TCG375614.zip",
+      "bytes": 25360995,
+      "tif": "be_19TCG375614.tif",
+      "crc": 3732572942,
+      "sha256": "d66dda6e26a550206ea2977c8d05bfd7d1cbbedd8046345ccd8d282ae6fed91e",
+      "masked_pixel_count": 2444929
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG376614.zip",
+      "file": "be_19TCG376614.zip",
+      "bytes": 29541205,
+      "tif": "be_19TCG376614.tif",
+      "crc": 2881378222,
+      "sha256": "92b8657159ddcf77f6654e0063d8d5c2d418166f720e37d64ab050a137609b95",
+      "masked_pixel_count": 5746615
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG378614.zip",
+      "file": "be_19TCG378614.zip",
+      "bytes": 40680656,
+      "tif": "be_19TCG378614.tif",
+      "crc": 503714493,
+      "sha256": "b821093333531a85f8ee304c7dae959980fb3dede67c6d10940428c43146c094",
+      "masked_pixel_count": 8184366
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG379614.zip",
+      "file": "be_19TCG379614.zip",
+      "bytes": 40208487,
+      "tif": "be_19TCG379614.tif",
+      "crc": 1502036130,
+      "sha256": "2aa90db220e912867e033982aba8885586b915dda6332c42092558319dceaf57",
+      "masked_pixel_count": 923210
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG370618.zip",
+      "file": "be_19TCG370618.zip",
+      "bytes": 40033539,
+      "tif": "be_19TCG370618.tif",
+      "crc": 501190867,
+      "sha256": "87ddcc532fd42ff43c930539bd4580bd750e60424296133566cd5c1f0b2d1e38",
+      "masked_pixel_count": 3168
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG372618.zip",
+      "file": "be_19TCG372618.zip",
+      "bytes": 38737018,
+      "tif": "be_19TCG372618.tif",
+      "crc": 4083442827,
+      "sha256": "77c69fec1507d252938aecf327abf5caa4103ce92e044229617b49e2414a42f3",
+      "masked_pixel_count": 8612218
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG373618.zip",
+      "file": "be_19TCG373618.zip",
+      "bytes": 39019935,
+      "tif": "be_19TCG373618.tif",
+      "crc": 2292194245,
+      "sha256": "a9f85335a11efc1af3d38606138ccdc6fdb813492cf4cfd05340aca24d77981b",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG375618.zip",
+      "file": "be_19TCG375618.zip",
+      "bytes": 38851290,
+      "tif": "be_19TCG375618.tif",
+      "crc": 2201336049,
+      "sha256": "7e4761383cce305419e5b67f2862a05e35e2cd295c4b0e97fff9c28c05c7d7ff",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG376618.zip",
+      "file": "be_19TCG376618.zip",
+      "bytes": 38677024,
+      "tif": "be_19TCG376618.tif",
+      "crc": 1918217562,
+      "sha256": "8ea87d6c251ee68c972c2fa407af9aaeaa745a0e5a5439c5432c14700d817186",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG378618.zip",
+      "file": "be_19TCG378618.zip",
+      "bytes": 41178375,
+      "tif": "be_19TCG378618.tif",
+      "crc": 3056485820,
+      "sha256": "1f1f5e0a38b5a242c4d7a9fcbe2689892a4694f5a2c4c245e57500872b7a456f",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG379618.zip",
+      "file": "be_19TCG379618.zip",
+      "bytes": 43612320,
+      "tif": "be_19TCG379618.tif",
+      "crc": 2791207817,
+      "sha256": "ae11a8c26b8d8793f8b0c4f2e21d0b1408d672b3f52e96d4af7410822a4e98d8",
+      "masked_pixel_count": 9000000
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG381618.zip",
+      "file": "be_19TCG381618.zip",
+      "bytes": 42535161,
+      "tif": "be_19TCG381618.tif",
+      "crc": 1888293186,
+      "sha256": "59efd5bfc744b02e0ef99a0663054abeb2217b702925c0a6094b0d73717a3661",
+      "masked_pixel_count": 8980494
+    },
+    {
+      "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TCG382618.zip",
+      "file": "be_19TCG382618.zip",
+      "bytes": 42843106,
+      "tif": "be_19TCG382618.tif",
+      "crc": 2208868013,
+      "sha256": "1dbdfdf13678ccba96a987e9f5b8ff892be725013d5643fe86cee0ae8d84535a",
+      "masked_pixel_count": 2973203
+    }
+  ],
+  "aerial": {
+    "source": "USDA Farm Service Agency, National Agriculture Imagery Program (NAIP) via Microsoft Planetary Computer",
+    "date": "2023-08-22",
+    "catalog": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "processing": "Natural-color RGB, 30 cm source. Read 8x COG overview, bilinear warp from EPSG:26919 to terrain grid (2.5 m EPSG:6348). Masked to town, edge samples replicated for filtering. Contrast, saturation and terrain illumination adjusted at render time. The photo shows surface features on the 2021 bare-earth terrain. No building or canopy heights.",
+    "tiles": [
+      {
+        "id": "ma_m_4107021_sw_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107021_sw_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107021_sw_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "6712d607ade09095842c1fa51481a895dccda05189d1e1efabed9013975d6e6e"
+      },
+      {
+        "id": "ma_m_4107021_se_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107021_se_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107021_se_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "08aa8c54d9f3eee8a69d7f53c53be6140ea92762138b40f83a474cee0d01935b"
+      },
+      {
+        "id": "ma_m_4107021_nw_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107021_nw_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107021_nw_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "d35860ec26b990467ef5c3b81cb4bfb71be55391979c069ac0f44659356f54f1"
+      },
+      {
+        "id": "ma_m_4107021_ne_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107021_ne_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107021_ne_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "bd1a845f81a3a1352647278c806297e1f0cbdcac8eeb2f06c985ca876f8e65cd"
+      },
+      {
+        "id": "ma_m_4107020_sw_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107020_sw_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107020_sw_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "a1672f2a9244c427482015984f9a51f955b4e790faa84f1846e0aea7e352d8aa"
+      },
+      {
+        "id": "ma_m_4107020_se_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107020_se_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107020_se_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "d1ce9884f5a7a3347be2c8d47832da6c9a50b4ed93676625d52bd96739038be0"
+      },
+      {
+        "id": "ma_m_4107020_ne_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107020_ne_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107020_ne_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "4fa1493da9e6d64b26abbf3164f3368be7eeabe4aade635ba37664def7f4a01d"
+      },
+      {
+        "id": "ma_m_4107013_sw_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107013_sw_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107013_sw_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "ee7e5d9bc9769357aaae2d7d198110c9423e256d716561e9a09d02e619a8cd51"
+      },
+      {
+        "id": "ma_m_4107013_se_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107013_se_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107013_se_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "845c2519e269da3e0d0e5b9c4fec966ad8c14c174e61b818700d45a9a98068e0"
+      },
+      {
+        "id": "ma_m_4107012_se_19_030_20230822_20231116",
+        "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107012_se_19_030_20230822_20231116.tif",
+        "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ma_m_4107012_se_19_030_20230822_20231116",
+        "prefix_bytes": 46137344,
+        "sha256_prefix": "c43b2c7f096e979bd6f423e162be3f3746b141d7d4360f2c0d0ece7e574a5b17"
+      }
+    ]
+  }
+}

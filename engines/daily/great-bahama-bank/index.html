@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06121c">
+<link rel="icon" href="data:,">
+<title>ICESat-2 Bathymetry Explorer · Great Bahama Bank</title>
+
+<link rel="preload" href="bank.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="tracks.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 10h6V4M14 4v6h6M4 14h6v6M20 14h-6v6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5M17 3v5M3 11h18"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 4h20M2 10l3 2 3 6 3-3 3 2 4-8 4-1"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+</defs></svg>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" class="logo" aria-hidden="true">
+      <g transform="rotate(-27 21 14)" stroke-width="1.7">
+        <rect x="15" y="7" width="12" height="13" rx="2" fill="currentColor"/>
+        <path d="M2 9h10v9H2zM30 9h10v9H30zM7 9v9M35 9v9M1 13.5h10m19 0h11M18 4h6"/>
+      </g>
+      <path d="m22 24-2 5m6-6v5m3-7 3 6M4 34q4-4 9-2t9 0 9 0 9 0M4 40q4-4 9-2t9 0 9 0 9 0"/>
+    </svg>
+    <b>ICESat-2</b><span>Bathymetry Explorer</span>
+  </div>
+  <button class="mobile" id="navbutton" aria-label="Open navigation" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+  <nav id="nav" aria-label="Main">
+    <button id="explore" class="active">Explore</button>
+    <button data-open="data"><svg><use href="#download"/></svg>Get the data</button>
+    <button data-open="source"><svg><use href="#code"/></svg>View the code</button>
+  </nav>
+</header>
+<main>
+  <div id="map" aria-label="Great Bahama Bank satellite map">
+    <canvas id="geography" aria-label="Measured ICESat-2 tracks. Drag to pan, pinch or scroll to zoom. Select a track on the map or in the cross-section."></canvas>
+    <div id="locator"><i></i><b id="maplabel"></b></div>
+    <div id="hover"></div>
+    <div class="title">
+      <div class="eyebrow"><svg><use href="#pin"/></svg>THE BAHAMAS</div>
+      <h1>Great Bahama Bank</h1>
+      <div class="subtitle">NASA ATL24 V003 <span>·</span> 10 measured tracks</div>
+    </div>
+    <aside id="controls">
+      <div class="compass">N<svg viewBox="0 0 24 26"><path d="M12 1 3 24l9-6Z" fill="white"/><path d="M12 1 21 24l-9-6Z" fill="#8aa5b9"/></svg></div>
+      <div class="stack">
+        <button id="zoomin" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+        <button id="zoomout" title="Zoom out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+      </div>
+      <button id="reset" title="Reset map" aria-label="Reset map"><svg><use href="#target"/></svg></button>
+      <button id="layerbutton" title="Map layers" aria-label="Map layers" aria-expanded="false"><svg><use href="#layers"/></svg></button>
+    </aside>
+    <div id="layerbox" hidden>
+      <strong>Map layers</strong>
+      <label><input id="image" type="checkbox" checked> Satellite imagery</label>
+      <label><input id="places" type="checkbox" checked> Place names</label>
+      <label><input id="grid" type="checkbox" checked> Coordinate grid</label>
+      <label><input id="others" type="checkbox" checked> Other tracks</label>
+    </div>
+    <div class="legend mapkey"><span><i></i>Measured tracks</span><span><i></i>Selected track</span></div>
+    <div class="scale"><span id="scalebar"></span><button data-open="data">NASA GIBS / MODIS</button></div>
+    <button id="reopen" hidden><svg><use href="#wave"/></svg>Cross-section</button>
+  </div>
+  <section id="panel" aria-label="Track cross-section">
+    <div class="bar">
+      <h2><svg><use href="#wave"/></svg>Cross-section</h2>
+      <label class="picker"><span id="selected"></span><svg><use href="#chevron"/></svg><select id="tracks" aria-label="Choose ground track"></select></label>
+      <span class="date"><svg><use href="#cal"/></svg><time id="when"></time></span>
+      <div class="legend profilekey"><span><i></i>Sea surface <strong id="sea"></strong></span><span><i></i>Seafloor <strong id="floor"></strong></span></div>
+      <button id="expandbutton" title="Expand profile" aria-label="Expand profile"><svg><use href="#expand"/></svg></button>
+      <button id="hideprofile" title="Close profile" aria-label="Close profile"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="rangebar">
+      <span id="range"></span>
+      <button id="wider" aria-label="Zoom out on profile"><svg><use href="#minus"/></svg></button>
+      <button id="closer" aria-label="Zoom in on profile"><svg><use href="#plus"/></svg></button>
+      <button id="full">Full track</button>
+    </div>
+    <div class="content">
+      <canvas id="chart" tabindex="0" role="slider" aria-label="Along-track measurement. Use arrow keys to step through returns." aria-valuemin="1"></canvas>
+      <section class="readout" aria-label="Selected measurement">
+        <div class="depth">
+          <div class="cap">Water depth<button data-open="help" aria-label="Explain measurements"><svg><use href="#info"/></svg></button></div>
+          <div><b id="depth"></b> <span>m</span></div>
+        </div>
+        <dl>
+          <div><dt>Vertical uncertainty</dt><dd id="sigma"></dd></div>
+          <div><dt>Confidence</dt><dd id="confidence"></dd></div>
+          <div><dt>Quality flag</dt><dd id="quality"></dd></div>
+        </dl>
+        <div class="steps"><button id="back" aria-label="Previous measurement"><svg><use href="#prev"/></svg></button><span id="position"></span><button id="next" aria-label="Next measurement"><svg><use href="#prev"/></svg></button></div>
+      </section>
+    </div>
+  </section>
+</main>
+<dialog id="dialog">
+  <button id="dismiss" aria-label="Close dialog"><svg><use href="#close"/></svg></button>
+  <article id="data" hidden>
+    <div class="eyebrow">NASA · ATL24 V003</div><h2>Get the data</h2>
+    <p>Download all 31,296 points shown here, or just the selected track. Each row preserves the source granule, beam, photon index, coordinates, elevations, depth, uncertainties and flags.</p>
+    <div class="links">
+      <a href="returns.csv" download><svg><use href="#download"/></svg>All tracks <small>CSV · 4.3 MB</small></a>
+      <button id="one"><svg><use href="#download"/></svg><span id="oneLabel">Selected track</span><small>CSV</small></button>
+      <a href="manifest.json" download><svg><use href="#download"/></svg>Source manifest<small>JSON</small></a>
+    </div>
+    <p>We checked eleven candidate granules in 23–25° N, 77–79° W. Ten had usable GT1R bottom returns. Each occupied 40 m interval contributes one real photon near the median depth. Blank areas have no displayed measurements. Isolated detections may be misclassified, even with a nominal photon flag.</p>
+    <button class="textlink" data-open="help">How to read the measurements →</button>
+    <p class="credit">Magruder, L. A., et al. (2026). <a href="https://doi.org/10.5067/ATLAS/ATL24.003" target="_blank" rel="noopener">ATLAS/ICESat-2 L3A Along Track Coastal and Nearshore Bathymetry, Version 3</a>. NASA NSIDC DAAC. Accessed 23 Dec 2026.</p>
+    <p class="credit">Map imagery from <a href="https://www.earthdata.nasa.gov/data/tools/gibs" target="_blank" rel="noopener">NASA EOSDIS GIBS</a>, Terra MODIS, 25 Jan 2022. The colors in the image provide geographic context only.</p>
+  </article>
+<article id="source" hidden>
+    <div class="eyebrow">Reproduce the explorer</div><h2>View the code</h2>
+    <p>Inspect the source files below. The static viewer runs offline. Only the extraction step requires Earthdata Login.</p>
+    <div class="links">
+      <a href="README.md" target="_blank">Setup and methods <small>README.md ↗</small></a>
+      <a href="extract.py" target="_blank">CMR query and extraction <small>extract.py ↗</small></a>
+      <a href="app.js" target="_blank">Map and cross-section <small>app.js ↗</small></a>
+      <a href="index.html" download>Page markup <small>index.html ↓</small></a>
+      <a href="style.css" target="_blank">Styles <small>style.css ↗</small></a>
+      <a href="render.mjs" target="_blank">Video renderer <small>render.mjs ↗</small></a>
+    </div>
+  </article>
+  <article id="help" hidden>
+    <div class="eyebrow">Reading the cross-section</div><h2>At the cursor</h2>
+    <div id="details"></div>
+    <p>Depth is the local sea surface estimate minus the refraction-corrected bottom elevation. Both heights are relative to the EGM2008 geoid. Depth is instantaneous and unsuitable for navigation.</p>
+    <p>Vertical uncertainty is ATL24’s total vertical uncertainty for the bottom photon. Confidence describes its classification. Quality flag 0 means nominal. Other values retain the ATL03 quality code.</p>
+    <p>Distance starts at the first displayed return along the beam, in satellite travel order. Drag across the plot to inspect a measurement. The cursor snaps to a real point even across a gap.</p>
+    <a href="https://nsidc.org/sites/default/files/documents/user-guide/atl24-v003-userguide.pdf" target="_blank" rel="noopener">NASA ATL24 user guide ↗</a>
+  </article>
+</dialog>
+<div id="error" role="alert" hidden></div>
+</body></html>

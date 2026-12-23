@@ -1,0 +1,667 @@
+{
+  "compiledUTC": "2026-12-23T12:43:49.059604+00:00",
+  "case": "Weather → Food · Iowa and Illinois · 2012",
+  "weather": {
+    "title": "NASA POWER version 10.0.0 daily MERRA-2 · local solar time",
+    "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/.zmetadata",
+    "units": {
+      "heat": "count of days T2M_MAX >= 35 C",
+      "rain": "sum of daily PRECTOTCORR mm/day, in mm",
+      "wet": "mean GWETROOT, relative saturation fraction"
+    },
+    "processing": "Native cells at centers in lat and lon. Flattened row-major from southwest eastward. Seven local solar days through date inclusive. Normal is mean of 30 same-calendar weeks in 1981–2010. Require all days, all years. No resampling or crop weights.",
+    "inputs": {
+      "cache/nasa/.zmetadata": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/.zmetadata",
+        "retrieved": "2026-12-23T12:38:48.447986+00:00",
+        "sha256": "0339ccf88175ed58c596a23e2d4223c41f574c33ab2eabdf2bc66b5a3fd1774b"
+      },
+      "cache/nasa/lat/0": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/lat/0",
+        "retrieved": "2026-12-23T12:38:48.361508+00:00",
+        "sha256": "888d8dbe32c0a7b721389bbf2d834aca096c270f949c5a2fcf0a4570bb7f2eb1"
+      },
+      "cache/nasa/lon/0": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/lon/0",
+        "retrieved": "2026-12-23T12:38:48.362509+00:00",
+        "sha256": "421771ee11ee162703d6ecab505b66692a1f8f73fa340c73e43a93582947a595"
+      },
+      "cache/nasa/time/0": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/time/0",
+        "retrieved": "2026-12-23T12:38:48.354060+00:00",
+        "sha256": "4225bf7bac400d55c25eb29d4a06c64008588b8e00e5ebc9127a6f1009171d69"
+      },
+      "cache/nasa/T2M_MAX/0.16.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/T2M_MAX/0.16.8",
+        "retrieved": "2026-12-23T12:38:53.472218+00:00",
+        "sha256": "05064e0a6ead3151965adc008c1ef73a2f9d10be08965d70c8a37d861a20cb00"
+      },
+      "cache/nasa/T2M_MAX/0.16.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/T2M_MAX/0.16.9",
+        "retrieved": "2026-12-23T12:38:53.354658+00:00",
+        "sha256": "14b8332fddae4cc506b05fb7ef7331abae5a72ca0c68d9a5d1ae23f4613d308b"
+      },
+      "cache/nasa/T2M_MAX/0.17.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/T2M_MAX/0.17.8",
+        "retrieved": "2026-12-23T12:38:53.387249+00:00",
+        "sha256": "2f12a475050e9cb5a97bae06d1bb6fc4b523c4ac1c78c5502a2e115d6d781765"
+      },
+      "cache/nasa/T2M_MAX/0.17.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/T2M_MAX/0.17.9",
+        "retrieved": "2026-12-23T12:38:53.421219+00:00",
+        "sha256": "24b57f1d1cb222873b4a0f0fc27959a04fbf893ad190320fa02d532b999aea6c"
+      },
+      "cache/nasa/T2M_MAX/1.16.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/T2M_MAX/1.16.8",
+        "retrieved": "2026-12-23T12:38:54.452208+00:00",
+        "sha256": "ec6cd059f7540c20f315ee72026aed4dbbbbbd3711892b0b473d2d9edf9b6d7e"
+      },
+      "cache/nasa/T2M_MAX/1.16.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/T2M_MAX/1.16.9",
+        "retrieved": "2026-12-23T12:38:54.438347+00:00",
+        "sha256": "52aefc1f20fc05630e5f930ee1d9a681c61a2ce9dd0e0e93b9d6c02723814bab"
+      },
+      "cache/nasa/T2M_MAX/1.17.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/T2M_MAX/1.17.8",
+        "retrieved": "2026-12-23T12:38:54.466508+00:00",
+        "sha256": "efea8c323008f1f1ea53e92465784190573c66af6f9833021aad24d7097a5f1a"
+      },
+      "cache/nasa/T2M_MAX/1.17.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/T2M_MAX/1.17.9",
+        "retrieved": "2026-12-23T12:38:54.482373+00:00",
+        "sha256": "605def0f4c335d29962f48c4916b4c1c5b5a06b93c3914da4edc9ea47d9099cc"
+      },
+      "cache/nasa/PRECTOTCORR/0.16.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/PRECTOTCORR/0.16.8",
+        "retrieved": "2026-12-23T12:38:51.343053+00:00",
+        "sha256": "6be10f5acb1d7f870893f4f387bbd95e60f7959d7997fd378451b10f2dd1daba"
+      },
+      "cache/nasa/PRECTOTCORR/0.16.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/PRECTOTCORR/0.16.9",
+        "retrieved": "2026-12-23T12:38:51.430784+00:00",
+        "sha256": "c29f3bf3e8a1aff95a497452af7269e7105171c22f74deaf7cbf2faf5e997148"
+      },
+      "cache/nasa/PRECTOTCORR/0.17.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/PRECTOTCORR/0.17.8",
+        "retrieved": "2026-12-23T12:38:51.353099+00:00",
+        "sha256": "394a487af4224ac98429906b024507e51b1444013588647d8f910e7dcd993647"
+      },
+      "cache/nasa/PRECTOTCORR/0.17.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/PRECTOTCORR/0.17.9",
+        "retrieved": "2026-12-23T12:38:51.465458+00:00",
+        "sha256": "b8b6b55020dcb0a3d1cc9a6dea674266866803645a6019b33c1fadccb82fc79c"
+      },
+      "cache/nasa/PRECTOTCORR/1.16.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/PRECTOTCORR/1.16.8",
+        "retrieved": "2026-12-23T12:38:52.296627+00:00",
+        "sha256": "bb4e37893cd65a9ffdf65bde2fb946187b3481a0626a20df6fff376112782caf"
+      },
+      "cache/nasa/PRECTOTCORR/1.16.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/PRECTOTCORR/1.16.9",
+        "retrieved": "2026-12-23T12:38:52.275445+00:00",
+        "sha256": "cf4253306f4ac01f631902f9e0263beb931e7ab6a70a0225591a72a05a82e33a"
+      },
+      "cache/nasa/PRECTOTCORR/1.17.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/PRECTOTCORR/1.17.8",
+        "retrieved": "2026-12-23T12:38:52.381437+00:00",
+        "sha256": "8456211ce59fe01b8450aa2e95baae1b9817bcaf77f6fd921c77cd52a3e73113"
+      },
+      "cache/nasa/PRECTOTCORR/1.17.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/PRECTOTCORR/1.17.9",
+        "retrieved": "2026-12-23T12:38:52.390136+00:00",
+        "sha256": "9416d0b7e8f9c6e8429e35af1aa509fe3b5c628eeaed9c3e606b1da64d626522"
+      },
+      "cache/nasa/GWETROOT/0.16.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/GWETROOT/0.16.8",
+        "retrieved": "2026-12-23T12:38:49.275097+00:00",
+        "sha256": "695622eea3330ac38e609f61fae98be79eae34cff47ce1a1bb7b036d048493d5"
+      },
+      "cache/nasa/GWETROOT/0.16.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/GWETROOT/0.16.9",
+        "retrieved": "2026-12-23T12:38:49.275097+00:00",
+        "sha256": "7f7f9e726cadb28b1aab8034c1e355bd4006baeacb247fa5e9a30ff247234eb7"
+      },
+      "cache/nasa/GWETROOT/0.17.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/GWETROOT/0.17.8",
+        "retrieved": "2026-12-23T12:38:49.289026+00:00",
+        "sha256": "18579dd2b045d0783bc17ca3071e0c5e5fa6f79782e0204d4f5909cc2fb1d748"
+      },
+      "cache/nasa/GWETROOT/0.17.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/GWETROOT/0.17.9",
+        "retrieved": "2026-12-23T12:38:49.303549+00:00",
+        "sha256": "08825c889cbbd1e31e05fa4cb72f986aa245b68f48afa23df17e1eb46556e159"
+      },
+      "cache/nasa/GWETROOT/1.16.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/GWETROOT/1.16.8",
+        "retrieved": "2026-12-23T12:38:50.187096+00:00",
+        "sha256": "8abe31e7cab5076aec528daa97e3540ca24b3f209520d89d7748bdbc00fa1551"
+      },
+      "cache/nasa/GWETROOT/1.16.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/GWETROOT/1.16.9",
+        "retrieved": "2026-12-23T12:38:50.269469+00:00",
+        "sha256": "09073e34330edb932ca24f6fc4ccac1d7d1c1788d6fc6282fa18257cd666b635"
+      },
+      "cache/nasa/GWETROOT/1.17.8": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/GWETROOT/1.17.8",
+        "retrieved": "2026-12-23T12:38:50.168960+00:00",
+        "sha256": "bdc25b98c6a8f77adf848c490b2f3c3a41f764576a61627ad1fe53e2e5f438a3"
+      },
+      "cache/nasa/GWETROOT/1.17.9": {
+        "url": "https://nasa-power.s3.us-west-2.amazonaws.com/merra2/temporal/power_merra2_daily_temporal_lst.zarr/GWETROOT/1.17.9",
+        "retrieved": "2026-12-23T12:38:50.221396+00:00",
+        "sha256": "ac032f83e9d82c3e1e41ad7b8388740166dc3560f234d598994366b6b112df62"
+      }
+    }
+  },
+  "land": {
+    "url": "https://huggingface.co/datasets/Project-AgML/usda_nass_crop_statistics/tree/0773bd22d8507b0029e4ed27e4e05faa3c2fbad2",
+    "title": "USDA NASS survey via AgML, 2026 snapshot, CC0. Source URLs and retrieval timestamps in ag-downloads.json.",
+    "series": "Annual yield.parquet bu per harvested acre and area_production.parquet harvested acres, corn for grain all practices, no aggregated Other Counties. Weekly NASS Crop Progress % good + excellent from Corn Condition tables in original dated releases. US represents the 18 selected states, acreage weighted."
+  },
+  "drought": {
+    "title": "U.S. Drought Monitor · NDMC, USDA and NOAA",
+    "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/",
+    "units": "Percent of mapped area in D2–D4. EPSG:5070 intersection with Census 2018 1:10m cartographic boundaries via us-atlas. Approximate, not official USDM area figures. Geometry simplified for display only. Dates are valid Tuesdays."
+  },
+  "markets": {
+    "url": "https://www.ers.usda.gov/data-products/feed-grains-database/feed-grains-yearbook-tables",
+    "vintage": "Historical revised series, see downloads.json for retrieval and file checksum",
+    "tables": "USDA ERS Feed Grains Yearbook. U.S. corn. Table 9 monthly prices received by farmers USD/bu calendar months. Table 1 marketing years starting September: price USD/bu, yield bu/ac, harvested million acres, production million bu. Table 4 Q1 close (Dec 1) and year-end stocks million bu."
+  },
+  "vintage": {
+    "url": "https://www.nass.usda.gov/newsroom/archive/2013/01-11-2013",
+    "date": "2013-01-11",
+    "yieldBuAc": {
+      "2011": 147.2,
+      "2012": 123.4
+    },
+    "productionBillionBu": 10.8,
+    "productionChangePct": -13,
+    "goodPctJuly29": 24,
+    "goodPctPriorYear": 62,
+    "stocksBillionBuDec1": 8.03,
+    "stocksChangePct": -17
+  },
+  "missingYieldFips": {
+    "2011": [
+      "17151",
+      "17031",
+      "17069",
+      "17097",
+      "17043"
+    ],
+    "2012": [
+      "17081",
+      "17155",
+      "17101",
+      "17127",
+      "17031",
+      "17025",
+      "17161",
+      "17007",
+      "17003",
+      "17097",
+      "17087",
+      "17043"
+    ]
+  },
+  "calendar": "Daily NASA POWER local solar time, trailing weeks through Sundays. USDM valid on prior Tuesdays. Crop conditions by Sunday, annual yields by harvest year. National ERS prices by month. Marketing years start in September.",
+  "geometry": "Census 2018 cartographic boundaries via us-atlas 3.0.1, 1:10m. Two-state pilot. No cropland weighting. USDM D2 or worse as a percent of mapped area, calculated before display simplification.",
+  "links": {
+    "ERS attribution": "https://www.ers.usda.gov/data-products/charts-of-note/76883",
+    "ERS marketing years": "https://www.ers.usda.gov/amber-waves/2014/november/higher-corn-returns-changes-corn-farm-dynamics",
+    "NASS": "https://www.nass.usda.gov/Quick_Stats/",
+    "NASA POWER": "https://registry.opendata.aws/nasa-power/"
+  },
+  "checks": {
+    "NASApoint": {
+      "independentAPI": [
+        7,
+        2.99,
+        0.4728571428571428
+      ],
+      "extracted": [
+        7.0,
+        2.99,
+        0.47286
+      ],
+      "units": [
+        "days >=35 C",
+        "mm",
+        "fraction"
+      ]
+    },
+    "USDM": {
+      "17": {
+        "official": {
+          "2012-08-28": 94.11,
+          "2012-08-21": 94.01,
+          "2012-08-14": 93.93,
+          "2012-08-07": 94.1,
+          "2012-07-31": 93.93,
+          "2012-07-24": 95.07,
+          "2012-07-17": 95.07,
+          "2012-07-10": 66.28,
+          "2012-07-03": 40.0,
+          "2012-06-26": 30.22,
+          "2012-06-19": 27.84,
+          "2012-06-12": 7.76,
+          "2012-06-05": 6.3,
+          "2012-05-29": 1.93
+        },
+        "maxDifferencePercentagePoints": 0.02,
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=17&startdate=5/29/2012&enddate=8/28/2012&statisticsType=1"
+      },
+      "19": {
+        "official": {
+          "2012-08-28": 100.0,
+          "2012-08-21": 100.0,
+          "2012-08-14": 100.0,
+          "2012-08-07": 100.0,
+          "2012-07-31": 100.0,
+          "2012-07-24": 100.0,
+          "2012-07-17": 58.77,
+          "2012-07-10": 12.7,
+          "2012-07-03": 0.8,
+          "2012-06-26": 0.0,
+          "2012-06-19": 0.0,
+          "2012-06-12": 0.0,
+          "2012-06-05": 0.0,
+          "2012-05-29": 0.0
+        },
+        "maxDifferencePercentagePoints": 0.02,
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=19&startdate=5/29/2012&enddate=8/28/2012&statisticsType=1"
+      }
+    },
+    "independentReview": {
+      "ERS months checked": 20,
+      "NASS Jan 11 2013 release": "pass",
+      "USDM state comparisons": 28,
+      "USDM maximum absolute discrepancy (percentage points)": 0.02,
+      "Weekly NASS reports parsed": 14,
+      "Corn condition observations verified": 42,
+      "County keys verified": 201,
+      "POWER API July 2–8 2012 LST, 40 N 90 W [hot days, rainfall mm, mean fraction]": [
+        7.0,
+        2.99,
+        0.47286
+      ],
+      "1981–2010 July 2–8 LST normal check": {
+        "URL": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX,PRECTOTCORR,GWETROOT&community=AG&latitude=40&longitude=-90&start=19810702&end=20100708&format=JSON&time-standard=LST",
+        "API": [
+          0.5666666666666667,
+          22.698333333333316,
+          0.6359999999999998
+        ],
+        "app": [
+          0.56667,
+          22.69833,
+          0.636
+        ]
+      }
+    }
+  },
+  "inputs": {
+    "cache/20120529.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120529_M.zip",
+      "retrieved": "2026-12-23T12:29:55.102903+00:00",
+      "sha256": "19ce883d3e663e8de8c77d2c7329bafbba6ac5cbcf4e4041d3a4345082b39fde"
+    },
+    "cache/20120605.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120605_M.zip",
+      "retrieved": "2026-12-23T12:29:55.147960+00:00",
+      "sha256": "c731fabaab1cc4314e7afb31e2cd303e8f5882cb9801ec5eb330b17d1dc600ba"
+    },
+    "cache/20120612.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120612_M.zip",
+      "retrieved": "2026-12-23T12:29:55.112695+00:00",
+      "sha256": "6621046e4b3d5546ec4e6db1dd3a43d4147eac129e73d9700ec25739358d7bbe"
+    },
+    "cache/20120619.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120619_M.zip",
+      "retrieved": "2026-12-23T12:29:55.132699+00:00",
+      "sha256": "0c2c4c0c13bba785572a29cb0fa19d751bd32e7f0d694cbc44aa4ec5a9670956"
+    },
+    "cache/20120626.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120626_M.zip",
+      "retrieved": "2026-12-23T12:29:55.731440+00:00",
+      "sha256": "f8acf603ea08262fab6204744e50f3b52c0c3da3bf38e39be003ada44128eed4"
+    },
+    "cache/20120703.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120703_M.zip",
+      "retrieved": "2026-12-23T12:29:55.901650+00:00",
+      "sha256": "cb8ba1a4256d5fa517f9d4f8fe8fc4a7c0695e9b027dead7943b1c3e9767e957"
+    },
+    "cache/20120710.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120710_M.zip",
+      "retrieved": "2026-12-23T12:29:56.075999+00:00",
+      "sha256": "345d59da8382b5a19ffe22137cdc1b39052ab09fbeaf9bbb957114ede03f91dc"
+    },
+    "cache/20120717.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120717_M.zip",
+      "retrieved": "2026-12-23T12:29:55.790835+00:00",
+      "sha256": "f97885c53407aea85444d8373973e2102fe0dad21517485893d62767be67259a"
+    },
+    "cache/20120724.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120724_M.zip",
+      "retrieved": "2026-12-23T12:29:56.599529+00:00",
+      "sha256": "341dadc9553501e70675c32a4692da6e60b20d089046fa5423866ab62a087e91"
+    },
+    "cache/20120731.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120731_M.zip",
+      "retrieved": "2026-12-23T12:29:56.630630+00:00",
+      "sha256": "779cff0a054a6519cd10596532b696ad00faa68b34119c9cae0b0ea33e07faec"
+    },
+    "cache/20120807.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120807_M.zip",
+      "retrieved": "2026-12-23T12:28:58.427719+00:00",
+      "sha256": "f138ed1048313158172e69da159a1aefb49626d8c2b203872b808bc798ff973c"
+    },
+    "cache/20120814.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120814_M.zip",
+      "retrieved": "2026-12-23T12:29:56.836831+00:00",
+      "sha256": "00b8b893c19c7489aae774389b3ba85f5aa1a9ae5dc678aeb4572e6a2b5c953c"
+    },
+    "cache/20120821.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120821_M.zip",
+      "retrieved": "2026-12-23T12:29:56.717120+00:00",
+      "sha256": "82c124350751472b17203e0eb8cacf8f0fb8579d8ed8db548485ab18cbfa9a12"
+    },
+    "cache/20120828.zip": {
+      "url": "https://droughtmonitor.unl.edu/Data/shapefiles_m/USDM_20120828_M.zip",
+      "retrieved": "2026-12-23T12:29:57.483537+00:00",
+      "sha256": "9efcc9480120acf1e08056a1e8dd47503898da346e545de279037ac7cea75f92"
+    },
+    "cache/us.json": {
+      "url": "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-10m.json",
+      "retrieved": "2026-12-23T12:26:32.308048+00:00",
+      "sha256": "145aaf5d1433352a6a1d8e86b5f149c7c653f9171baf14aaf75ee66575def1b0"
+    },
+    "cache/ers.csv": {
+      "url": "https://www.ers.usda.gov/media/5766/feed-grains-yearbook-tables-all-years.csv?v=22050",
+      "retrieved": "2026-12-23T12:26:33.460298+00:00",
+      "sha256": "1367a257efe4dcd6d6056b52e9b480f74b832d3a9f79a7579615aab6b727d865"
+    },
+    "vendor/d3.min.js": {
+      "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+      "retrieved": "2026-12-23T12:26:32.450561+00:00",
+      "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"
+    },
+    "vendor/d3-LICENSE.txt": {
+      "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/LICENSE",
+      "retrieved": "2026-12-23T12:29:56.849745+00:00",
+      "sha256": "3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4"
+    },
+    "vendor/atlas-LICENSE.txt": {
+      "url": "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/LICENSE",
+      "retrieved": "2026-12-23T12:29:56.844789+00:00",
+      "sha256": "8048290dfdb6e83fbed17e8985c8cfc4ce9da9b842642f3d3e497280790cfa31"
+    },
+    "vendor/newsreader-OFL.txt": {
+      "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5/LICENSE",
+      "retrieved": "2026-12-23T12:29:57.020422+00:00",
+      "sha256": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7"
+    },
+    "vendor/newsreader.woff2": {
+      "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5/files/newsreader-latin-wght-normal.woff2",
+      "retrieved": "2026-12-23T12:29:57.026390+00:00",
+      "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+    },
+    "vendor/newsreader-italic.woff2": {
+      "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5/files/newsreader-latin-wght-italic.woff2",
+      "retrieved": "2026-12-23T12:29:57.038205+00:00",
+      "sha256": "48bc8861b9b2ca9300747cad4fd6a3b4ac3028d364df00bd1b72097baa75e509"
+    },
+    "vendor/inter-OFL.txt": {
+      "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/LICENSE",
+      "retrieved": "2026-12-23T12:29:57.233635+00:00",
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    "vendor/inter.woff2": {
+      "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/files/inter-latin-wght-normal.woff2",
+      "retrieved": "2026-12-23T12:29:57.168933+00:00",
+      "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90"
+    },
+    "cache/usdm17.txt": {
+      "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=17&startdate=5/29/2012&enddate=8/28/2012&statisticsType=1",
+      "retrieved": "2026-12-23T12:31:06.856451+00:00",
+      "sha256": "d83ee2a646b5e201f05b723cf434c7bf4028657c1c6b5d8116ea1978f4b52ba9"
+    },
+    "cache/usdm19.txt": {
+      "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=19&startdate=5/29/2012&enddate=8/28/2012&statisticsType=1",
+      "retrieved": "2026-12-23T12:31:11.908647+00:00",
+      "sha256": "b81a47367f98cdfc91fbbb5afb91107c33905083eb260ee7e9496ff94e48fb22"
+    },
+    "cache/nass.html": {
+      "url": "https://www.nass.usda.gov/newsroom/archive/2013/01-11-2013",
+      "retrieved": "2026-12-23T12:31:12.954398+00:00",
+      "sha256": "84c964f73340b21bb99814a7f1391bee24508a32d7f8c3451dc266772967f7bc"
+    },
+    "cache/usda/2012-06-04.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/zk51vj169/bk128c50r/CropProg-06-04-2012.txt",
+      "retrieved": "2026-12-23T12:34:40.384819+00:00",
+      "sha256": "650ed25c63ec943e037bf47693529a878bd46ca829a03bb4c66eddfac32a8332"
+    },
+    "cache/usda/2012-06-11.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/r781wh607/2227mr27f/CropProg-06-11-2012.txt",
+      "retrieved": "2026-12-23T12:34:40.428102+00:00",
+      "sha256": "d9c0867d57d81db6a816dd47dd41beee052a0cec7993a939ed69cb564f8e560a"
+    },
+    "cache/usda/2012-06-18.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/2r36v0222/st74cs079/CropProg-06-18-2012.txt",
+      "retrieved": "2026-12-23T12:34:40.180742+00:00",
+      "sha256": "e9234a14fde528739c46ff107af50f8b91994127c947bd5d0ec0b6826087b7c8"
+    },
+    "cache/usda/2012-06-25.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/ms35t990c/pk02cc13c/CropProg-06-25-2012.txt",
+      "retrieved": "2026-12-23T12:34:40.542056+00:00",
+      "sha256": "8e0a6a26e2759a14dae7aba2ca6e079ddd76149577e8f7ec87302a8b3a30fd9d"
+    },
+    "cache/usda/2012-07-02.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/k3569577b/ng451k062/CropProg-07-02-2012.txt",
+      "retrieved": "2026-12-23T12:34:40.752894+00:00",
+      "sha256": "bb24f2f968eebf6ec71159517ad24092b4585f1bdaf59cd92a1d12f338c54721"
+    },
+    "cache/usda/2012-07-09.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/bn999816x/js956h279/CropProg-07-09-2012.txt",
+      "retrieved": "2026-12-23T12:34:40.845123+00:00",
+      "sha256": "d14f31dd3d7877d4a36b4a1fe10bad2f413cb447c7e4c52517ad775c13b36660"
+    },
+    "cache/usda/2012-07-16.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/7s75dd896/c821gm31d/CropProg-07-16-2012.txt",
+      "retrieved": "2026-12-23T12:34:40.944452+00:00",
+      "sha256": "538503b4ac6c552c46a9cef627362ef8c94d1afa876aae4dd5aee07d95b3c141"
+    },
+    "cache/usda/2012-07-23.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/vt150k900/12579t95q/CropProg-07-23-2012.txt",
+      "retrieved": "2026-12-23T12:34:41.083702+00:00",
+      "sha256": "756a0b0011178bf053215363bb39021edf2a60b14ab30a72d8e41973f9b126c3"
+    },
+    "cache/usda/2012-07-30.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/w6634509j/x633f235t/CropProg-07-30-2012.txt",
+      "retrieved": "2026-12-23T12:34:41.222766+00:00",
+      "sha256": "707e1071fdd80b6851ab67ee8fa93e0649ced9ffd39977edd0c9e17e0fb483fa"
+    },
+    "cache/usda/2012-08-06.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/9c67wp407/db78td62j/CropProg-08-06-2012.txt",
+      "retrieved": "2026-12-23T12:34:41.298537+00:00",
+      "sha256": "5b7f56d8518cbe21cb9ff53a456d2146839d53027eb2bfda300b0c3e36be88f8"
+    },
+    "cache/usda/2012-08-13.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/xg94hr04m/gf06g4152/CropProg-08-13-2012.txt",
+      "retrieved": "2026-12-23T12:34:41.450259+00:00",
+      "sha256": "ee071fa974f98afb6b5792986a99b451636355bb6f89a4f1029c72be77590e5a"
+    },
+    "cache/usda/2012-08-20.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/cz30pv33s/9w032440n/CropProg-08-20-2012.txt",
+      "retrieved": "2026-12-23T12:34:41.564315+00:00",
+      "sha256": "3438c9bb52bca2dac74a92d773aa16383cdb3ea764f3ee76e79ddeb862ed710c"
+    },
+    "cache/usda/2012-08-27.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/4f16c428c/kh04dr21j/CropProg-08-27-2012.txt",
+      "retrieved": "2026-12-23T12:34:41.630074+00:00",
+      "sha256": "4c6db0b816f512e4f4d3524a7db8e8a9d8aa2d880669b8c90d557308445bded2"
+    },
+    "cache/usda/2012-09-04.txt": {
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/fq977w49t/wd375z01x/CropProg-09-04-2012.txt",
+      "retrieved": "2026-12-23T12:34:41.766321+00:00",
+      "sha256": "e15cc8c345adee08b24fa1210c10d11e83c2d4cbe36d72af942a2a574758511e"
+    },
+    "cache/usda/area_production.parquet": {
+      "url": "https://huggingface.co/datasets/Project-AgML/usda_nass_crop_statistics/resolve/0773bd22d8507b0029e4ed27e4e05faa3c2fbad2/parquet/area_production.parquet",
+      "retrieved": "2026-12-23T12:34:33.843978+00:00",
+      "sha256": "904dac32eea96f614ba2645fc4857558c7d0d15d61e0bec9cb27d7ea6bfaca28"
+    },
+    "cache/usda/yield.parquet": {
+      "url": "https://huggingface.co/datasets/Project-AgML/usda_nass_crop_statistics/resolve/0773bd22d8507b0029e4ed27e4e05faa3c2fbad2/parquet/yield.parquet",
+      "retrieved": "2026-12-23T12:34:44.951127+00:00",
+      "sha256": "0ce997f297f9a18fdf22c08cf03aea7e6e41f77e7f24a5f2c2439464912f151d"
+    },
+    "cache/point.json": {
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX,PRECTOTCORR,GWETROOT&community=AG&latitude=40&longitude=-90&start=20120702&end=20120708&format=JSON&time-standard=LST",
+      "retrieved": "2026-12-23T12:33:57.166013+00:00",
+      "sha256": "2a6a93a70a575d83a865decafb0833301042ab678e319706d08c64c1a8a040ba"
+    }
+  },
+  "outputs": {
+    "ag-downloads.json": "adca4b5857a08d90bf9a29e74672acebbac5b2153ed94ed7210142214a5a773b",
+    "context.json": "125a8a6d133f6d735452c6d07e3c1f93420e0a1c70c31c079e392abadddac656",
+    "counties.json": "4a256160a1acfa1631019b61a43de16be4357afa1e0a5135135efeb2aa3cd17e",
+    "downloads.json": "96b90ed9020f8b4ca07178b804863b154a2c721285dbffa2ff08a3ca0978efa0",
+    "drought.json": "c81b841de24327635dcb79f3612a1474903a716ee68d9c116a8f283dcf884cbb",
+    "land.json": "f964df05888221e21b13f56c5c087d52969295eb7c879c5835ea94a6bdd047a8",
+    "markets.json": "9b3d8ea099e9192991b8d8e7c9847f9527284ffd4ba5c8735e43ceb9340da865",
+    "usdm-check.json": "24ea93965e27b54259273d5700e5642b97c2c85e53f49d0bcffceb78606ba555",
+    "weather.json": "f22de558f574da0095310cdd1e6fe1cdfab461eb1f377f1da5ca34087c752eee"
+  },
+  "weeklyReleases": [
+    {
+      "date": "2012-06-03",
+      "published": "2012-06-04",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/zk51vj169/bk128c50r/CropProg-06-04-2012.txt"
+    },
+    {
+      "date": "2012-06-10",
+      "published": "2012-06-11",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/r781wh607/2227mr27f/CropProg-06-11-2012.txt"
+    },
+    {
+      "date": "2012-06-17",
+      "published": "2012-06-18",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/2r36v0222/st74cs079/CropProg-06-18-2012.txt"
+    },
+    {
+      "date": "2012-06-24",
+      "published": "2012-06-25",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/ms35t990c/pk02cc13c/CropProg-06-25-2012.txt"
+    },
+    {
+      "date": "2012-07-01",
+      "published": "2012-07-02",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/k3569577b/ng451k062/CropProg-07-02-2012.txt"
+    },
+    {
+      "date": "2012-07-08",
+      "published": "2012-07-09",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/bn999816x/js956h279/CropProg-07-09-2012.txt"
+    },
+    {
+      "date": "2012-07-15",
+      "published": "2012-07-16",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/7s75dd896/c821gm31d/CropProg-07-16-2012.txt"
+    },
+    {
+      "date": "2012-07-22",
+      "published": "2012-07-23",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/vt150k900/12579t95q/CropProg-07-23-2012.txt"
+    },
+    {
+      "date": "2012-07-29",
+      "published": "2012-07-30",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/w6634509j/x633f235t/CropProg-07-30-2012.txt"
+    },
+    {
+      "date": "2012-08-05",
+      "published": "2012-08-06",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/9c67wp407/db78td62j/CropProg-08-06-2012.txt"
+    },
+    {
+      "date": "2012-08-12",
+      "published": "2012-08-13",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/xg94hr04m/gf06g4152/CropProg-08-13-2012.txt"
+    },
+    {
+      "date": "2012-08-19",
+      "published": "2012-08-20",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/cz30pv33s/9w032440n/CropProg-08-20-2012.txt"
+    },
+    {
+      "date": "2012-08-26",
+      "published": "2012-08-27",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/4f16c428c/kh04dr21j/CropProg-08-27-2012.txt"
+    },
+    {
+      "date": "2012-09-02",
+      "published": "2012-09-04",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/8336h188j/fq977w49t/wd375z01x/CropProg-09-04-2012.txt"
+    }
+  ],
+  "mapDates": [
+    {
+      "valid": "2012-05-29",
+      "file": "cache/20120529.zip"
+    },
+    {
+      "valid": "2012-06-05",
+      "file": "cache/20120605.zip"
+    },
+    {
+      "valid": "2012-06-12",
+      "file": "cache/20120612.zip"
+    },
+    {
+      "valid": "2012-06-19",
+      "file": "cache/20120619.zip"
+    },
+    {
+      "valid": "2012-06-26",
+      "file": "cache/20120626.zip"
+    },
+    {
+      "valid": "2012-07-03",
+      "file": "cache/20120703.zip"
+    },
+    {
+      "valid": "2012-07-10",
+      "file": "cache/20120710.zip"
+    },
+    {
+      "valid": "2012-07-17",
+      "file": "cache/20120717.zip"
+    },
+    {
+      "valid": "2012-07-24",
+      "file": "cache/20120724.zip"
+    },
+    {
+      "valid": "2012-07-31",
+      "file": "cache/20120731.zip"
+    },
+    {
+      "valid": "2012-08-07",
+      "file": "cache/20120807.zip"
+    },
+    {
+      "valid": "2012-08-14",
+      "file": "cache/20120814.zip"
+    },
+    {
+      "valid": "2012-08-21",
+      "file": "cache/20120821.zip"
+    },
+    {
+      "valid": "2012-08-28",
+      "file": "cache/20120828.zip"
+    }
+  ]
+}
