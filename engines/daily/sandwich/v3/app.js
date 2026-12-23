@@ -76,7 +76,7 @@ async function load(){
  renderer=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
  renderer.setClearColor(0x080f16);renderer.setPixelRatio(Math.min(2,devicePixelRatio));
  scene=new T.Scene();cam=new T.OrthographicCamera(-10,10,9,-9,.1,300);
- ctrl=new OrbitControls(cam,cv);ctrl.maxPolarAngle=Math.PI*.49;ctrl.minZoom=.45;ctrl.maxZoom=32;
+ ctrl=new OrbitControls(cam,cv);ctrl.maxPolarAngle=Math.PI*.499;ctrl.minZoom=.45;ctrl.maxZoom=32;
  ctrl.touches.ONE=T.TOUCH.ROTATE;ctrl.touches.TWO=T.TOUCH.DOLLY_PAN;
  const readPhoto=async()=>{
    const im=new Image();im.src=window.PHOTO;await im.decode();
@@ -138,9 +138,11 @@ async function load(){
  lines.renderOrder=3;scene.add(lines);
  $('sourceLink').href=URL.createObjectURL(new Blob([JSON.stringify(meta,null,2)],{type:'application/json'}));
  $('status').hidden=true;
- size();reset();ctrl.addEventListener('change',()=>!batch&&cam.zoom===1&&ctrl.target.lengthSq()<.0001?fit():draw());ctrl.addEventListener('start',interrupt);
+ bounds();w=cv.clientWidth;h=cv.clientHeight;reset();ctrl.addEventListener('change',draw);
+ ctrl.addEventListener('start',()=>dragging=true);ctrl.addEventListener('end',()=>dragging=false);
+ $('exports').disabled=false;
  window.addEventListener('resize',size);
- window.demo={pose,exaggerate,draw,view,size,frame,compare,state:()=>({factor,split,playing,playhead,overhead,dissolve,mode,zoom:cam.zoom,pos:cam.position.toArray(),aim:ctrl.target.toArray(),sample:pin?.code,error:renderer.getContext().getError()})}
+ window.demo={pose,exaggerate,draw,view,size,frame,compare,showExport,state:()=>({spinning,base,factor,split,playing,playhead,overhead,dissolve,mode,zoom:cam.zoom,pos:cam.position.toArray(),aim:ctrl.target.toArray(),sample:pin?.code,error:renderer.getContext().getError()})}
 }
 function format(){
  const f=mode?1:factor;
@@ -157,29 +159,43 @@ function format(){
  $('stage').classList.toggle('alllidar',split===0);
  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
 }
+// Use a single horizontal bounding circle, independent of camera heading.
+let spinning=false,dragging=false,transition=null,clock=0,center,radius,limits;
+const axis=new T.Vector3(0,1,0);
+function bounds(){
+ const box=new T.Box3().setFromPoints(ringData.map(v=>new T.Vector3(...v)));
+ mesh.geometry.computeBoundingBox();
+ const {min,max}=mesh.geometry.boundingBox;
+ limits={width:box.max.x-box.min.x,height:box.max.z-box.min.z,top:max.y,mid:box.getCenter(new T.Vector3())};
+ center=limits.mid.clone();center.y=0;
+ // Minimize the maximum radius along the boundary. Recheck every vertex for containment.
+ for(let i=0;i<100;i++){
+  let far,largest=-1;
+  for(const v of ringData){
+   const d=(v[0]-center.x)**2+(v[2]-center.z)**2;
+   if(d>largest){largest=d;far=v}
+  }
+  if(i===99){radius=Math.sqrt(largest);break}
+  center.x+=(far[0]-center.x)/(i+3);center.z+=(far[2]-center.z)/(i+3)
+ }
+}
 function size(){
- w=cv.clientWidth;h=cv.clientHeight;renderer.setSize(w,h,false);
- lines.material.resolution.set(w,h);lines.material.linewidth=(mode===2?2:1.2)*Math.min(1.6,w/1150+.5);
- if(playing||document.body.classList.contains('movie'))frame(playhead);
- else fit();
+ w=cv.clientWidth;h=cv.clientHeight;if(!w||!h)return;
+ renderer.setSize(w,h,false);lines.material.resolution.set(w,h);
+ lines.material.linewidth=(mode===2?2:1.2)*Math.min(1.6,w/1150+.5);
+ fit()
 }
 function fit(){
- cam.updateMatrixWorld(true);
  const top=document.querySelector('header').getBoundingClientRect().bottom;
  const bottom=document.querySelector('footer').getBoundingClientRect().top;
- const room=Math.max(h*.45,bottom-top);
- const movie=document.body.classList.contains('movie');
- const u=cam.matrixWorld.elements;
- let l=1e3,r=-1e3,b=1e3,t=-1e3;
- for(const [x,y,z] of ringData){
-  const X=u[0]*x+u[2]*z;l=Math.min(l,X);r=Math.max(r,X);
-  const yy=u[4]*x+u[6]*z;
-  b=Math.min(b,yy-u[5]*(mode?0:depth));t=Math.max(t,yy+u[5]*(mode?0:y*(data.town?Math.max(4,factor):4)));
- }
- const space=movie&&w>h*1.45?T.MathUtils.lerp(room*.94,h*.932,overhead):room*.94;
- base=Math.max((r-l)/(w*(movie?.89:.91)),(t-b)/space);
- const cy=(b+t)/2+((top+bottom)/2-h/2)*base;
- cam.left=(l+r-w*base)/2;cam.right=(l+r+w*base)/2;cam.top=cy+h*base/2;cam.bottom=cy-h*base/2;
+ const room=Math.max(h*.42,bottom-top);
+ // Only called on resize or an explicit view change. Never during orbit or layer mixing.
+ const angle=w<h?.93:.58;
+ const width=mode?limits.width:2*radius;
+ const height=mode?limits.height:2*radius*Math.sin(angle)+(limits.top*factor+depth)*Math.cos(angle);
+ base=Math.max(width/(w*.92),height/(room*.94));
+ const cy=((top+bottom)/2-h/2)*base;
+ cam.left=-w*base/2;cam.right=w*base/2;cam.top=cy+h*base/2;cam.bottom=cy-h*base/2;
  cam.updateProjectionMatrix();draw()
 }
 function draw(){
@@ -223,48 +239,69 @@ function exaggerate(n){
  a.needsUpdate=true;sides.geometry.computeBoundingSphere();format();draw()
 }
 function pose(a,e,zoom=1){
- const c=Math.cos(e),d=60;
- ctrl.target.set(0,0,0);
- cam.position.set(d*Math.sin(a)*c,d*Math.sin(e),d*Math.cos(a)*c);
+ const focus=mode?limits.mid:center;
+ ctrl.target.set(focus.x,mode?0:(factor*limits.top-depth)/2,focus.z);
+ cam.position.setFromSphericalCoords(60,Math.PI/2-e,a).add(ctrl.target);
  cam.zoom=zoom;cam.updateProjectionMatrix();ctrl.update()
 }
-function stop(){
- cancelAnimationFrame(anim);anim=0;playing=false;$('spin').textContent='Orbit';
- $('tour').textContent=playhead>0&&playhead<19?'Resume':'Play';draw()
+const ease=t=>.5-.5*Math.cos(Math.PI*clamp(t,0,1));
+function mixAt(s){
+ const t=(s%16+16)%16;
+ return ease((t-2)/4)-ease((t-10)/4)
 }
-function interrupt(){playhead=0;dissolve=false;overhead=0;stop();format()}
+function turn(delta){
+ cam.position.sub(ctrl.target).applyAxisAngle(axis,delta).add(ctrl.target);
+ batch=true;ctrl.update();batch=false
+}
+function refresh(){
+ $('tour').textContent=playing?'Pause':'Play';
+ $('spin').setAttribute('aria-pressed',String(spinning));
+ $('tour').hidden=mode===2;
+ $('spin').title=spinning?'Stop automatic rotation':'Rotate at a fixed scale';
+ format();draw()
+}
+function schedule(){
+ if(anim||!(playing||spinning||transition))return;
+ clock=performance.now();anim=requestAnimationFrame(tick)
+}
+function tick(now){
+ anim=0;
+ const dt=clamp((now-clock)/1000,0,.1);clock=now;
+ if(spinning&&!dragging)turn(.112*dt);
+ if(playing){
+  playhead=(playhead+dt)%16;split=mixAt(playhead);dissolve=true;
+ }else if(transition){
+  transition.time+=dt;
+  split=T.MathUtils.lerp(transition.begin,transition.goal,ease(transition.time/1.35));
+  if(transition.time>=1.35){split=transition.goal;transition=null}
+ }
+ format();draw();
+ if(playing||spinning||transition)anim=requestAnimationFrame(tick)
+}
+function stop(){
+ cancelAnimationFrame(anim);anim=0;playing=false;spinning=false;transition=null;refresh()
+}
 function view(i){
- interrupt();mode=i;pin=null;batch=true;
+ batch=true;stop();mode=i;pin=null;overhead=mode?1:0;
  ctrl.enableRotate=i===0;ctrl.mouseButtons.LEFT=i?T.MOUSE.PAN:T.MOUSE.ROTATE;ctrl.touches.ONE=i?T.TOUCH.PAN:T.TOUCH.ROTATE;
  mesh.visible=i!==2;sides.visible=i===0;
- exaggerate(factor);pose(i?0:w<h?-.24:.62,i?Math.PI/2:w<h?.93:.58);batch=false;size()
+ exaggerate(factor);pose(i?0:w<h?-.24:.62,i?Math.PI/2:w<h?.93:.58);
+ batch=false;refresh();size()
 }
-function reset(){factor=data.start||4;split=0;view(0)}
-function compare(x){split=clamp(x,0,1);format();draw()}
-function frame(sec){
- batch=true;playhead=sec;pin=null;
- const smooth=(a,b)=>{const x=clamp((sec-a)/(b-a),0,1);return .5-.5*Math.cos(Math.PI*x)};
- // View direction converges to nadir. Keep the projection fixed through both dissolves.
- overhead=smooth(3.6,7.8);
- const ang=(w<h?-.25:.62)*(1-smooth(0,7.8));
- const elev=T.MathUtils.lerp((w<h?.93:.58)+.035*smooth(0,3.6),Math.PI/2,overhead);
- dissolve=true;
- split=smooth(9,11.6)-smooth(14.4,17);
- exaggerate(T.MathUtils.lerp(data.start||4,1,overhead));
- pose(ang,elev);
- fit();
- batch=false;draw();
+function reset(){factor=data.start||4;split=0;playhead=0;dissolve=false;view(0)}
+function compare(x){
+ playing=false;transition=null;dissolve=false;split=clamp(x,0,1);refresh()
 }
 function tour(){
- if(playing)return stop();
- const from=playhead>=19?0:playhead;view(0);
- playing=true;$('tour').textContent='Pause';
- const start=performance.now();
- function tick(now){
-  frame(clamp(from+(now-start)*.001,0,19));
-  if(playhead<19)anim=requestAnimationFrame(tick);else stop()
- }
- anim=requestAnimationFrame(tick)
+ if(playing){stop();return}
+ transition=null;pin=null;
+ if(Math.abs(mixAt(playhead)-split)>.0001)playhead=split===1?8:split===0?0:2+4*Math.acos(1-2*split)/Math.PI;
+ playing=true;spinning=!mode;dissolve=true;refresh();schedule()
+}
+function frame(sec){
+ // Repeatable offline movie renderer. Same projection for all 480 frames.
+ batch=true;playhead=sec;split=mixAt(sec);dissolve=true;
+ pose(.62+.112*sec,.58);batch=false;format();draw()
 }
 function probe(e){
  if(mode===2)return;
@@ -279,38 +316,153 @@ function probe(e){
 }
 cv.addEventListener('pointerdown',e=>{touch=e.isPrimary?[e.clientX,e.clientY]:null});
 cv.addEventListener('pointerup',e=>{if(touch&&e.isPrimary&&Math.hypot(e.clientX-touch[0],e.clientY-touch[1])<5)probe(e);touch=null});
-$('height').oninput=e=>{const n=+e.target.value;interrupt();exaggerate(n);if(data.town&&cam.zoom===1)fit()};
-$('mix').oninput=e=>{const n=+e.target.value/1000;interrupt();compare(n)};
+$('height').oninput=e=>exaggerate(+e.target.value);
+$('mix').oninput=e=>compare(+e.target.value/1000);
 $('tour').onclick=tour;
-for(const [id,value] of [['lidar',0],['aerial',1]])$(id).onclick=()=>{
- interrupt();const begin=split,start=performance.now();
- function tick(now){
-  const t=clamp((now-start)/1000,0,1);
-  compare(t===1?value:T.MathUtils.lerp(begin,value,.5-.5*Math.cos(Math.PI*t)));
-  if(t<1)anim=requestAnimationFrame(tick);else anim=0;
- }
- anim=requestAnimationFrame(tick)
+for(const [id,goal] of [['lidar',0],['aerial',1]])$(id).onclick=()=>{
+ playing=false;pin=null;dissolve=true;transition={begin:split,goal,time:0};refresh();schedule()
 };
-$('handle').onpointerdown=e=>{interrupt();$('handle').setPointerCapture(e.pointerId)};
+$('handle').onpointerdown=e=>$('handle').setPointerCapture(e.pointerId);
 $('handle').onpointermove=e=>{
  if(!$('handle').hasPointerCapture(e.pointerId))return;
  const [l,r]=window.edgeLimits;
  compare(clamp((e.clientX-l)/(r-l),0,1))
 };
 $('reset').onclick=reset;document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>view(i));
-$('spin').onclick=()=>{
- if(anim&&$('spin').textContent==='Pause')return stop();interrupt();
- $('spin').textContent='Pause';let last=performance.now();
- function tick(now){
- const a=Math.min(.05,(now-last)/1000)*.09;last=now;
- cam.position.sub(ctrl.target).applyAxisAngle(new T.Vector3(0,1,0),a).add(ctrl.target);
- ctrl.update();anim=requestAnimationFrame(tick)
- }
- anim=requestAnimationFrame(tick)
-};
+$('spin').onclick=()=>{spinning=!spinning;pin=null;refresh();schedule()};
 $('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen();
 if(!document.fullscreenEnabled)$('fullscreen').hidden=true;
 $('about').onclick=()=>{stop();$('info').showModal()};$('close').onclick=()=>$('info').close();
+import {Muxer,ArrayBufferTarget} from './vendor/mp4-muxer.mjs';
+const fileTown=()=> (data.town?meta.municipality:'Sandwich')+' MA';
+const download=(blob,filename)=>{
+ const a=document.createElement('a');a.download=filename;a.href=URL.createObjectURL(blob);
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+};
+// Export renders into a separate framebuffer and camera. No DOM, perspective, zoom or pan is copied.
+function capture(width,height,video){
+ const target=new T.WebGLRenderTarget(width,height,{samples:video?Math.min(2,renderer.capabilities.maxSamples):0});
+ const output=document.createElement('canvas');output.width=width;output.height=height;
+ const ctx=output.getContext('2d',{alpha:false}),pixels=new Uint8Array(width*height*4),image=ctx.createImageData(width,height);
+ const focus=video?center:limits.mid;
+ const exportCam=new T.OrthographicCamera(-1,1,1,-1,.1,300);
+ const angle=.58;
+ const high=limits.top*factor;
+ const ew=video?2*radius:limits.width,eh=video?2*radius*Math.sin(angle)+(high+depth)*Math.cos(angle):limits.height;
+ const pitch=Math.max(ew/width,eh/height)/.925;
+ exportCam.left=-pitch*width/2;exportCam.right=-exportCam.left;exportCam.top=pitch*height/2;exportCam.bottom=-exportCam.top;exportCam.updateProjectionMatrix();
+ const aim=new T.Vector3(focus.x,video?(high-depth)/2:0,focus.z);
+ const uniforms=mesh.material.uniforms;
+ function render(t,layer){
+  if(renderer.getContext().isContextLost())throw Error('Graphics memory unavailable. Try again on desktop.');
+  if(video)exportCam.position.setFromSphericalCoords(60,Math.PI/2-angle,.62+t*.112).add(aim);
+  else {exportCam.up.set(0,0,-1);exportCam.position.copy(aim);exportCam.position.y+=60}
+  exportCam.lookAt(aim);
+  const prev=[mesh.scale.y,lines.scale.y,mesh.visible,sides.visible,uniforms.blend.value,uniforms.relief.value,lines.material.linewidth];
+  try{
+   mesh.visible=true;sides.visible=video;
+   mesh.scale.y=lines.scale.y=video?factor:1;
+   uniforms.blend.value=video?mixAt(t):layer;uniforms.relief.value=video?.45:0;
+   lines.material.linewidth=video?1.35:2;
+   renderer.setRenderTarget(target);renderer.render(scene,exportCam);
+   renderer.readRenderTargetPixels(target,0,0,width,height,pixels);
+   if(renderer.getContext().getError())throw Error('Could not render the requested size.');
+  }finally{
+   renderer.setRenderTarget(null);
+   [mesh.scale.y,lines.scale.y,mesh.visible,sides.visible,uniforms.blend.value,uniforms.relief.value,lines.material.linewidth]=prev;
+  }
+  const row=width*4;
+  for(let y=0;y<height;y++)image.data.set(pixels.subarray(y*row,(y+1)*row),(height-1-y)*row);
+  ctx.putImageData(image,0,0);
+  return output
+ }
+ return {render,output,dispose:()=>{target.dispose();output.width=output.height=1}}
+}
+const panel=$('exportPanel'),status=$('exportStatus'),closeExport=$('closeExport');
+const yieldUI=()=>new Promise(r=>requestAnimationFrame(r));
+let exporting=false,cancel=false,resume=null;
+function showExport(){
+ if(!mesh||panel.open)return;
+ resume={playing,spinning,transition};stop();status.textContent='';
+ panel.showModal()
+}
+function finishExport(){
+ if(exporting){cancel=true;status.textContent='Cancelling…';return}
+ panel.close()
+}
+panel.oncancel=e=>{e.preventDefault();finishExport()};
+panel.onclose=()=>{
+ if(resume){({playing,spinning,transition}=resume);resume=null;refresh();schedule()}
+};
+$('exports').onclick=showExport;closeExport.onclick=finishExport;
+function progress(n){status.textContent='Rendering orbit · '+Math.round(n*100)+'%'}
+async function makeClip(source){
+ const width=1920,height=1080,fps=30,total=fps*16;
+ const cfg={codec:'avc1.420028',width,height,bitrate:12500000,framerate:fps,latencyMode:'realtime'};
+ const support=window.VideoEncoder&&await VideoEncoder.isConfigSupported(cfg).catch(()=>null);
+ if(support?.supported){
+  const mux=new Muxer({target:new ArrayBufferTarget(),video:{codec:'avc',width,height,frameRate:fps},fastStart:'in-memory'});
+  let failure;
+  const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>failure=e});
+  try{
+   enc.configure(cfg);
+   for(let i=0;i<total;i++){
+    if(cancel)return;
+    if(failure)throw failure;
+    while(enc.encodeQueueSize>5&&!cancel&&!failure)await yieldUI();
+    const f=new VideoFrame(source.render(i/fps),{timestamp:Math.round(i*1e6/fps),duration:Math.round((i+1)*1e6/fps)-Math.round(i*1e6/fps)});
+    try{enc.encode(f,{keyFrame:i%60===0})}finally{f.close()}
+    if(i%3===0){progress(i/total);await yieldUI()}
+   }
+   await enc.flush();if(failure)throw failure;
+   mux.finalize();return [new Blob([mux.target.buffer],{type:'video/mp4'}),'mp4']
+  }finally{if(enc.state!=='closed')enc.close()}
+ }
+ const mime=window.MediaRecorder&&['video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mime||!source.output.captureStream)throw Error('For HD video, open this map in a recent desktop Chrome or Edge.');
+ const stream=source.output.captureStream(fps),chunks=[];
+ try{
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12500000});
+  const done=new Promise(ok=>rec.onstop=ok);rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const start=performance.now();rec.start();
+  while(!cancel&&rec.state==='recording'){
+   const t=Math.min(16,(performance.now()-start)/1000);
+   source.render(t);progress(t/16);if(t>=16)break;await yieldUI()
+  }
+  if(rec.state==='recording')rec.stop();await done;
+  if(!chunks.length&&!cancel)throw Error('Video unavailable in this browser.');
+  return [new Blob(chunks,{type:mime}),mime.includes('mp4')?'mp4':'webm']
+ }finally{stream.getTracks().forEach(t=>t.stop())}
+}
+async function saveExport(kind){
+ if(exporting)return;
+ exporting=true;cancel=false;let src;
+ const video=kind==='clip';
+ const setBusy=busy=>{
+  for(const btn of panel.querySelectorAll('button[data-kind]'))btn.disabled=busy;
+  closeExport.textContent=busy?'Cancel':'Close';
+ };
+ setBusy(true);
+ status.textContent=video?'Preparing orbit…':'Rendering north-up image…';
+ try{
+  await yieldUI();
+  if(video){
+   src=capture(1920,1080,true);
+   const result=await makeClip(src);
+   if(!cancel&&result)download(result[0],fileTown()+' - Orbit 1080p.'+result[1])
+  }else{
+   src=capture(3072,3072,false);
+   src.render(0,kind==='photo'?1:0);
+   const blob=await new Promise(ok=>src.output.toBlob(ok,'image/png'));
+   if(!blob)throw Error('Image export failed. Try again on desktop.');
+   if(!cancel)download(blob,fileTown()+' - Nadir '+(kind==='photo'?'Optical':'Elevation')+'.png')
+  }
+  status.textContent=cancel?'Cancelled.':'Download started.'
+ }catch(e){status.textContent=cancel?'Cancelled.':e.message}
+ finally{src?.dispose();setBusy(false);exporting=false;draw()}
+}
+panel.querySelectorAll('[data-kind]').forEach(btn=>btn.onclick=()=>saveExport(btn.dataset.kind));
+
 // Dispatch once on touch release even when a preceding drag suppresses Chrome's synthetic click.
 document.querySelectorAll('button').forEach(button=>{
  let start=null,last=-Infinity;

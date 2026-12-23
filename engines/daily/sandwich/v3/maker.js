@@ -2,7 +2,7 @@ import {layout,outline,generate} from './terrain.js';
 const $=id=>document.getElementById(id),input=$('query'),list=$('list'),view=$('viewer');
 const report=s=>$('msg').textContent=s;
 const norm=s=>s.trim().toLowerCase().replace(/[, ]+(massachusetts|ma)$/,'').replace(/^(town|city) of /,'').replace(/[^a-z]/g,'');
-let index,choices=[],selected=-1,ctrl,html,name,recording;
+let index,choices=[],selected=-1,ctrl,html,name;
 function close(){list.hidden=true;input.setAttribute('aria-expanded',false);input.removeAttribute('aria-activedescendant');selected=-1}
 function preview(t){
  const sample=!t||t.name==='Sandwich';
@@ -76,37 +76,6 @@ $('back').onclick=()=>{
  $('result').hidden=true;view.removeAttribute('srcdoc');view.onload=null;html='';$('search').hidden=false;input.focus()
 };
 $('save').onclick=()=>save(new Blob([html],{type:'text/html;charset=utf-8'}),'html');
-$('png').onclick=()=>view.contentDocument.querySelector('canvas').toBlob(b=>save(b,'png'));
-const video=$('video');
-const mime=window.MediaRecorder&&['video/mp4;codecs=avc1.420028','video/webm;codecs=vp9','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
-video.hidden=!mime||!HTMLCanvasElement.prototype.captureStream;
-video.onclick=()=>{
- if(recording){recording.cancel=true;recording.stop();return}
- const win=view.contentWindow,api=win.demo,cv=win.document.querySelector('canvas');
- const stream=cv.captureStream(30),parts=[];
- let raf,rec;
- const finish=()=>{
-  cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());
-  recording=null;video.textContent='Save clip';$('back').disabled=false;view.inert=false;api.view(0)
- };
- try{
-  rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000});
-  rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-  rec.onerror=()=>{rec.cancel=true;video.textContent='Capture failed'};
-  rec.onstop=()=>{
-   if(!rec.cancel&&parts.length)save(new Blob(parts,{type:rec.mimeType}),mime.includes('mp4')?'mp4':'webm');
-   finish()
-  };
-  $('back').disabled=true;view.inert=true;recording=rec;api.view(0);api.frame(0);rec.start();
-  const start=performance.now();
-  function tick(now){
-   if(rec.state==='inactive')return;
-   const t=Math.min(19,(now-start)/1000);api.frame(t);video.textContent='Cancel '+Math.ceil(19-t)+'s';
-   if(t<19)raf=requestAnimationFrame(tick);else rec.stop()
-  }
-  raf=requestAnimationFrame(tick)
- }catch{finish();video.textContent='Clip unavailable';video.disabled=true}
-};
 async function init(){
  const bytes=Uint8Array.from(atob(INDEX),c=>c.charCodeAt(0));
  index=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();

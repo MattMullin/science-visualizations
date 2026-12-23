@@ -10,7 +10,8 @@ try{
  p.on('pageerror',e=>console.log('ERROR',e.message.slice(0,200)));
  p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,300))});
  p.on('requestfailed',r=>console.log('failed',r.url().slice(0,150),r.failure()));
- await p.goto(new URL('Town Maker.html',import.meta.url).href);
+ p.setDefaultNavigationTimeout(120000);
+ await p.goto(process.env.LIVE?'https://mattmullin.space/daily/sandwich/make.html':new URL('Town Maker.html',import.meta.url).href);
  await p.waitForSelector('#go:enabled',{timeout:8000});
  await p.screenshot({path:tag+'start.jpg'});
  await p.fill('#query',name.slice(0,-1));await p.screenshot({path:tag+'match.jpg'});
@@ -20,14 +21,15 @@ try{
  mobile?await p.tap('#go'):await p.click('#go');
  await p.waitForFunction(()=>document.querySelector('#go').textContent==='Build my map',null,{timeout:246000});
  console.log(name,await p.innerText('#msg'));
- if(!await p.isVisible('#viewer'))continue;
+ assert.ok(await p.isVisible('#viewer'));
  const frame=p.frames()[1];await frame.evaluate(()=>ready);
  console.log(await frame.evaluate(()=>[META.valid_pixels,META.town_pixels,META.min_m,META.max_m,META.approximate_ground_sample_m,demo.state()]));
  await p.screenshot({path:tag+'map.jpg',quality:94});
- await frame.evaluate(()=>demo.frame(13));await p.screenshot({path:tag+'opt.jpg',quality:94});
- await frame.evaluate(()=>demo.frame(19));await p.screenshot({path:tag+'nadir.jpg',quality:94});
- for(const id of ['save','png',...(name==='Amherst'?['video']:[])]){
- const [file]=await Promise.all([p.waitForEvent('download',{timeout:31000}),p.click('#'+id)]);
+ await frame.evaluate(()=>demo.frame(8));await p.screenshot({path:tag+'opt.jpg',quality:94});
+ await frame.evaluate(()=>demo.frame(16));await p.screenshot({path:tag+'nadir.jpg',quality:94});
+ for(const id of ['save','relief',...(name==='Amherst'?['clip']:[])]){
+ if(id!=='save'&&!await frame.isVisible('#exportPanel'))await frame.click('#exports')
+ const [file]=await Promise.all([p.waitForEvent('download',{timeout:140000}),id==='save'?p.click('#save'):frame.click('[data-kind='+id+']')]);
  const href='qa/'+file.suggestedFilename();await file.saveAs(href);console.log(href);
  if(id==='save'){
  const offline=await b.newPage();await offline.route('http**/*',r=>r.abort());await offline.goto(new URL(href,import.meta.url).href);await offline.evaluate(()=>ready);

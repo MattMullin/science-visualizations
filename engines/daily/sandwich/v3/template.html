@@ -120,22 +120,48 @@ button{touch-action:manipulation}.movie .legend{left:0;right:auto;bottom:33px;wi
 .movie #ramp{height:6px}.movie .labels{font-size:16px}
 .movie header h1{font-size:54px}.movie .legend{font-size:19px}
 @media(max-width:390px){#aerialKey{font-size:9px} #distance{font-size:9px}}
+#exports{position:absolute;right:3.2%;top:calc(3.8% + 74px);z-index:3;color:#a1efd6;background:#09141ede;border-color:#46636a;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;font-size:14px}
+#exports svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65}
+#exportPanel{width:min(440px,92vw);padding:24px;border-radius:9px}
+#exportPanel h2{font-size:30px}#exportPanel p{color:#c1d2db;font-size:14px;margin:18px 0 10px}
+#exportPanel button{float:none;color:#b6f5df}#exportPanel button:disabled{opacity:.45;cursor:wait}
+#exportPanel #closeExport{float:right}
+#exportPanel .row{display:flex;gap:9px}
+#exportPanel .row button,#exportPanel [data-kind=clip]{flex:1 1 auto;width:100%;padding:12px 6px}
+#exportStatus{display:block;margin-top:14px;color:#b6f5df;font:14px/1.45 Consolas,monospace}
+#exportPanel small{display:block;color:#9fb7c1;font:12px/1.5 Consolas,monospace;margin-top:14px}
+.movie #exports,.outline #tour{display:none}
+#tour{color:#b6f6e1}
+#spin[aria-pressed=true]{color:#08131b;background:#b9efe4}
+@media(max-width:620px){#exports{top:calc(3% + 62px);padding:7px 9px;font-size:12px}}
+@media(max-height:540px) and (orientation:landscape){#exports{top:9px;right:auto;left:54%;font-size:12px;padding:6px 8px}}
+@media(min-width:1600px){#exports{top:calc(3.8% + 5.8vw)}}
 </style></head>
 <body><main id="stage">
 <canvas id="view" aria-label="LiDAR relief model clipped to the municipal boundary of Sandwich, Massachusetts"></canvas>
 <header><div><div class="small">Your town in LiDAR &nbsp; / &nbsp; 01</div><h1>Sandwich<span>, Massachusetts</span></h1></div>
 <div id="note"><strong id="reading">Bare-earth elevation</strong><div id="datum">Spring 2021 &nbsp; · &nbsp; NAVD88</div></div></header>
+<button id="exports" disabled aria-label="Export image or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export</button>
+<dialog id="exportPanel" aria-labelledby="exportTitle">
+<button id="closeExport">Close</button><h2 id="exportTitle">Export</h2>
+<p>Overhead image · 3,072 × 3,072 PNG<br>Full town at nadir, with grid north at the top.</p>
+<div class="row"><button data-kind="relief">Elevation</button><button data-kind="photo">Optical</button></div>
+<p>Orbit video · 16 seconds · 1920 × 1080<br>Elevation to optical and back at your chosen height.</p>
+<button data-kind="clip">Save HD video</button>
+<small>Keep this tab open during video export. MP4 or WebM depends on your browser. Image detail depends on the survey resolution.</small>
+<output id="exportStatus" role="status"></output>
+</dialog>
 <div id="handle" hidden aria-hidden="true">‹ ›</div><div id="status">Loading Sandwich terrain…</div><div id="pin" hidden></div>
 <footer><div id="scale"><div id="aerialKey">USDA optical<small>22 Aug 2023</small></div><div class="legend">2021 LiDAR · ft NAVD88<div id="ramp"></div><div class="labels"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250</span><span>300</span></div></div><div id="distance">1 mi</div></div>
 <div id="settings"><nav aria-label="View"><button>3D</button><button>Map</button><button>Border</button></nav>
 <div id="compare"><button id="lidar">LiDAR</button><input type="range" min="0" max="1000" value="440" id="mix" aria-label="Aerial coverage"><button id="aerial">Optical</button></div><aside><label id="amount" for="height">Height 4×</label><input id="height" type="range" min="1" max="8" value="4" step="1" aria-label="Vertical exaggeration"></aside>
-<div class="pair"><button id="tour">Play</button><button id="spin">Orbit</button><button id="reset">Reset</button><button id="fullscreen" aria-label="Toggle fullscreen">⛶</button></div></div>
+<div class="pair"><button id="tour">Play</button><button id="spin" aria-pressed="false">Orbit</button><button id="reset">Reset</button><button id="fullscreen" aria-label="Toggle fullscreen">⛶</button></div></div>
 <div id="sources"><span id="credits">MassGIS &nbsp;·&nbsp; 3DEP · MassDEP · USDA NAIP</span><span id="hint">Tap for elevation · Drag to orbit · Shift-drag to pan · Scroll to zoom</span><button id="about">Data &amp; controls</button></div></footer>
 <dialog id="info"><button id="close">Close</button><h2>Inside the town line</h2><div>MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS</div>
 <p>The outline follows all three parts of the MassGIS Sandwich municipal polygon, including the land across the Cape Cod Canal. The town line uses the detailed mapped coast. The outline is for geographic display.</p>
 <p>Drag to rotate the relief, pinch or scroll to zoom, and pan with two fingers or Shift + drag. Tap the terrain to sample elevation in feet relative to NAVD88. Choose Map for a north-up view. Border isolates the town outline. Move Height to 1× for true proportions.</p>
 <p>The spring 2021 survey measures bare earth. MassGIS removed trees and buildings from the terrain model. This view averages only in-town half-meter cells into 2.5 m squares. The mesh uses a 16 m interior grid with finer relief shading. The dark blue ponds and streams follow MassDEP water polygons. Their elevations describe the modeled surface, not water depth.</p>
-<p>Play runs a 19-second flight. Use the divider or slider to reveal the aerial view. Select LiDAR or Optical for a complete sweep. The USDA NAIP photo from August 22, 2023 is aligned to the 2021 terrain. Trees and rooftops appear in the photo. Their heights are absent from the model. The aerial image uses adjusted color and contrast with subtle relief shading.</p>
+<p>Play orbits and cycles through both layers at a fixed scale. Pause to stop both. Toggle Orbit to control rotation separately. You can drag during the fades. Use the divider or slider to reveal the aerial view. Select LiDAR or Optical to dissolve to either layer. The USDA NAIP photo from August 22, 2023 is aligned to the 2021 terrain. Trees and rooftops appear in the photo. Their heights are absent from the model. The aerial image uses adjusted color and contrast with subtle relief shading.</p>
 <p>Colors and lighting illustrate elevation and terrain. The side walls are a graphic base. Exaggeration affects the shape only. The distance bar shows horizontal distance parallel to the screen.</p>
 <p><a href="https://www.mass.gov/info-details/massgis-data-lidar-terrain-data">MassGIS lidar</a> · <a href="https://www.mass.gov/info-details/massgis-data-municipalities">Town line</a> · <a href="https://www.mass.gov/info-details/massgis-data-massdep-hydrography-125000">Water</a> · <a href="https://planetarycomputer.microsoft.com/dataset/naip">USDA aerial imagery</a> · <a id="sourceLink" download="manifest.json">Source manifest</a></p>
 </dialog></main><script>__APP__</script></body></html>

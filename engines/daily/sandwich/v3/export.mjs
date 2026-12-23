@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {resolve,basename} from 'node:path';
 const input=resolve(process.argv[2]||'sandwich.html');
-const movie=process.argv[3]||(process.argv[2]?basename(input,'.html')+' - 4K.mp4':'Sandwich - Nadir - 4K.mp4');
+const movie=process.argv[3]||(process.argv[2]?basename(input,'.html')+' - 4K.mp4':'Sandwich - Orbit - 4K.mp4');
 const b=await chromium.launch({channel:'chrome'});
 try{
  const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:2});
@@ -17,8 +17,8 @@ try{
  const done=once(enc,'close');let count=0;
  const fps=30;
  try{
-  let jpg;for(let i=0;i<19*fps;i++){
-   if(i<=234||(i>270&&i<=348)||(i>432&&i<=510)){
+  let jpg;for(let i=0;i<16*fps;i++){
+   {
    await p.evaluate(t=>demo.frame(t),i/fps);
    jpg=await p.screenshot({type:'jpeg',quality:97});}
    if(!enc.stdin.write(jpg))await once(enc.stdin,'drain');

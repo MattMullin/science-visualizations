@@ -39,9 +39,9 @@ try{
  await hit('#tour');const paused=await state();assert.ok(!paused.playing);
  await hit('#tour');await p.waitForFunction(t=>demo.state().playhead>t,paused.playhead);
  await hit('#tour');
- for(const [t,height,coverage] of [[0,4,0],[3.5,4,0],[8,1,0],[10.3,1,.5],[12,1,1],[15.7,1,.5],[19,1,0]]){
+ for(const [t,height,coverage] of [[0,8,0],[2,8,0],[4,8,.5],[8,8,1],[12,8,.5],[16,8,0]]){
   await p.evaluate(t=>demo.frame(t),t);const f=await state();
-  if(t>=8)assert.ok(Math.hypot(f.pos[0],f.pos[2])<.0001&&f.overhead===1);
+  assert.ok(f.overhead===0 && f.base===paused.base);
   assert.ok(Math.abs(f.factor-height)<.001&&Math.abs(f.split-coverage)<.001)
  }
  await hit('#reset');const initial=await state();
@@ -61,8 +61,8 @@ try{
   await hit('#fullscreen');await p.waitForFunction(()=>document.fullscreenElement!==null);await hit('#fullscreen');
  }
  await p.locator('#height').press('Home');assert.equal((await state()).factor,1);
- await hit('#reset');await hit('#spin');await p.waitForFunction(()=>document.querySelector('#spin').textContent==='Pause');await hit('#spin');
- await hit('#about');assert.ok(await p.isVisible('dialog'));await hit('#close');
+ await hit('#reset');await hit('#spin');await p.waitForFunction(()=>demo.state().spinning);await hit('#spin');
+ await hit('#about');assert.ok(await p.isVisible('#info'));await hit('#close');
  assert.equal((await state()).error,0);
  await p.close()
  }

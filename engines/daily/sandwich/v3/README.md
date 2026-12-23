@@ -2,13 +2,15 @@
 
 Open **Town Maker.html** in a current Chrome or Edge browser, enter a Massachusetts city or town and choose a match. **Build my map** gets public terrain and images directly from USGS. The search index includes all 351 municipalities, including islands and multipart boundaries. Villages are grouped under their municipality. Building needs internet access and WebGL 2. No account or server setup is required.
 
-**Play** makes a short orbit and moves directly overhead. Watch for a ridge or depression, then follow the same spot through the two dissolves. Drag the divider for a closer comparison, or tap the terrain to read elevation. Two fingers pan and zoom. **Map** flattens the perspective and **Border** hides both raster layers.
+Drag to orbit, scroll or pinch to zoom, and use Shift + drag or two fingers to pan. Turning keeps your chosen zoom. **Play** rotates as elevation fades into the photo and back. Drag to steer during playback. **Orbit** switches automatic rotation on or off independently. Tap either layer to fade to it or drag the divider to compare. Tap the terrain to read elevation. **Map** looks straight down. **Border** hides both raster layers.
 
-**Save HTML** keeps a self-contained interactive copy for offline use. **Save PNG** captures the current view. **Save clip** records a silent 19-second tour at the browser canvas resolution in MP4 or WebM, where supported. Keep the tab visible and steady for the recording. Both image and browser video exports omit the interface. Use the local renderer below for a full 4K master with credits and legend.
+**Save HTML** in Town Maker keeps a self-contained interactive copy for offline use. In either viewer, **Export** offers two north-up nadir PNGs (3072 × 3072) and a silent 16-second orbit video (1920 × 1080) using the selected height. Both images use the same orthographic bounds. Export omits controls and uses a separate camera. Pixel dimensions describe the file, not the survey resolution.
+
+Use a recent desktop Chrome or Edge and keep the tab visible during export. Where supported, WebCodecs encodes 480 H.264 frames at 30 fps into an MP4. Other browsers may record MP4 or WebM in real time with variable frame rate, or lack video support. The local 4K renderer below includes credits and a legend.
 
 ## Sandwich edition
 
-Open **sandwich.html** offline or play **Sandwich - Nadir - 4K.mp4**. The camera moves through roughly 35 degrees of azimuth and reaches nadir at 7.8 s as vertical exaggeration falls from 4× to 1×. Elevation dissolves into the aerial image at 9–11.6 s and back at 14.4–17 s. Geometry, scale and framing stay fixed throughout both dissolves. The interactive manual height range is 1–8×.
+Open **sandwich.html** offline. The default height is 4×, adjustable from 1× to 8×. The camera orbits at a constant angular speed. Elevation dissolves into the photograph from 2 to 6 seconds and returns from 10 to 14 seconds of each 16-second cycle.
 
 The full-resolution edition uses spring 2021 [MassGIS bare-earth LiDAR](https://www.mass.gov/info-details/massgis-data-lidar-terrain-data), [MassDEP water polygons](https://www.mass.gov/info-details/massgis-data-massdep-hydrography-125000) and [USDA NAIP](https://planetarycomputer.microsoft.com/dataset/naip) imagery from August 22, 2023. The 0.5 m in-town elevation samples were averaged to 2.5 m cells in UTM zone 19N. Elevation is in feet relative to NAVD88. The aerial and terrain layers use different acquisition dates. Trees and buildings are visible only in the photo. Colors, lighting and sidewalls are illustrative. See **Data & controls → Source manifest** for the source tiles.
 
@@ -47,10 +49,11 @@ python aerial.py
 Set-Location v3
 node build.mjs
 node test.mjs
+node test-orbit.mjs clip
 node export.mjs
 node make-preview.mjs
 python towns.py
 node makerbuild.mjs
 ~~~
 
-Three.js is distributed under the MIT license. See THREE-LICENSE.txt. The project uses public agency data and carries the relevant agency credits with each map.
+Three.js is distributed under the MIT license. See THREE-LICENSE.txt. The embedded [mp4-muxer 5.2.2](https://www.npmjs.com/package/mp4-muxer/v/5.2.2) module is distributed under the MIT license in vendor/mp4-muxer-LICENSE.txt. The project uses public agency data and carries the relevant agency credits with each map.
