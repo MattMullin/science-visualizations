@@ -1,0 +1,167 @@
+import {levels} from './levels.js'
+import * as T from './vendor/three.module.min.js'
+import {MeshoptDecoder as D} from './vendor/decode.js'
+
+async function geometry(name){
+  const res=await fetch('data/'+name+'.bin')
+  if(!res.ok)throw Error('Unable to load '+name)
+  const buffer=await res.arrayBuffer()
+  const [nv,ni,end,scale]=new Uint32Array(buffer,0,4)
+  const v=new Int16Array(nv*4), i=new Uint32Array(ni)
+  await D.ready
+  D.decodeVertexBuffer(new Uint8Array(v.buffer),nv,8,new Uint8Array(buffer,16,end))
+  D.decodeIndexBuffer(new Uint8Array(i.buffer),ni,4,new Uint8Array(buffer,16+end))
+  const xyz=new Float32Array(nv*3)
+  for(let k=0;k<nv;k++)for(let j=0;j<3;j++)xyz[k*3+j]=v[k*4+j]*(.01/scale)
+  const g=new T.BufferGeometry()
+  g.setIndex(new T.BufferAttribute(i,1))
+  g.setAttribute('position',new T.BufferAttribute(xyz,3))
+  g.computeVertexNormals()
+  g.computeBoundingSphere()
+  return g
+}
+
+const vertexShader=`
+varying vec3 P,N;
+void main(){
+  P=position; N=normal;
+  gl_Position=projectionMatrix * modelViewMatrix * vec4(P,1.);
+}`
+const fragmentShader=`
+uniform sampler2D relief;
+uniform highp sampler2DShadow depths;
+uniform vec3 sun,viewDir;
+uniform mat4 lightMatrix;
+uniform float pixel,extent;
+uniform bool localTile,elevation;
+uniform vec3 tileOrigin;
+uniform float referenceRadius;
+uniform vec2 heightRange;
+uniform vec3 ramp[11];
+vec3 elevationColor(float height){
+  float v=10.*clamp((height-heightRange.x)/(heightRange.y-heightRange.x),0.,1.);
+  int j=min(int(v),9);
+  return mix(ramp[j],ramp[j+1],v-float(j));
+}
+varying vec3 P,N;
+
+float visibility(vec3 p,vec3 normal){
+  vec3 a=(lightMatrix*vec4(p+normal*pixel*1.6,1.)).xyz*.5+.5;
+  float lit=0.;
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+    lit+=texture(depths,vec3(a.xy+vec2(float(i),float(j))*pixel/(extent*1.26666667),a.z-pixel/1100.));
+  }
+  return lit/9.;
+}
+void main(){
+  vec3 base=normalize(N),n=base;
+  float cavity=1.;
+  if(!localTile){
+  vec3 radial=normalize(P);
+  vec2 uv=vec2(atan(P.y,P.x)*.159154943+.5,asin(clamp(radial.z,-1.,1.))*.318309886+.5);
+  vec2 dx=dFdx(uv),dy=dFdy(uv);
+  dx.x-=floor(dx.x+.5); dy.x-=floor(dy.x+.5);
+  vec3 mapped=textureGrad(relief,uv,dx,dy).xyz*2.-1.;
+  float detail=smoothstep(.03,.52,dot(base,radial))*smoothstep(.0,.48,dot(base,mapped));
+  n=normalize(mix(base,normalize(mapped),.91*detail));
+  cavity=mix(.81,clamp(length(mapped)*1.11,.35,1.),detail);
+  }
+  float mu=clamp(dot(n,sun),0.,1.);
+  float facing=clamp(dot(n,viewDir),0.,1.);
+  float light=visibility(P,base);
+  float diffuse=mix(mu,mu/(.54+.77*facing),.42);
+  vec3 direct=vec3(1.,.966,.906)*.93*diffuse*light;
+  vec3 bounce=vec3(.013,.017,.024)*(.39+.61*max(0.,dot(n,normalize(viewDir-.75*sun))));
+  vec3 color=(direct+bounce)*cavity*cavity;
+  vec3 display=pow(color,vec3(.48));
+  if(elevation){
+    float height=length(localTile?P+tileOrigin:P)-referenceRadius;
+    // Retain the palette on the night side. Broad fill reveals slope detail.
+    float fill=max(0.,dot(n,normalize(viewDir-.44*sun)));
+    float shade=(.60+.27*fill+.41*mu*light)*mix(.72,1.,cavity);
+    display=elevationColor(height)*shade;
+  }
+  gl_FragColor=vec4(display,1.);
+}`
+
+export async function createSurface(canvas,mobile){
+  const gl=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})
+  gl.setClearColor(0x07090c)
+  const [geo,texture]=await Promise.all([geometry(mobile?'mobile':'detail'),
+    new T.TextureLoader().loadAsync(mobile?'data/small.jpg':'data/relief.jpg')])
+  texture.wrapS=T.RepeatWrapping
+  texture.anisotropy=Math.min(4,gl.capabilities.getMaxAnisotropy())
+  const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,100,1500)
+  const lamp=new T.OrthographicCamera(-300,300,300,-300,100,800)
+  const size=Math.min(gl.capabilities.maxTextureSize,mobile?1536:3072)
+  const target=new T.WebGLRenderTarget(size,size,{depthTexture:new T.DepthTexture(size,size)})
+  target.depthTexture.compareFunction=T.LessEqualCompare
+  target.depthTexture.magFilter=target.depthTexture.minFilter=T.LinearFilter
+  const depthMat=new T.MeshDepthMaterial({side:T.DoubleSide})
+  depthMat.colorWrite=false
+  const sun=new T.Vector3(),dir=new T.Vector3(),lightMatrix=new T.Matrix4()
+  const tileOrigin=new T.Vector3(...levels.origin)
+  const uniforms={
+    elevation:{value:false},tileOrigin:{value:tileOrigin},referenceRadius:{value:levels.radius},
+    heightRange:{value:new T.Vector2(...levels.globalRange)},
+    ramp:{value:levels.palette.map(hex=>new T.Color(hex).convertLinearToSRGB())},
+    localTile:{value:false},extent:{value:600},sun:{value:sun},viewDir:{value:dir},relief:{value:texture},
+    depths:{value:target.depthTexture},pixel:{value:600/size},lightMatrix:{value:lightMatrix}}
+  const rock=new T.Mesh(geo,new T.ShaderMaterial({vertexShader,fragmentShader,uniforms}))
+  scene.add(rock)
+  const east=new T.Vector3(),north=new T.Vector3(),last=new T.Vector3()
+  const rad=Math.PI/180
+  let tileGeometry,tilePromise
+  async function loadTile(){
+    if(!tilePromise)tilePromise=geometry(mobile?'compact':'local').catch(err=>{tilePromise=null;throw err})
+    tileGeometry=await tilePromise
+  }
+  function draw(s,w,h,unit){
+    uniforms.elevation.value=!!s.elevation
+    uniforms.heightRange.value.fromArray(s.tile?levels.tileRange:levels.globalRange)
+    if(!!s.tile!==uniforms.localTile.value){
+      rock.geometry=s.tile?tileGeometry:geo
+      uniforms.localTile.value=!!s.tile
+      const radius=s.tile?50:300
+      uniforms.extent.value=2*radius
+      uniforms.pixel.value=2*radius/size
+      lamp.left=lamp.bottom=-radius;lamp.right=lamp.top=radius
+      lamp.updateProjectionMatrix()
+      last.set(0,0,0)
+    }
+    const W=Math.round(w*Math.min(devicePixelRatio,mobile?1.8:2)),H=Math.round(h*Math.min(devicePixelRatio,mobile?1.8:2))
+    if(canvas.width!==W||canvas.height!==H)gl.setSize(W,H,false)
+    const a=s.lon*rad,b=s.lat*rad
+    dir.set(Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),Math.sin(b))
+    east.set(-Math.sin(a),Math.cos(a),0)
+    north.crossVectors(dir,east)
+    cam.position.copy(dir).multiplyScalar(800)
+    cam.up.copy(north);cam.lookAt(0,0,0)
+    cam.left=s.x-w*unit/2;cam.right=s.x+w*unit/2
+    cam.bottom=s.y-h*unit/2;cam.top=s.y+h*unit/2
+    cam.updateProjectionMatrix()
+    sun.copy(dir).multiplyScalar(.42).addScaledVector(east,s.side*.85).addScaledVector(north,.52).normalize()
+    if(last.distanceToSquared(sun)>1e-12){
+      lamp.position.copy(sun).multiplyScalar(450)
+      lamp.up.set(0,0,1);lamp.lookAt(0,0,0)
+      scene.overrideMaterial=depthMat
+      gl.setRenderTarget(target);gl.render(scene,lamp)
+      lightMatrix.multiplyMatrices(lamp.projectionMatrix,lamp.matrixWorldInverse)
+      gl.setRenderTarget(null);scene.overrideMaterial=null
+      last.copy(sun)
+    }
+    gl.render(scene,cam)
+  }
+  // Only pick on deliberate taps, avoiding per-frame intersection tests.
+  const ray=new T.Raycaster()
+  function sample(x,y){
+    ray.setFromCamera(new T.Vector2(x*2/canvas.clientWidth-1,1-y*2/canvas.clientHeight),cam)
+    const hit=ray.intersectObject(rock,false)[0]
+    if(!hit)return null
+    const p=hit.point
+    if(uniforms.localTile.value)p.add(tileOrigin)
+    const radius=p.length()
+    return {height:radius-levels.radius,radius,lat:Math.asin(p.z/radius)/rad,lon:(Math.atan2(p.y,p.x)/rad+360)%360}
+  }
+  return {draw,loadTile,sample}
+}

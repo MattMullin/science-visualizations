@@ -1,0 +1,198 @@
+{
+  "original": {
+    "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a005000/a005069/bennu_OLA_v21_PTM_very-high.glb",
+    "sha256": "3fb1ab134535ccba6aba92dc33331d6fd6f6a2785ca9f87e89c04f223cca92bb",
+    "bytes": 321605264,
+    "vertices": 8933524,
+    "triangles": 17866836,
+    "asset": {
+      "version": "2.0",
+      "generator": "Houdini GLTF 2.0 Exporter"
+    },
+    "node": {
+      "name": "file1",
+      "mesh": 0
+    },
+    "minM": [
+      -281.3194990158081,
+      -264.8639678955078,
+      -244.81745064258575
+    ],
+    "maxM": [
+      286.2125039100647,
+      280.9501588344574,
+      254.66212630271912
+    ],
+    "spansM": [
+      567.5320029258728,
+      545.8141267299652,
+      499.47957694530487
+    ],
+    "signedVolumeM3": 61303435.553516276,
+    "positionOffset": 214402976,
+    "indexOffset": 944
+  },
+  "derived": {
+    "detail": {
+      "vertices": 1049995,
+      "triangles": 2099930,
+      "bytes": 6581646,
+      "sha256": "cc008411a11ddde33004535eb9c7ec0c34e6c94a420f233e3eeff79d813a87f9",
+      "meshoptStepErrorM": 0.13762731850147247
+    },
+    "mobile": {
+      "vertices": 209955,
+      "triangles": 419942,
+      "bytes": 1339180,
+      "sha256": "a6b587b92d2c3245d88fb263ab2179f7e4c742e6c018589e8ea7a00aaa088825",
+      "meshoptStepErrorM": 0.38356420397758484
+    },
+    "relief": {
+      "bytes": 6853890,
+      "sha256": "bf81d3cd0cb16d0d55a33321531edfeeba65e32fa0361577ad53b116c8bad2bc",
+      "resolution": [
+        4096,
+        2048
+      ],
+      "filledPixels": 5612,
+      "method": "Outermost radius in lon/lat, interpolated area-weighted vertex normals. Nearest fill for uncovered pixels. Gaussian radial residual at 1.6, 5, 14 px scales modulates length for illustrative cavity shading. JPEG 4:4:4 quality 94. No albedo or photography."
+    },
+    "small": {
+      "bytes": 1801056,
+      "sha256": "c3c7071b2c0a62278dda6bcdd7b4e36344aaf10d1435f21d3ed43acb1018bc95",
+      "method": "relief.jpg downsampled with Lanczos to 2048 x 1024, JPEG 4:4:4 quality 92"
+    },
+    "local": {
+      "vertices": 552000,
+      "triangles": 1099998,
+      "bytes": 3306234,
+      "sha256": "329624ed1429891fe029ff31b74588491a1253d7cc30a1a70892b677606e8fc1",
+      "meshoptStepErrorM": 0.008092672564089298,
+      "source": "originalTile"
+    },
+    "compact": {
+      "vertices": 141969,
+      "triangles": 279936,
+      "bytes": 877188,
+      "sha256": "d4241049d765c694670a96303c1194e2f78afcd9d390876693a0fbdb9fbf5da7",
+      "meshoptStepErrorM": 0.02530551701784134,
+      "source": "originalTile"
+    }
+  },
+  "credits": "NASA / University of Arizona / CSA / York University / MDA. NASA SVS model by Kel Elkins. Interactive visualization for Matt Mullin, Daily Science Visualizations.",
+  "sourcePage": "https://science.nasa.gov/svs/asteroid-bennu-3d-models/",
+  "unitCheck": "Raw coordinates interpreted as km by comparison to published extents. Multiply by 1000 for m. No recentering or axis swap. Positive signed volume indicates outward winding.",
+  "dimensionsReference": "https://earthsciences.gsfc.nasa.gov/sed/content/uploadFiles/publication_files/Lauretta2019.pdf#page=4",
+  "orientation": "Right-handed body coordinates. North +Z, 0 E +X, 90 E +Y. Empirical landmark checks with approximate local vertex neighborhoods (3 m center, 25–32 m ring, peak within 22 m). Not precision registration.",
+  "landmarks": [
+    {
+      "name": "Benben Saxum",
+      "lat": -45.86,
+      "east": 127.59,
+      "centerRadiusM": 252.03028869628906,
+      "ringMedianRadiusM": 227.97897338867188,
+      "localMaxLat": -45.81041717529297,
+      "localMaxEast": 128.65565490722656
+    },
+    {
+      "name": "Amihan Saxum",
+      "lat": -17.96,
+      "east": 256.51,
+      "centerRadiusM": 261.49713134765625,
+      "ringMedianRadiusM": 252.22512817382812,
+      "localMaxLat": -17.108293533325195,
+      "localMaxEast": 255.6785125732422
+    },
+    {
+      "name": "Nightingale region",
+      "lat": 56,
+      "east": 43,
+      "centerRadiusM": 220.07717895507812,
+      "ringMedianRadiusM": 223.00759887695312,
+      "localMaxLat": 61.0165901184082,
+      "localMaxEast": 41.36717987060547
+    }
+  ],
+  "gazetteer": "https://planetarynames.wr.usgs.gov/SearchResults?Target=152_Bennu",
+  "sampleRegionSource": "https://ntrs.nasa.gov/api/citations/20220006342/downloads/Dworkin.assessing.STI.pdf",
+  "processing": "SVS OLA v21 Poisson reconstruction, not raw returns. Simplified sequentially with meshoptimizer 0.25.0 by edge collapse to detail then mobile. Error is a step estimate, not accuracy. Stored XYZ rounded to cm (not measurement precision), int16x4 + uint32 indices, meshopt compressed. Uniform material, simulated shadows. Global model only. No displacement or post-TAG comparison.",
+  "display": "Orthographic. Bar indicates projected distance in the screen plane, not surface path length.",
+  "originalTile": {
+    "url": "https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_lidar_tileset_models/global_tileset_models/OLAv21_05cm/Group_D/l_00050mm_alt_dtm_5727n04571_v021.obj",
+    "label": "https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_lidar_tileset_models/global_tileset_models/OLAv21_05cm/Group_D/l_00050mm_alt_dtm_5727n04571_v021.obj.xml",
+    "archive": "https://arcnav.psi.edu/urn%3Anasa%3Apds%3Aorex.altimetry%3Adata_derived_altimetry_lidar_tileset_models",
+    "credits": "Barnouin, Daly, Espiritu and Lauretta. OSIRIS-REx Altimetry derived lidar tileset models, PDS4 v1.0.",
+    "sha256": "d7bab42aa840ab5665ea6de69061ca230193fb19379297b2db9f86ea28ad5dbd",
+    "bytes": 150132066,
+    "vertices": 1002001,
+    "triangles": 2000000,
+    "centerXYZm": [
+      83.9595645666122,
+      86.2003192305565,
+      187.0381534099579
+    ],
+    "minM": [
+      51.986806094646504,
+      54.6029731631279,
+      167.5332635641098
+    ],
+    "maxM": [
+      114.4910827279091,
+      115.153007209301,
+      203.2273858785629
+    ],
+    "medianAdjacentSpacingM": 0.05255648953424573,
+    "originM": [
+      90.03084823889232,
+      83.95512420053743,
+      182.5057031441393
+    ],
+    "comparisonVertices": 7990,
+    "nearestVertexDistanceM": [
+      0.034609361035055436,
+      0.1107945365351972
+    ],
+    "processing": "Separate local DTM. km to m per PDS label. Translate to approximate 56 N, 43 E radial sightline with radius from nearest angular vertex. No axis change. Nearest tile vertex distances (median, p95) for SVS vertices within 15 m of origin check overlap, not precision. Independent meshoptimizer collapses, XYZ quantized to 2 mm. Native nominal 5 cm sampling is not browser resolution or accuracy. No touchdown pinpoint, changes or photographic data."
+  },
+  "elevation": {
+    "radius": 244.6050401323007,
+    "origin": [
+      90.03084823889232,
+      83.95512420053743,
+      182.5057031441393
+    ],
+    "palette": [
+      "#432869",
+      "#414fa8",
+      "#237fc0",
+      "#19a8b8",
+      "#54c7a4",
+      "#b6d77e",
+      "#f4d265",
+      "#f69a48",
+      "#e95a3e",
+      "#bf3058",
+      "#811c53"
+    ],
+    "globalRange": [
+      -32,
+      48
+    ],
+    "tileRange": [
+      -30,
+      -15
+    ],
+    "units": "metres",
+    "sourceVertexRange": [
+      -30.906524658203125,
+      46.44873046875
+    ],
+    "sourceTileVertexRange": [
+      -29.818818559086566,
+      -15.351716434234504
+    ],
+    "definition": "Distance to the model origin minus radius of a sphere with the signed-volume magnitude of the original global mesh. Local tile translation is undone first. A visualization reference, independent of gravity.",
+    "rendering": "3D map and tap samples use the displayed simplified triangle surface. Color limits change in the local tile. Shading modulates brightness. No vertical exaggeration.",
+    "projection": "Flat map uses the unreduced SVS mesh. Equirectangular longitude -180 to +180 east, latitude +90 to -90, outer radial envelope interpolated in angular space. Nearest fill for uncovered pixels. Polar areas are stretched."
+  }
+}

@@ -1,0 +1,30 @@
+[Script Info]
+Title: OSIRIS-REx · Mapping Bennu
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lead,Segoe UI Semibold,53,&H00FAFAFA,&H00FAFAFA,&H80100603,&H8F070504,0,0,0,0,100,100,0,0,1,1,2,1,76,76,99,1
+Style: Note,Segoe UI,34,&H00F1E8D9,&H00F1E8D9,&H80090704,&H8F070504,0,0,0,0,100,100,0,0,1,1,2,1,77,77,58,1
+Style: Label,Consolas,25,&H00DAEFA0,&H00FFFFFF,&H8F100603,&H8F070504,0,0,0,0,100,100,1.6,0,1,1,1,7,77,77,53,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:07.99,Label,,0,0,0,,01 JUL 2019   /   ORBITAL B
+Dialogue: 0,0:00:00.00,0:00:07.99,Lead,,0,0,0,,{\fad(220,240)}OSIRIS-REx maps Bennu
+Dialogue: 0,0:00:00.00,0:00:07.99,Note,,0,0,0,,{\fad(220,240)}Reconstructed scan  ·  Slow motion  ·  Laser path illustrated
+Dialogue: 0,0:00:08.00,0:00:11.99,Label,,0,0,0,,OSIRIS-REx LASER ALTIMETER
+Dialogue: 0,0:00:08.00,0:00:11.99,Lead,,0,0,0,,{\fad(170,180)}10,000 pulses per second
+Dialogue: 0,0:00:08.00,0:00:11.99,Note,,0,0,0,,{\fad(170,180)}A moving mirror steers the beam.
+Dialogue: 0,0:00:12.00,0:00:20.99,Label,,0,0,0,,SCAN 04000   /   TIME LAPSE
+Dialogue: 0,0:00:12.00,0:00:16.50,Lead,,0,0,0,,{\fad(170,180)}The instrument times each echo
+Dialogue: 0,0:00:12.00,0:00:16.50,Note,,0,0,0,,{\fad(170,180)}About 4.7 microseconds out and back at 700 metres.
+Dialogue: 0,0:00:16.50,0:00:20.99,Lead,,0,0,0,,{\fad(170,180)}Each echo locates a point in 3D
+Dialogue: 0,0:00:16.50,0:00:20.99,Note,,0,0,0,,{\fad(170,180)}Cyan marks the measured surface.
+Dialogue: 0,0:00:21.00,0:00:24.00,Label,,0,0,0,,OLA v21   /   NASA · UNIVERSITY OF ARIZONA · CSA · YORK UNIVERSITY · MDA
+Dialogue: 0,0:00:21.00,0:00:24.00,Lead,,0,0,0,,{\fad(170,0)}3.13 million echoes
+Dialogue: 0,0:00:21.00,0:00:24.00,Note,,0,0,0,,{\fad(170,0)}One in nine shown  ·  Color indicates radial height

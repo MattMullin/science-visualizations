@@ -1,0 +1,65 @@
+# Bennu · OSIRIS-REx laser altimetry
+
+[Explore Bennu](https://mattmullin.space/bennu) · [Radial elevation](https://mattmullin.space/bennu?elevation) · [Replay a scan](https://mattmullin.space/bennu-viewer/flight/index.html)
+
+[![A laser point cloud and radial elevation on Bennu](site/cover.jpg)](https://mattmullin.space/bennu)
+
+A WebGL 2 viewer by Matt Mullin for Daily Science Visualizations. Drag to orbit, pinch or scroll to zoom, and use two fingers or right-drag to pan. Switch the light to see how boulders cast shadows. Choose **Elevation** and tap a rock to measure its height. **Places** includes a higher-resolution Nightingale tile and a spacecraft replay.
+
+## Run the app
+
+The ready-to-serve app lives in [site](site). From this directory, run the command below and open [the local viewer](http://127.0.0.1:8731/). No build or API key is needed.
+
+```sh
+python -m http.server 8731 --bind 127.0.0.1 --directory site
+```
+
+Use [the map](http://127.0.0.1:8731/?elevation) or [the flight scene](http://127.0.0.1:8731/flight/). Press H to hide controls, F for fullscreen and R to reset the globe. The globe also accepts E for elevation, L for the light direction and Space for a flyby.
+
+## Work with mission data
+
+- **Global terrain** comes from the [NASA SVS OLA v21 Poisson surface](https://science.nasa.gov/svs/asteroid-bennu-3d-models/). The original model has 17,866,836 triangles. [mesh.mjs](mesh.mjs) checks the source hash, transform, orientation and dimensions, converts kilometres to metres and builds two simplified meshes with meshoptimizer. [surface.py](surface.py) derives a field of surface normals from the full model. The browser simulates lighting. [Geometry and processing record](site/manifest.json).
+- **Radial elevation** is the distance to the model origin minus 244.605 m, the radius of a sphere with this model’s volume. The reference highlights the equatorial ridge. It is independent of gravity. A tap samples simplified triangles and the displayed precision is not a statement of accuracy. Coordinates use +Z north and east longitude from +X toward +Y.
+- **Nightingale** uses a separate [NASA PDS regional terrain tile](https://arcnav.psi.edu/urn%3Anasa%3Apds%3Aorex.altimetry%3Adata_derived_altimetry_lidar_tileset_models). The source grid spacing is 5 cm. The close-up has its own color range, the same height reference and a rectangular data boundary. The regional view does not identify an exact touchdown point.
+- **Individual returns** are available from [NASA PDS Orbital B calibrated L2A v21](https://sbnarchive.psi.edu/pds4/orex/orex.ola_v5_0/data_calibrated_l2a_v21/orbit_b/). Start with [the label for scan 04000](https://sbnarchive.psi.edu/pds4/orex/orex.ola_v5_0/data_calibrated_l2a_v21/orbit_b/20190701_ola_scil2Aid04000_v002.xml) and [flight.py](flight.py). The replay samples every ninth accepted return plus the last, giving 348,226 points. The virtual camera and visible laser illustrate the observation. Vehicle positions and pointing combine data from the table and [NAIF](https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/). The [NASA spacecraft model](https://science.nasa.gov/resource/osiris-rex-3d-model/) is adapted for the mapping configuration. [Flight sources and checks](site/flight/sources.json).
+- **Survey movie** uses a separate reconstruction. The 892 scans span July 1 through August 5, 2019. Fourteen short windows per scan yield 1,124,227 accepted samples. The lasting cloud is a subset of 1.8 million vertices of the published model. Estimated scan footprints and repeat visits determine when points appear. The timeline varies in speed and omits individual occlusions. The closing shot blends two [PolyCam maps](https://science.nasa.gov/svs/asteroid-bennu-3d-models/) on the OLA shape. See [Seabrook et al.](https://doi.org/10.3847/PSJ/aca011) for the mission processing.
+
+## Rebuild or test
+
+For the optional build tools, use Node 20+, Python 3.9–3.11, curl, and an installed Chrome. Run commands from this directory. The Python rebuild downloads large mission products and needs several GB of memory. The original downloads and finished movies are excluded from Git.
+
+```sh
+npm ci
+node check-all.mjs
+```
+
+The checks use a temporary loopback server, exercise desktop and emulated phone controls, regenerate offline HTML and check the spacecraft replay. To regenerate the underlying assets instead, install the Python requirements in a virtual environment, then run in order.
+
+```sh
+python -m pip install -r requirements.txt
+node mesh.mjs
+python surface.py
+python tile.py
+node tile.mjs
+python elevation.py
+python flight.py
+npm run offline
+```
+
+For the optional 41-second film, first complete the rebuild above. The survey sampler downloads byte ranges from 892 tables. Run the following on a machine with hardware WebGL and plenty of free storage.
+
+```sh
+python survey-get.py
+python survey-ck.py
+python survey-prepare.py
+python survey-ocams.py
+python survey-registration.py
+node survey-capture.mjs --4k
+python survey-check.py --4k
+```
+
+Drop the 4K flag from both commands for 1080p. The capture and desktop checks use Playwright. The lighting, enlarged dots, false colors and time compression are illustrative.
+
+## Credits
+
+NASA / University of Arizona / CSA / York University / MDA. NASA SVS model by Kel Elkins. NASA VTAD, NASA PDS Small Bodies Node and NASA/JPL NAIF. PolyCam imagery from the OSIRIS-REx team. The repository [license](../../LICENSE) covers our code. Mission products and third-party components retain their respective terms and attribution. [Three.js](site/vendor/three-LICENSE.txt) · [meshoptimizer](site/vendor/meshopt-license.md).

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090c">
+<title>Bennu · OSIRIS-REx Laser Altimeter</title>
+<meta name="description" content="Orbit asteroid Bennu, measure its terrain and replay an OSIRIS-REx laser scan using NASA mission data.">
+<link rel="canonical" href="https://mattmullin.space/bennu">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Explore Bennu in 3D · Matt Mullin">
+<meta property="og:description" content="See how OSIRIS-REx mapped an asteroid with lasers. Explore the ridges and boulders, measure elevations and replay a scan.">
+<meta property="og:url" content="https://mattmullin.space/bennu">
+<meta property="og:image" content="https://mattmullin.space/bennu-viewer/cover.jpg">
+<meta property="og:image:alt" content="A cyan point cloud meeting the elevation colors on Bennu’s equatorial ridge">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas aria-label="Interactive 3D model of Bennu. Drag to orbit, shift-drag to pan, scroll to zoom." tabindex="0"></canvas>
+<div role="status" id="loading">Loading Bennu…</div>
+<header class="ui"><div class="mission">OSIRIS-REx <i></i> OLA</div><h1>Bennu</h1></header>
+<div class="ui top">
+<button id="elevation" title="Toggle radial elevation (E)" aria-pressed="false"><svg><path d="M2 18 8 8l3 5 5-9 6 14Z M12.5 10.3l3 1.2 2.3-3.3"/></svg>Elevation</button>
+<button id="info" title="About the map and controls (I)" aria-label="About the map"><svg><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
+<button id="clean" title="Hide controls (H)" aria-label="Hide controls"><svg><path d="m3 3 18 18M9 5.6C14 4 19 7 22 12l-2.5 3.2M6 7C4 8 3 10 2 12c4 6 9 8 15 5M10 10a3 3 0 0 0 4 4"/></svg></button>
+<button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div>
+<div class="ui zoom">
+<button id="plus" aria-label="Zoom in" title="Zoom in (+)"><svg><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="minus" aria-label="Zoom out" title="Zoom out (−)"><svg><path d="M5 12h14"/></svg></button>
+</div>
+<div id="scale" class="ui" title="Projected distance in the image plane"><span></span><div></div></div>
+<nav class="ui" aria-label="View controls">
+<button id="play" title="Play or pause flyby (Space)"><svg><path id="playPath" d="M6 4 20 12 6 20Z" fill="currentColor"/></svg><span>Flyby</span></button>
+<button id="places" aria-expanded="false" aria-controls="menu" title="Jump to a surface feature"><svg><path d="M12 22C10 19 4.5 14 4.5 9a7.5 7.5 0 0 1 15 0c0 5-5.5 10-7.5 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>Places</button>
+<button id="light" title="Change sun direction (L)"><svg><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span>Sun left</span></button>
+<button id="reset" aria-label="Reset view" title="Reset view (R)"><svg><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+<div id="menu" hidden>
+<button data-view="1">Benben Saxum <small>45.86° S · 127.59° E</small></button>
+<button data-view="2">Amihan Saxum <small>17.96° S · 256.51° E</small></button>
+<button data-view="3">Nightingale region <small>≈ 56° N · 43° E</small></button>
+<button id="local">Nightingale close-up <small>PDS terrain tile</small></button>
+<button data-view="0">Whole asteroid</button>
+<a class="replay" href="flight/index.html">OSIRIS-REx <small>Replay a scan →</small></a>
+</div>
+</nav>
+<section id="legend" class="ui" hidden aria-label="Elevation scale">
+<div class="legendTitle"><span id="heightLabel"></span><span id="datum">R₀ 244.6 m</span></div>
+<div id="spectrum"></div><div id="ticks"></div>
+<div id="reading" aria-live="polite"></div>
+</section>
+<div id="pin" class="ui" hidden></div>
+<div class="ui hint">Drag to orbit · Scroll to zoom</div>
+<div class="ui" id="caption" hidden></div>
+<div class="ui" id="tileCaption" hidden>Nightingale region<small>Local terrain · OLA v21</small>
+<button id="back">← Global view</button></div>
+<dialog aria-labelledby="heading">
+<button id="close" aria-label="Close"><svg><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<div class="mission">101955 Bennu</div>
+<h2 id="heading">A surface mapped by laser</h2>
+<p>The Canadian-built OSIRIS-REx Laser Altimeter (OLA) swept a laser across Bennu with a moving mirror. A detector timed the returning light. A pulse that took 6.7 microseconds to travel out and back hit rock about a kilometre away.</p>
+<p>From farther out, OLA fired 100 powerful pulses per second. Up close, it could fire 10,000 lower-energy pulses per second. The team combined those ranges with the spacecraft’s position and pointing to reconstruct the surface. <a href="https://www.asc-csa.gc.ca/eng/satellites/osiris-rex/news-2019.asp" target="_blank" rel="noopener">How OLA scanned Bennu ↗</a></p>
+<p><a href="flight/index.html">Ride along with OSIRIS-REx →</a> Watch one scan from July 1, 2019. Switch to Returns to see the points build up.</p>
+<h3>Reading the elevation map</h3>
+<p>Press E or select Elevation, then tap the surface. Zero is a sphere with the same volume as the global model, with a radius of 244.6 m. Positive heights sit farther from the center. This measures radial height, independent of gravity.</p>
+<p>Colors show height and shading shows slope. Nightingale uses a narrower color scale with the same zero point. Readings come from the simplified display mesh, so treat them as approximate.</p>
+<p>This is a simplified version of <a href="https://science.nasa.gov/svs/asteroid-bennu-3d-models/" target="_blank" rel="noopener">NASA’s OLA v21 model</a>. On the global view, slopes from the full mesh guide the shading. Switch the Sun to see which ridges cast shadows. The sunlight is simulated.</p>
+<p>Nightingale is centered near 56° N, 43° E. The close-up uses a separate <a href="https://arcnav.psi.edu/urn%3Anasa%3Apds%3Aorex.altimetry%3Adata_derived_altimetry_lidar_tileset_models" target="_blank" rel="noopener">PDS terrain tile</a> simplified from a 5 cm grid. Its straight edges mark the data boundary. Neither view pinpoints touchdown. The scale measures projected distances across the screen.</p>
+<h3>Explore</h3>
+<p>Drag to orbit. Use two fingers to pinch and pan, or scroll to zoom and right-drag to pan. Double-tap a rock to bring it closer. Tap once in clean view to restore controls.</p>
+<p>Arrow keys orbit. Shift + arrows pan. Use H to hide controls, F for fullscreen and R to reset.</p>
+<h3>Build your own</h3>
+<p><a href="https://github.com/MattMullin/science-visualizations/tree/main/engines/bennu" target="_blank" rel="noopener">Source code on GitHub ↗</a> · <a href="https://sbnarchive.psi.edu/pds4/orex/orex.ola_v5_0/data_calibrated_l2a_v21/orbit_b/" target="_blank" rel="noopener">NASA PDS laser data ↗</a></p>
+<footer>Daily Science Visualizations · Matt Mullin<br>NASA / University of Arizona / CSA / York University / MDA<br>NASA SVS · Kel Elkins &nbsp; <a href="manifest.json" target="_blank">Data &amp; methods ↗</a></footer>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

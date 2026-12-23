@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OSIRIS-REx • Mapping Bennu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040609;color:#f7f6f3;font:14px/1.5 system-ui,sans-serif;overflow:hidden;--edge:clamp(20px,3.2vw,64px);--a:#81ebdf}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,aside,#message,#actions{position:fixed;left:var(--edge);right:var(--edge);text-shadow:0 2px 8px #000,0 0 4px #000}
+header{top:max(28px,4vh);pointer-events:none}
+small,#readout,#time{font:12px/1.55 Consolas,monospace;letter-spacing:.04em;color:#d7dce1}
+small{letter-spacing:.12em;color:var(--a);font-size:11px}
+h1{font-size:clamp(22px,2.15vw,35px);font-weight:510;letter-spacing:-.04em;margin:0}
+#actions{top:max(28px,4vh);left:auto;display:flex;gap:6px}
+aside{bottom:calc(108px + 3.5vh);pointer-events:none}
+#phase{font-weight:500;font-size:17px;margin-bottom:4px}
+#readout{color:#f1f5f6}
+footer{bottom:max(20px,3.5vh);display:grid;gap:8px}
+#row,#views{display:flex;align-items:center;gap:5px}
+#time{margin-left:auto}
+input{width:100%;cursor:pointer;margin:0;accent-color:var(--a);height:16px}
+button,select{color:#e8ebee;background:#0d1116de;border:1px solid #ffffff25;border-radius:24px;height:42px;min-width:42px;padding:0 16px;font:500 13px system-ui;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:#81ebdf72;background:#112c2ded;color:#acfff6}
+#play{min-width:82px;margin-right:6px;background:#e6f6f4;color:#101719}
+#about,#hide,#full,#close{padding:0;font-size:18px}
+#message{top:48%;text-align:center;color:var(--a)}
+dialog{color:white;background:#10151a;border:1px solid #ffffff26;border-radius:18px;padding:26px;width:min(450px,93vw);max-height:86dvh}
+dialog::backdrop{background:#000a}h2{font-weight:540;margin-top:6px}p{color:#cbd1d5}a{color:var(--a)}#close{float:right}
+[hidden],.clean .ui{display:none!important}
+@media(max-width:760px){
+ header,#actions{top:20px}#actions{gap:3px}#actions button{min-width:36px;height:36px}
+ #views{flex-wrap:wrap}#row{flex-wrap:wrap;gap:6px}#views{order:3;width:100%}
+ button{font-size:12px;padding:0 11px;height:38px}#views button{flex:1;padding:0 6px}
+ #time{font-size:11px}aside{bottom:166px}#readout{font-size:11px}small{letter-spacing:.05em;font-size:10px}
+ #rays{order:2;margin-left:auto}#time{margin-left:0}#play{margin:0;min-width:64px}
+}
+@media(max-height:480px){header,#actions{top:12px}aside{bottom:86px}footer{bottom:10px;gap:2px}#row{flex-wrap:nowrap}#views{width:auto;order:0}#time{display:none}#readout{font-size:10px}#phase{font-size:13px}}
+#actual{padding:0;font:15px Consolas,monospace}
+@media(max-width:360px){#actions{gap:2px}#actions button{min-width:30px}#views{gap:3px}#views button{font-size:11px;min-width:34px;padding:0 4px}#time{font-size:10px}#rays{padding:0 8px}}
+</style></head>
+<body>
+<canvas aria-label="Reconstruction of an OSIRIS-REx laser scan at Bennu"></canvas>
+<div id="message">Loading the Orbital B scan…</div>
+<header class="ui"><small>ORBITAL B &nbsp; / &nbsp; 01 JUL 2019</small><h1>OSIRIS-REx</h1></header>
+<div id="actions" class="ui"><button id="actual" title="Replay at the recorded rate" aria-label="Real-time replay" aria-pressed="false">1×</button><button id="about" aria-label="About this scan" title="About this scan">ⓘ</button><button id="hide" title="Hide controls (H)" aria-label="Hide controls">◌</button><button id="full" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button></div>
+<aside class="ui"><div id="phase"></div><div id="readout"></div></aside>
+<footer class="ui"><input type="range" min="0" max="24000" value="0" step="1" id="scrub" aria-label="Replay position">
+<div id="row"><button id="play">Pause</button>
+<div id="views"><button data-mode="film">Film</button><button data-mode="ship">Spacecraft</button><button data-mode="deck">OLA</button><button data-mode="ground">Surface</button><button data-mode="cloud">Returns</button></div>
+<button id="rays" aria-pressed="true">Laser overlay</button><span id="time"></span></div></footer>
+<dialog><button id="close" aria-label="Close">×</button><small>OLA &nbsp; / &nbsp; SCAN 04000</small><h2>One pass over Bennu</h2><p><a href="../index.html">← Explore the asteroid</a></p>
+<p>On July 1, 2019, the Canadian laser altimeter on OSIRIS-REx scanned across Bennu for about 331 seconds. The mirror swept back and forth while the asteroid rotated beneath the spacecraft.</p>
+<p>The film slows the opening sweeps, then compresses the rest of the scan. The cyan light is an illustration. In space you would not see a glowing line. The line connects the scanner to a measured return. The moving fan traces recent shots.</p>
+<p>Returns shows one in nine accepted measurements in time order. Cooler dots lie closer to Bennu’s center. The solar panels, spacecraft attitude and Sun direction follow NASA flight geometry. The spacecraft exterior is an adapted visualization model with the extended sample arm removed.</p>
+<p>Choose 1× to play at the recorded rate, starting at the current observation time. Choose OLA for the instrument deck. Select Film to restart the 24-second edit.</p><p>Drag to reframe a selected view. Pinch or scroll to zoom. Tap Film for the directed replay. H hides controls and a tap brings them back.</p>
+<p><a href="https://science.nasa.gov/resource/osiris-rex-3d-model/" target="_blank" rel="noopener">NASA VTAD spacecraft</a> · <a href="https://science.nasa.gov/svs/asteroid-bennu-3d-models/" target="_blank" rel="noopener">NASA SVS Bennu</a> · <a href="https://sbnarchive.psi.edu/pds4/orex/orex.ola_v5_0/data_calibrated_l2a_v21/orbit_b/20190701_ola_scil2Aid04000_v002.xml" target="_blank" rel="noopener">PDS observation</a> · <a href="https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/" target="_blank" rel="noopener">NAIF kernels</a></p>
+<p>NASA / University of Arizona / CSA / York University / MDA<br>Daily Science Visualizations · Matt Mullin</p></dialog>
+<script type="module" src="scene.js"></script></body></html>

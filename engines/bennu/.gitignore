@@ -1,0 +1,11 @@
+/source/
+/review/
+/*.mp4
+/*.jpg
+/*.html
+!flight.html
+/Bennu-elevation.png
+*.tmp
+.venv/
+node_modules/
+__pycache__/

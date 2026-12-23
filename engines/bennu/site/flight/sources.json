@@ -1,0 +1,50 @@
+{
+  "data": "https://sbnarchive.psi.edu/pds4/orex/orex.ola_v5_0/data_calibrated_l2a_v21/orbit_b/20190701_ola_scil2Aid04000_v002.dat",
+  "label": "https://sbnarchive.psi.edu/pds4/orex/orex.ola_v5_0/data_calibrated_l2a_v21/orbit_b/20190701_ola_scil2Aid04000_v002.xml",
+  "sha256": "81d8e21d6b71d9c1c30be4941447937672bb1df6b35be249d3f81a6d5ab9262e",
+  "model": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/o/Osiris_Rex.glb",
+  "modelSource": "https://science.nasa.gov/resource/osiris-rex-3d-model/",
+  "modelSHA256": "8d9c3f8122386d978aeed096c6dbdd5ddce8e7f6c80107ce88be19db1f4f61db",
+  "scan": 4000,
+  "utc": "2019-07-01T21:09:12.602307Z",
+  "utcLast": "2019-182T21:14:43.559990",
+  "records": 3351360,
+  "accepted": 3134020,
+  "samples": 348226,
+  "status": [
+    0,
+    6,
+    100,
+    106
+  ],
+  "duration": 330.95768332481384,
+  "start": 0.24702847003936768,
+  "end": 330.95768332481384,
+  "aperture": [
+    0.08324347371280975,
+    -1.0001940809215373,
+    1.1300373230708949
+  ],
+  "boundsM": [
+    677.87696548,
+    739.3991343477
+  ],
+  "quantization": "1 cm for sample XYZ and recorded range. One in nine accepted returns, and last accepted shot. Display normals from 14 nearest retained points by PCA. ET relative to first record. Coordinates in IAU_BENNU.",
+  "pointing": "PDS L2A v21 adjusted spacecraft trajectory. SPICE CK bus and solar panel orientations interpolated between 5000-record samples. Geometric sunlight based on Bennu reference ephemeris. OLA steering center -64401 defines illustrated ray origin.",
+  "sourceNotes": "Record UTC and Observation_Area agree on July 1. The XML identification title includes a conflicting February date. The sequence uses the UTC and ET in the records. Invalid and scan-edge flags are excluded per SIS 7.0.",
+  "assumptions": "Adapted NASA VTAD model rescaled to 6.2 m open span. Extended sampling arm removed for survey, stow hardware simplified. Virtual camera, lighting response and colored laser paths are illustrations. Visible persistence, time compression, slow motion and enlarged sample dots aid reading.",
+  "rangeResidual95M": 0.00017591212409797657,
+  "kernels": [
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/lsk/naif0012.tls",
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/fk/orx_v15.tf",
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/ik/orx_ola_v01.ti",
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/pck/bennu_v17.tpc",
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/sclk/ORX_SCLKSCET.00120.tsc",
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/ck/orx_sc_red_190701_v02.bc",
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/spk/bennu_refdrmc_v1.bsp",
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/spk/de424.bsp",
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/spk/orx_struct_v04.bsp",
+    "https://naif.jpl.nasa.gov/pub/naif/ORX/kernels/ck/orx_sa_red_190701_v02.bc"
+  ],
+  "credits": "NASA / University of Arizona / CSA / York University / MDA \u00b7 NASA VTAD spacecraft \u00b7 NASA SVS global shape by Kel Elkins \u00b7 NASA NAIF \u00b7 PDS Small Bodies Node"
+}
