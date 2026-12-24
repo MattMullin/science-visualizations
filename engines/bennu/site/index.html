@@ -36,6 +36,7 @@
 </div>
 <div id="scale" class="ui" title="Projected distance in the image plane"><span></span><div></div></div>
 <nav class="ui" aria-label="View controls">
+<button id="compare" hidden title="Compare NASA photographs"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 2v20M5 12h3m8 0h3"/></svg>Before / after</button>
 <button id="play" title="Play or pause flyby (Space)"><svg><path id="playPath" d="M6 4 20 12 6 20Z" fill="currentColor"/></svg><span>Flyby</span></button>
 <button id="places" aria-expanded="false" aria-controls="menu" title="Jump to a surface feature"><svg><path d="M12 22C10 19 4.5 14 4.5 9a7.5 7.5 0 0 1 15 0c0 5-5.5 10-7.5 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>Places</button>
 <button id="light" title="Change sun direction (L)"><svg><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span>Sun left</span></button>
@@ -45,6 +46,9 @@
 <button data-view="2">Amihan Saxum <small>17.96° S · 256.51° E</small></button>
 <button data-view="3">Sample site <small>55.9° N · 41.8° E</small></button>
 <button id="local">Nightingale close-up <small>OLA terrain</small></button>
+<button id="toCm">Sample site in 3D <small>1 cm + PolyCam</small></button>
+<button id="toPhotos">Before / after <small>NASA photos</small></button>
+<button id="toSam">Touchdown <small>SamCam</small></button>
 <button data-view="0">Whole asteroid</button>
 <a class="replay" href="flight/index.html">OSIRIS-REx <small>Replay a scan →</small></a>
 </div>
@@ -57,9 +61,13 @@
 <div id="pin" class="ui" hidden></div>
 <div class="ui hint">Drag to orbit · Scroll to zoom</div>
 <div class="ui" id="caption" hidden></div>
-<div class="ui" id="tileCaption" hidden>Nightingale<small>55.9° N · 41.8° E</small>
-<div class="tileActions"><button id="grid" aria-pressed="false">Load 5 cm grid</button>
-<button id="back">← Global view</button></div></div>
+<div class="ui" id="tileCaption" hidden>
+<div class="location"><button id="back" aria-label="Back to global view" title="Back to global view">←</button><div>Nightingale<small id="sourceName"></small></div></div>
+<div class="tileActions" aria-label="Nightingale terrain and imagery">
+<button id="grid" aria-pressed="false" title="Full OLA grid">5 cm</button>
+<button id="cm" aria-pressed="false" title="Zoom into the 1 cm combined terrain">1 cm</button>
+<button id="imagery" aria-pressed="false" title="Show PolyCam surface photography">PolyCam</button>
+</div></div>
 <dialog aria-labelledby="heading">
 <button id="close" aria-label="Close"><svg><path d="m5 5 14 14M5 19 19 5"/></svg></button>
 <div class="mission">101955 Bennu</div>
@@ -73,13 +81,41 @@
 <p>This is a simplified version of <a href="https://science.nasa.gov/svs/asteroid-bennu-3d-models/" target="_blank" rel="noopener">NASA’s OLA v21 model</a>. On the global view, slopes from the full mesh guide the shading. Switch the Sun to see which ridges cast shadows. The sunlight is simulated.</p>
 <h3>Where did OSIRIS-REx collect its sample?</h3>
 <p>The gold ring marks Nightingale at <a href="https://link.springer.com/article/10.1007/s11214-022-00887-2" target="_blank" rel="noopener">55.9° N, 41.8° E</a>. Those coordinates are rounded. The ring indicates the sampling area. Select its label to zoom in.</p>
-<p>The close-up uses a separate <a href="https://arcnav.psi.edu/urn%3Anasa%3Apds%3Aorex.altimetry%3Adata_derived_altimetry_lidar_tileset_models" target="_blank" rel="noopener">PDS terrain tile</a>. Its straight edges mark the data boundary. Choose <b>Load 5 cm grid</b> to see all two million triangles (5.7 MB). The grid spacing describes the terrain model. Laser footprints overlapped and varied with range. The bar at bottom right measures projected distance across the screen.</p>
+<p>Select <b>1 cm</b> to explore the <a href="https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_tag_digital_terrain_models/tag_products/TAG_SPOv54/" target="_blank" rel="noopener">10 m sampling area model</a>. It combines laser ranging and terrain inferred from photographs. The 1 cm spacing describes grid density. Individual pebbles can be visible in photographs without having any corresponding 3D relief.</p>
+<p><b>PolyCam</b> shows 33 <a href="https://www.nasa.gov/missions/nasas-osiris-rex-produces-nightingale-mosaic/" target="_blank" rel="noopener">March 3, 2020 reconnaissance images</a> fitted to the mesh. Registration is approximate. Look for shifts near boulders and small gaps where the underlying terrain shows through. Choose Relight for simulated sunlight.</p>
+<p>The wider close-up uses a separate <a href="https://arcnav.psi.edu/urn%3Anasa%3Apds%3Aorex.altimetry%3Adata_derived_altimetry_lidar_tileset_models" target="_blank" rel="noopener">PDS terrain tile</a>. Its straight edges mark the data boundary. Choose <b>5 cm</b> to see all two million triangles (5.7 MB). The grid spacing describes the terrain model. Laser footprints overlapped and varied with range. The bar at bottom right measures projected distance across the screen.</p>
 <h3>Explore</h3>
 <p>Drag to orbit. Use two fingers to pinch and pan, or scroll to zoom and right-drag to pan. Double-tap a rock to bring it closer. Tap once in clean view to restore controls.</p>
 <p>Arrow keys orbit. Shift + arrows pan. Use H to hide controls, F for fullscreen and R to reset.</p>
 <h3>Build your own</h3>
 <p><a href="https://github.com/MattMullin/science-visualizations/tree/main/engines/bennu" target="_blank" rel="noopener">Source code on GitHub ↗</a> · <a href="https://sbnarchive.psi.edu/pds4/orex/orex.ola_v5_0/data_calibrated_l2a_v21/orbit_b/" target="_blank" rel="noopener">NASA PDS laser data ↗</a></p>
 <footer>Daily Science Visualizations · Matt Mullin<br>NASA / University of Arizona / CSA / York University / MDA<br>NASA SVS · Kel Elkins &nbsp; <a href="manifest.json" target="_blank">Data &amp; methods ↗</a></footer>
+</dialog>
+<dialog id="archive" aria-labelledby="archiveTitle">
+<div class="archiveBar">
+<div><div class="mission">BENNU <i></i> NIGHTINGALE</div><h2 id="archiveTitle">Sample collection</h2></div>
+<button id="return3D" aria-label="Close and return to 3D">✕</button></div>
+<div class="switches">
+<button id="compareMode" aria-pressed="true">Before / after</button>
+<button id="contactMode" aria-pressed="false">Touchdown</button></div>
+<section id="comparison">
+<div id="pair" role="slider" aria-label="Portion of the before photograph visible" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+<img id="afterPhoto" alt="PolyCam after collection" draggable="false" width="815" height="497">
+<img id="beforePhoto" alt="PolyCam before collection" draggable="false" width="815" height="497">
+<div id="divide"><span>‹  ›</span></div></div>
+<div class="dates">
+<button id="allBefore">Before <small>7 Mar 2019</small></button>
+<button id="split" title="Reset slider">↔ Drag</button>
+<button id="allAfter">After <small>7 Apr 2021</small></button>
+</div>
+<p>Look just above center for the dark patch left by sampling. The viewing angle and lighting differ slightly.</p>
+<a href="https://www.nasa.gov/solar-system/nasas-osiris-rex-leaves-its-mark-on-asteroid-bennu/" target="_blank" rel="noopener">PolyCam · NASA / Goddard / University of Arizona ↗</a>
+</section>
+<section id="contact" hidden>
+<video id="samcam" controls muted loop playsinline preload="none" aria-label="SamCam recording of contact with Bennu"></video>
+<p>On October 20, 2020, the sampling head touched Bennu. A burst of nitrogen stirred up rock and dust.</p>
+<a href="https://svs.gsfc.nasa.gov/13745/" target="_blank" rel="noopener">SamCam · NASA / Goddard / University of Arizona ↗</a>
+</section>
 </dialog>
 <script type="module" src="app.js"></script>
 </body>

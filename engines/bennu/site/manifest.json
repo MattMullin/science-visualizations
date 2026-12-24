@@ -209,5 +209,94 @@
     "east": 41.8,
     "location": "Rounded coordinates from section 6, projected radially onto each display mesh.",
     "source": "https://link.springer.com/article/10.1007/s11214-022-00887-2"
+  },
+  "nightingale": {
+    "archive": [
+      {
+        "file": "hr.fits",
+        "url": "https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_tag_digital_terrain_models/tag_products/TAG_SPOv54/l_00010mm_spo_dtm_5595n04217_v054.fits",
+        "sha256": "cc59fa979002b92aea00875c1653e415a39ee28e9ed88bc74b25939c36cc33e1"
+      },
+      {
+        "file": "before.png",
+        "url": "https://www.nasa.gov/wp-content/uploads/2021/04/fwt_pubrelease_before_v2.png",
+        "sha256": "3c3233389e9887ba119f80a9f883147eed1c6f1d6f222a32e60a37483bde30e0"
+      },
+      {
+        "file": "after.png",
+        "url": "https://www.nasa.gov/wp-content/uploads/2021/04/nightingale-after.png",
+        "sha256": "0b854f4934f1c5cf857e9d85b3fbb3a3785ae4c9c5b079b172e646ee9fbeee54"
+      },
+      {
+        "file": "sam.mp4",
+        "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a013700/a013745/13745_TAG.mp4",
+        "sha256": "2ae987ec1b28943e4b8761335be4ca7a300745ec8432a0c4da998ad30c04a3ce"
+      }
+    ],
+    "reconC": "https://sbnarchive.psi.edu/pds4/orex/orex.ocams/data_calibrated/recon_c/",
+    "frames": [
+      "20200303T205739S411_pol_iofL2pan.fits",
+      "20200303T205743S164_pol_iofL2pan.fits",
+      "20200303T205746S921_pol_iofL2pan.fits",
+      "20200303T205750S675_pol_iofL2pan.fits",
+      "20200303T210016S056_pol_iofL2pan.fits",
+      "20200303T210019S645_pol_iofL2pan.fits",
+      "20200303T210023S674_pol_iofL2pan.fits",
+      "20200303T210027S433_pol_iofL2pan.fits",
+      "20200303T210031S193_pol_iofL2pan.fits",
+      "20200303T210034S952_pol_iofL2pan.fits",
+      "20200303T210343S772_pol_iofL2pan.fits",
+      "20200303T210347S877_pol_iofL2pan.fits",
+      "20200303T210351S977_pol_iofL2pan.fits",
+      "20200303T210356S080_pol_iofL2pan.fits",
+      "20200303T210400S182_pol_iofL2pan.fits",
+      "20200303T210404S287_pol_iofL2pan.fits",
+      "20200303T210636S288_pol_iofL2pan.fits",
+      "20200303T210640S377_pol_iofL2pan.fits",
+      "20200303T210644S436_pol_iofL2pan.fits",
+      "20200303T210648S497_pol_iofL2pan.fits",
+      "20200303T210652S557_pol_iofL2pan.fits",
+      "20200303T211006S239_pol_iofL2pan.fits",
+      "20200303T211010S066_pol_iofL2pan.fits",
+      "20200303T211013S895_pol_iofL2pan.fits",
+      "20200303T211017S723_pol_iofL2pan.fits",
+      "20200303T211021S552_pol_iofL2pan.fits",
+      "20200303T211025S382_pol_iofL2pan.fits",
+      "20200303T211029S210_pol_iofL2pan.fits",
+      "20200303T211309S115_pol_iofL2pan.fits",
+      "20200303T211312S934_pol_iofL2pan.fits",
+      "20200303T211316S754_pol_iofL2pan.fits",
+      "20200303T211320S576_pol_iofL2pan.fits",
+      "20200303T211324S396_pol_iofL2pan.fits"
+    ],
+    "terrain": "SPO v54, 1001 × 1001 grid, nominal 1 cm. OLA and stereophotoclinometry. XYZ in metres relative to the OLA tile origin, quantized at 0.5 mm. Two triangles per cell.",
+    "imagery": "Pre-contact PolyCam I/F reprojected using fitted cameras from polycam-poses.json. Approximate alignment. Occlusion screening and edge-weighted overlap. Square-root display stretch. No synthesized surface details.",
+    "coverage": 0.9977504999166666,
+    "sourceDate": "2020-03-03",
+    "comparison": "Unmodified NASA PolyCam release PNGs from 2019-03-07 and 2021-04-07. Differences in lighting and viewpoint remain. No post-contact 3D survey.",
+    "touchdown": "Silent SamCam excerpt from SVS 13745, from 22.86 seconds, 5.5 seconds duration at release speed. Original square field within the NASA video.",
+    "credits": "NASA / Goddard / University of Arizona / CSA / York University / MDA / NASA PDS",
+    "assets": {
+      "after.png": {
+        "bytes": 333030,
+        "sha256": "0b854f4934f1c5cf857e9d85b3fbb3a3785ae4c9c5b079b172e646ee9fbeee54"
+      },
+      "before.png": {
+        "bytes": 324340,
+        "sha256": "3c3233389e9887ba119f80a9f883147eed1c6f1d6f222a32e60a37483bde30e0"
+      },
+      "centimetre.bin": {
+        "bytes": 3226670,
+        "sha256": "c2990414bdb7065566bce0242d295f6ff27533c1a04c4c1d2f5d5d6569a8a723"
+      },
+      "polycam.webp": {
+        "bytes": 3477214,
+        "sha256": "91a420a87ce8199bf9a5b0707d41574d8a43fd3d93da132fa31bc471481a51d2"
+      },
+      "touchdown.mp4": {
+        "bytes": 12183813,
+        "sha256": "bccde796ae5d9ae149e5960cd23d4cce8f8b0ad79065c7b857dbad8ddb8af0bf"
+      }
+    }
   }
 }

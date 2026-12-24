@@ -3,19 +3,34 @@ import * as T from './vendor/three.module.min.js'
 import {MeshoptDecoder as D} from './vendor/decode.js'
 
 async function geometry(name){
-  const res=await fetch('data/'+name+'.bin')
+  const micro=name==='centimetre'
+  const res=micro?await fetch('nightingale/centimetre.bin'):await fetch('data/'+name+'.bin')
   if(!res.ok)throw Error('Unable to load '+name)
   const buffer=await res.arrayBuffer()
   const [nv,ni,end,scale]=new Uint32Array(buffer,0,4)
-  const v=new Int16Array(nv*4), i=new Uint32Array(ni)
+  const v=new Int16Array(nv*4), i=new Uint32Array(micro?6000000:ni)
   await D.ready
   D.decodeVertexBuffer(new Uint8Array(v.buffer),nv,8,new Uint8Array(buffer,16,end))
-  D.decodeIndexBuffer(new Uint8Array(i.buffer),ni,4,new Uint8Array(buffer,16+end))
+  if(micro){
+    if(nv!==1002001||ni!==0||scale!==20)throw Error('Unexpected SPO grid dimensions')
+    for(let y=0,k=0;y<1000;y++)for(let j=y*1001;j<y*1001+1000;j++){
+      i[k++]=j;i[k++]=j+1001;i[k++]=j+1
+      i[k++]=j+1;i[k++]=j+1001;i[k++]=j+1002
+    }
+  }else D.decodeIndexBuffer(new Uint8Array(i.buffer),ni,4,new Uint8Array(buffer,16+end))
   const xyz=new Float32Array(nv*3)
   for(let k=0;k<nv;k++)for(let j=0;j<3;j++)xyz[k*3+j]=v[k*4+j]*(.01/scale)
   const g=new T.BufferGeometry()
   g.setIndex(new T.BufferAttribute(i,1))
   g.setAttribute('position',new T.BufferAttribute(xyz,3))
+  if(micro){
+    const uv=new Float32Array(nv*2)
+    for(let j=0;j<nv;j++){
+      uv[2*j]=((j%1001)*3+.5)/3001
+      uv[2*j+1]=(Math.floor(j/1001)*3+.5)/3001
+    }
+    g.setAttribute('uv',new T.BufferAttribute(uv,2))
+  }
   g.computeVertexNormals()
   g.computeBoundingSphere()
   return g
@@ -23,12 +38,14 @@ async function geometry(name){
 
 const vertexShader=`
 varying vec3 P,N;
+varying vec2 gridUV;
 void main(){
-  P=position; N=normal;
+  P=position; N=normal; gridUV=uv;
   gl_Position=projectionMatrix * modelViewMatrix * vec4(P,1.);
 }`
 const fragmentShader=`
-uniform sampler2D relief;
+uniform sampler2D relief,photoMap;
+uniform bool usePhoto;
 uniform highp sampler2DShadow depths;
 uniform vec3 sun,viewDir;
 uniform mat4 lightMatrix;
@@ -44,6 +61,7 @@ vec3 elevationColor(float height){
   return mix(ramp[j],ramp[j+1],v-float(j));
 }
 varying vec3 P,N;
+varying vec2 gridUV;
 
 float visibility(vec3 p,vec3 normal){
   vec3 a=(lightMatrix*vec4(p+normal*pixel*1.6,1.)).xyz*.5+.5;
@@ -80,6 +98,11 @@ void main(){
     float fill=max(0.,dot(n,normalize(viewDir-.44*sun)));
     float shade=(.60+.27*fill+.41*mu*light)*mix(.72,1.,cavity);
     display=elevationColor(height)*shade;
+  }
+  if(usePhoto && !elevation){
+    float value=texture2D(photoMap,gridUV).r;
+    // The photo carries its own illumination. Keep relief visible at gaps.
+    display=mix(display,vec3(value),smoothstep(.015,.06,value));
   }
   gl_FragColor=vec4(display,1.);
 }`
@@ -143,7 +166,7 @@ export async function createSurface(canvas,mobile){
   const sun=new T.Vector3(),dir=new T.Vector3(),lightMatrix=new T.Matrix4()
   const tileOrigin=new T.Vector3(...levels.origin)
   const uniforms={
-    elevation:{value:false},tileOrigin:{value:tileOrigin},referenceRadius:{value:levels.radius},
+    photoMap:{value:texture},usePhoto:{value:false},elevation:{value:false},tileOrigin:{value:tileOrigin},referenceRadius:{value:levels.radius},
     heightRange:{value:new T.Vector2(...levels.globalRange)},
     ramp:{value:levels.palette.map(hex=>new T.Color(hex).convertLinearToSRGB())},
     localTile:{value:false},extent:{value:600},sun:{value:sun},viewDir:{value:dir},relief:{value:texture},
@@ -155,9 +178,14 @@ export async function createSurface(canvas,mobile){
   const globe={geometry:geo,query:terrainQueries(geo,new T.Vector3())}
   let current=globe
   const tiles={},pending={}
-  async function loadTile(full=false){
-    const name=full?'full':mobile?'compact':'local'
-    if(!pending[name])pending[name]=geometry(name).then(g=>{
+  async function loadTile(full=false,micro=false){
+    const name=micro?'centimetre':full?'full':mobile?'compact':'local'
+    if(!pending[name])pending[name]=Promise.all([geometry(name),micro?new T.TextureLoader().loadAsync('nightingale/polycam.webp'):null]).then(([g,photo])=>{
+      if(photo){
+        photo.flipY=false
+        photo.anisotropy=Math.min(4,gl.capabilities.getMaxAnisotropy())
+        uniforms.photoMap.value=photo
+      }
       tiles[name]={geometry:g,query:terrainQueries(g,tileOrigin)}
     }).catch(err=>{delete pending[name];throw err})
     await pending[name]
@@ -169,13 +197,14 @@ export async function createSurface(canvas,mobile){
   }
   function draw(s,w,h,unit){
     uniforms.elevation.value=!!s.elevation
-    uniforms.heightRange.value.fromArray(s.tile?levels.tileRange:levels.globalRange)
-    const next=s.tile?tiles[s.full?'full':mobile?'compact':'local']:globe
+    uniforms.usePhoto.value=!!(s.micro&&s.photo)
+    uniforms.heightRange.value.fromArray(s.micro?[-26,-21]:s.tile?levels.tileRange:levels.globalRange)
+    const next=s.tile?tiles[s.micro?'centimetre':s.full?'full':mobile?'compact':'local']:globe
     if(current!==next){
       current=next
       rock.geometry=current.geometry
       uniforms.localTile.value=!!s.tile
-      const radius=s.tile?50:300
+      const radius=s.micro?12:s.tile?50:300
       uniforms.extent.value=2*radius
       uniforms.pixel.value=2*radius/size
       lamp.left=lamp.bottom=-radius;lamp.right=lamp.top=radius
@@ -198,7 +227,7 @@ export async function createSurface(canvas,mobile){
     cam.bottom=s.y-h*unit/2;cam.top=s.y+h*unit/2
     cam.updateProjectionMatrix()
     sun.copy(dir).multiplyScalar(.42).addScaledVector(east,s.side*.85).addScaledVector(north,.52).normalize()
-    if(last.distanceToSquared(sun)>1e-12){
+    if((!uniforms.usePhoto.value||s.elevation)&&last.distanceToSquared(sun)>1e-12){
       lamp.position.copy(sun).multiplyScalar(450)
       lamp.up.set(0,0,1);lamp.lookAt(0,0,0)
       scene.overrideMaterial=depthMat

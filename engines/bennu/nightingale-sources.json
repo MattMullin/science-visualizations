@@ -1,0 +1,27 @@
+[
+  {
+    "file": "hr.fits",
+    "url": "https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_tag_digital_terrain_models/tag_products/TAG_SPOv54/l_00010mm_spo_dtm_5595n04217_v054.fits",
+    "sha256": "cc59fa979002b92aea00875c1653e415a39ee28e9ed88bc74b25939c36cc33e1"
+  },
+  {
+    "file": "mid.fits",
+    "url": "https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_tag_digital_terrain_models/tag_products/TAG_SPOv54/l_00050mm_spo_dtm_5595n04217_v054.fits",
+    "sha256": "f34f44b06f697c023d21fa57eb55e65590283b4a71c5d819660ca46cf002ae16"
+  },
+  {
+    "file": "before.png",
+    "url": "https://www.nasa.gov/wp-content/uploads/2021/04/fwt_pubrelease_before_v2.png",
+    "sha256": "3c3233389e9887ba119f80a9f883147eed1c6f1d6f222a32e60a37483bde30e0"
+  },
+  {
+    "file": "after.png",
+    "url": "https://www.nasa.gov/wp-content/uploads/2021/04/nightingale-after.png",
+    "sha256": "0b854f4934f1c5cf857e9d85b3fbb3a3785ae4c9c5b079b172e646ee9fbeee54"
+  },
+  {
+    "file": "sam.mp4",
+    "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a013700/a013745/13745_TAG.mp4",
+    "sha256": "2ae987ec1b28943e4b8761335be4ca7a300745ec8432a0c4da998ad30c04a3ce"
+  }
+]
