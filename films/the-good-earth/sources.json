@@ -1,0 +1,724 @@
+{
+  "title": "The Good Earth | 1968–2026",
+  "credit": "NASA imagery and mission recordings. Independent edit by Matt Mullin. No NASA endorsement.",
+  "policy": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "scope": "Noncommercial editorial and informational use. NASA-origin mission views and official flight recordings only. No third-party score, logo treatment, sponsorship or endorsement rights. Reference materials are not redistributed or licensed by this project.",
+  "assets": [
+    {
+      "file": "xmas.mov",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/image/as8_genesis1a.mov",
+      "used": true,
+      "bytes": 42342623,
+      "sha256": "cf01d1d029e56bda4042fbe0c0e8d053e773f1d14bbe5fd4c575c4c59b937b62",
+      "id": "as8_genesis1a",
+      "title": "Christmas Eve broadcast, Apollo 8",
+      "credit": "NASA / GSFC NSSDCA",
+      "page": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo8_xmas.html",
+      "streams": [
+        "Duration: 00:03:07.79, start: 0.000000, bitrate: 1803 kb/s",
+        "Stream #0:0[0x1](eng): Audio: pcm_s16be (twos / 0x736F7774), 44100 Hz, stereo, s16, 1411 kb/s (default)",
+        "Stream #0:1[0x2](eng): Video: svq3 (SVQ3 / 0x33515653), yuvj420p(pc), 720x480, 391 kb/s, 14.98 fps, 14.98 tbr, 2997 tbn (default)"
+      ],
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "a6.mp4",
+      "url": "https://images-assets.nasa.gov/video/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201~orig.mp4",
+      "used": true,
+      "bytes": 2613622685,
+      "sha256": "71d4547db205a6dc4e345d029eda4e1a4a7c4ca20d21eced4c6af74858e2e9fc",
+      "id": "HD 049 Mercury_Gemini_Apollo_Resource Reel 1",
+      "title": "Mercury Gemini Apollo Resource Reel 1  SILENT",
+      "page": "https://images.nasa.gov/details/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201",
+      "credit": "NASA HQ / NASA",
+      "date": "2019-05-20",
+      "streams": [
+        "Duration: 01:00:03.63, start: 0.000000, bitrate: 5802 kb/s",
+        "Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720 [SAR 1:1 DAR 16:9], 5523 kb/s, 59.86 fps, 59.94 tbr, 60k tbn (default)",
+        "Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 253 kb/s (default)",
+        "Stream #0:2[0x3](eng): Data: none (tmcd / 0x64636D74) (default)"
+      ],
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "b31.mp4",
+      "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~orig.mp4",
+      "used": true,
+      "bytes": 5673641610,
+      "sha256": "85c02421165ba85092abfe342bb09e0af7980b49c8ea47469c1cd577e25abc68",
+      "id": "jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds",
+      "title": "Artemis II Flight Day 6 Highlights (Includes Lunar Flyby)",
+      "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-07",
+      "streams": [
+        "Duration: 00:41:52.11, start: 0.000000, bitrate: 18068 kb/s",
+        "Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080 [SAR 1:1 DAR 16:9], 17745 kb/s, 59.94 fps, 59.94 tbr, 60k tbn (default)",
+        "Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 317 kb/s (default)"
+      ],
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "c4.mp4",
+      "url": "https://images-assets.nasa.gov/video/jsc2026m000346/jsc2026m000346~orig.mp4",
+      "used": true,
+      "bytes": 5370205310,
+      "sha256": "6866e17367efba7cd3a080b108d35142302dde801e5a255b4ec1e9c30567145f",
+      "id": "jsc2026m000346",
+      "title": "Artemis II Orion Mission Evaluation Room During Lunar Flyby",
+      "page": "https://images.nasa.gov/details/jsc2026m000346",
+      "credit": "NASA JSC / NASA/Rad Sinyak",
+      "date": "2026-04-06",
+      "streams": [
+        "Duration: 00:06:37.40, start: 0.000000, bitrate: 108107 kb/s",
+        "Stream #0:0[0x1](eng): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 5952x2480, 108103 kb/s, 23.98 fps, 23.98 tbr, 24k tbn (default)"
+      ],
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "d21.mp4",
+      "url": "https://images-assets.nasa.gov/video/KSC-20260401-MH-AJN01-0001-Artemis_II_Isolated_Launch_Views-M19183/KSC-20260401-MH-AJN01-0001-Artemis_II_Isolated_Launch_Views-M19183~orig.mp4",
+      "used": true,
+      "bytes": 1361313639,
+      "sha256": "3f62a05c763b0687df6de100be1312eb624ebe3b53aa1303a7f68ee8c3264da9",
+      "id": "KSC-20260401-MH-AJN01-0001-Artemis_II_Isolated_Launch_Views-M19183",
+      "title": "Artemis II Live Launch Coverage - Isolated Launch Views",
+      "page": "https://images.nasa.gov/details/KSC-20260401-MH-AJN01-0001-Artemis_II_Isolated_Launch_Views-M19183",
+      "credit": "NASA KSC / NASA",
+      "date": "2026-04-01",
+      "streams": [
+        "Duration: 00:44:05.22, start: 0.000000, bitrate: 4117 kb/s",
+        "Stream #0:0[0x1](eng): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(progressive), 3840x2160 [SAR 1:1 DAR 16:9], 3918 kb/s, 60 fps, 60 tbr, 60k tbn (default)",
+        "Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 189 kb/s (default)"
+      ],
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "art002e009280b.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e009280b/art002e009280b~orig.jpg",
+      "used": true,
+      "bytes": 456929,
+      "sha256": "baa407f00962fa70cf5eeb35f7139a352a0f9d637ca529ed6f491aac93baa778",
+      "id": "art002e009280b",
+      "title": "Artemis Era Earthrise",
+      "page": "https://images.nasa.gov/details/art002e009280b",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 6,
+      "mode": "RGB",
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "art002e021219.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e021219/art002e021219~orig.jpg",
+      "used": true,
+      "bytes": 1802510,
+      "sha256": "b457cb602eaec31761aa74d9191a197a7c7c14102903b38b8efdb443eceebdbd",
+      "id": "art002e021219",
+      "title": "Earthset on the Far Side",
+      "page": "https://images.nasa.gov/details/art002e021219",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "as08-14-2383.jpg",
+      "url": "https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~orig.jpg",
+      "used": true,
+      "bytes": 494374,
+      "sha256": "4b1484e9bb55652e30a56c03c27141938885a09e4b3c0bcabb8841e1e94ed9d9",
+      "id": "as08-14-2383",
+      "title": "Apollo 8 Mission image, Earth over the horizon of the moon",
+      "page": "https://images.nasa.gov/details/as08-14-2383",
+      "credit": "NASA JSC / William Anders",
+      "date": "1968-12-24",
+      "pixels": [
+        3000,
+        3000
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "S68-56007.jpg",
+      "url": "https://images-assets.nasa.gov/image/S68-56007/S68-56007~orig.jpg",
+      "used": true,
+      "bytes": 1331114,
+      "sha256": "efcf09113ef371241de209114b02b9f78a3e9d900775381aa1276daa0ca4a3ba",
+      "id": "S68-56007",
+      "title": "Mission Control Center (MCC) - Apollo 8",
+      "page": "https://images.nasa.gov/details/S68-56007",
+      "credit": "NASA JSC / NASA",
+      "date": "1968-12-25",
+      "pixels": [
+        3991,
+        2596
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "art002e009273.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e009273/art002e009273~orig.jpg",
+      "used": true,
+      "bytes": 1254610,
+      "sha256": "345703c6e387240c2c88f8e8ae8177599bfcfa5b642a8753713588b55ff86294",
+      "id": "art002e009273",
+      "title": "Reflections of Earth with Victor Glover",
+      "page": "https://images.nasa.gov/details/art002e009273",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        3712,
+        5568
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "art002e012279.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e012279/art002e012279~orig.jpg",
+      "used": true,
+      "bytes": 1003688,
+      "sha256": "c4d5f41003fba286f2013ae1b0137a5e05e655c90f73cf050f07b8eba21b1640",
+      "id": "art002e012279",
+      "title": "A Room With a View",
+      "page": "https://images.nasa.gov/details/art002e012279",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        8256,
+        5504
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "art002e000192.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e000192/art002e000192~orig.jpg",
+      "used": true,
+      "bytes": 6174505,
+      "sha256": "64b9cd68cdc3b373f42ea6be8a94b8bea3f2485896efb44be4d11b183a2b9005",
+      "id": "art002e000192",
+      "title": "Earth From the Perspective of Artemis II",
+      "page": "https://images.nasa.gov/details/art002e000192",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-03",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "art002e014045.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e014045/art002e014045~orig.jpg",
+      "used": true,
+      "bytes": 826287,
+      "sha256": "69979ccce4f0fca0bdb684251a55952809b76cf2ef1ca8c177bae0ce5ceb6abd",
+      "id": "art002e014045",
+      "title": "Along the Lunar Terminator",
+      "page": "https://images.nasa.gov/details/art002e014045",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "art002e010782.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e010782/art002e010782~orig.jpg",
+      "used": true,
+      "bytes": 1670682,
+      "sha256": "a4dc7bcdefe47912e1fa0fc14fd31f79dde3d18cf65e19c867cfc9ff6c30cf4d",
+      "id": "art002e010782",
+      "title": "A Solar Eclipse Like No Other ",
+      "page": "https://images.nasa.gov/details/art002e010782",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-07",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "pao.mp3",
+      "url": "https://apollojournals.org/afj/ap08fj/audio/a08_0000000-pao.mp3",
+      "used": true,
+      "bytes": 11917687,
+      "sha256": "89c622a97d48a98d544ffabb295d4d2e9794896ec00669146ed8e4a36b253343",
+      "id": "a08_0000000-pao",
+      "title": "Apollo 8 launch PAO loop",
+      "credit": "NASA JSC, audio courtesy John Stoll via Apollo Flight Journal",
+      "page": "https://apollojournals.org/afj/ap08fj/01launch_ascent.html",
+      "streams": [
+        "Duration: 00:12:24.83, start: 0.025057, bitrate: 128 kb/s",
+        "Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 128 kb/s"
+      ],
+      "reuse": "NASA informational use with credit under linked policy"
+    },
+    {
+      "file": "tape.mp4",
+      "url": "https://www.honeysucklecreek.net/video/A8/A8_tx_4_l_Genesis_lg.mp4",
+      "used": false,
+      "bytes": 25108615,
+      "sha256": "ba14914de8d547ae7b51135667ffa7a4551896ded687598403ca66e8c5262550",
+      "id": "A8_tx_4_l_Genesis_lg",
+      "title": "TV transmission 4, recovered quadriplex transfer",
+      "credit": "NASA via Honeysuckle Creek / Colin Mackellar",
+      "page": "https://www.honeysucklecreek.net/msfn_missions/Apollo_8_mission/apollo8_video.html",
+      "streams": [
+        "Duration: 00:03:23.14, start: 0.000000, bitrate: 988 kb/s",
+        "Stream #0:0[0x1](eng): Audio: aac (LC) (mp4a / 0x6134706D), 32000 Hz, mono, fltp, 23 kb/s (default)",
+        "Stream #0:1[0x2](eng): Video: mpeg4 (Advanced Simple Profile) (mp4v / 0x7634706D), yuv420p(pc, smpte170m/unknown/smpte170m), 640x480 [SAR 1:1 DAR 4:3], 931 kb/s, 9.99 fps, 9.99 tbr, 2997 tbn (default)",
+        "Stream #0:2[0x3](eng): Data: none (rtp  / 0x20707472), 22 kb/s",
+        "Stream #0:3[0x4](eng): Data: none (rtp  / 0x20707472), 6 kb/s"
+      ],
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "svs.mp4",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004100/a004129/earthrise_2160p30.mp4",
+      "used": false,
+      "bytes": 96022969,
+      "sha256": "c1b6c7eff27ce3ae403cb9f3e65b32cf942af92c82e296db160767aeafa39c40",
+      "id": "SVS 4593 / 4129",
+      "title": "Earthrise in 4K, visualization component",
+      "credit": "NASA Scientific Visualization Studio",
+      "page": "https://science.nasa.gov/svs/earthrise-in-4k/",
+      "streams": [
+        "Duration: 00:02:53.50, start: 0.000000, bitrate: 4427 kb/s",
+        "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 3840x2160, 4424 kb/s, 30 fps, 30 tbr, 30 tbn (default)"
+      ],
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "afj.html",
+      "url": "https://apollojournals.org/afj/ap08fj/index.html",
+      "used": false,
+      "bytes": 5141,
+      "sha256": "fc8e07be9d8525033e27e2f74d5fc3d3f1b608c03746ff294b778136611aca30",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "b9.mp4",
+      "url": "https://images-assets.nasa.gov/video/art002m1200912222_Liftoff_1/art002m1200912222_Liftoff_1~orig.mp4",
+      "used": false,
+      "bytes": 160866290,
+      "sha256": "5402dde5c3e17ca4a8074fe428c0d9228a468737b6f8e1c8a743a9be004dc48d",
+      "id": "art002m1200912222_Liftoff_1",
+      "title": "Orion Camera View of Artemis II Liftoff",
+      "page": "https://images.nasa.gov/details/art002m1200912222_Liftoff_1",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-01",
+      "streams": [
+        "Duration: 00:00:53.79, start: 0.000000, bitrate: 23926 kb/s",
+        "Stream #0:0[0x1](eng): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 3840x2160, 23599 kb/s, 59.94 fps, 59.94 tbr, 60k tbn (default)",
+        "Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 317 kb/s (default)"
+      ],
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "d0.mp4",
+      "url": "https://images-assets.nasa.gov/video/KSC%20ART%20II%20Cause%20Way%20Launch%20low%20angle/KSC%20ART%20II%20Cause%20Way%20Launch%20low%20angle~orig.mp4",
+      "used": false,
+      "bytes": 654118509,
+      "sha256": "b59dbbd30bd6414b516074450b853b5019568a7f3beb8f5ea3841938db7ed15c",
+      "id": "KSC ART II Cause Way Launch low angle",
+      "title": "Artemis II launch Causeway Slow-motion ",
+      "page": "https://images.nasa.gov/details/KSC%20ART%20II%20Cause%20Way%20Launch%20low%20angle",
+      "credit": "NASA MSFC / NASA/ Sam Lott",
+      "date": "2026-04-01",
+      "streams": [
+        "Duration: 00:08:47.16, start: 0.000000, bitrate: 9926 kb/s",
+        "Stream #0:0[0x1](eng): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 3840x2160, 9604 kb/s, 29.97 fps, 29.97 tbr, 30k tbn (default)",
+        "Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 317 kb/s (default)"
+      ],
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "S68-55742.jpg",
+      "url": "https://images-assets.nasa.gov/image/S68-55742/S68-55742~orig.jpg",
+      "used": false,
+      "bytes": 1779318,
+      "sha256": "2aa7be030389d8677d8aac448680683e82597af37684143e9c525b5a2833776e",
+      "id": "S68-55742",
+      "title": "Clifford Charlesworth seated at his console in Mission Control Room",
+      "page": "https://images.nasa.gov/details/S68-55742",
+      "credit": "NASA JSC / NASA",
+      "date": "1968-12-21",
+      "pixels": [
+        4105,
+        2765
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e009274.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e009274/art002e009274~orig.jpg",
+      "used": false,
+      "bytes": 1049331,
+      "sha256": "d9f8ee26d696017641dcd1fefb10e4e6a385eda221947c5ecab3d4af809c2cc5",
+      "id": "art002e009274",
+      "title": "Home, Sweet Home",
+      "page": "https://images.nasa.gov/details/art002e009274",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e009292.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e009292/art002e009292~orig.jpg",
+      "used": false,
+      "bytes": 10305844,
+      "sha256": "d3cf5877ae1786a263c54c22bc8b72c520f4b8900a84e8211aba6966a66d409a",
+      "id": "art002e009292",
+      "title": "Framing the Shot",
+      "page": "https://images.nasa.gov/details/art002e009292",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        8256,
+        5504
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e024081.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e024081/art002e024081~orig.jpg",
+      "used": false,
+      "bytes": 774716,
+      "sha256": "45c5f944aa44550472f070f0938657d1acc210d63bcd637e2a299336f3ed5372",
+      "id": "art002e024081",
+      "title": "Earth Glowing Beyond the Window",
+      "page": "https://images.nasa.gov/details/art002e024081",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e021278.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e021278/art002e021278~orig.jpg",
+      "used": false,
+      "bytes": 1009521,
+      "sha256": "22687d173e1fcd9a334f93a3074de1470365c314e2d25e9fbcb229f4f5fb507d",
+      "id": "art002e021278",
+      "title": "A Breathtaking Earthset from Orion",
+      "page": "https://images.nasa.gov/details/art002e021278",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e029164.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e029164/art002e029164~orig.jpg",
+      "used": false,
+      "bytes": 5937698,
+      "sha256": "ad386880ef85ecbec5b5db50d762d5e62f9fa3ef856f93c07f86be097f00f6dd",
+      "id": "art002e029164",
+      "title": "Lunar Flyby Morning",
+      "page": "https://images.nasa.gov/details/art002e029164",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        8256,
+        5504
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e016136.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e016136/art002e016136~orig.jpg",
+      "used": false,
+      "bytes": 7363377,
+      "sha256": "ab930d235e784fa94965502b2034446669eb0b3917533c8adf60c02ba0acac54",
+      "id": "art002e016136",
+      "title": "Lunar Flyby Observations – CSA astronaut Jeremy Hansen",
+      "page": "https://images.nasa.gov/details/art002e016136",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        8256,
+        5504
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e009013.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e009013/art002e009013~orig.jpg",
+      "used": false,
+      "bytes": 951458,
+      "sha256": "76d2d1ae3a923000e538a9e86312c82e54aa3c9a21a6ccab236befaddd954694",
+      "id": "art002e009013",
+      "title": "A Crew Selfie with Rise in Orion",
+      "page": "https://images.nasa.gov/details/art002e009013",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-04",
+      "pixels": [
+        4000,
+        3000
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "b31p.mp4",
+      "url": "https://images-assets.nasa.gov/video/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds~small.mp4",
+      "used": false,
+      "bytes": 493106333,
+      "sha256": "a4ebb9e5ff6d2ccb022b3aa8367a9a415738a95e1efaa82c1bad97c5f173906f",
+      "id": "jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds",
+      "title": "Artemis II Flight Day 6 Highlights (Includes Lunar Flyby)",
+      "page": "https://images.nasa.gov/details/jsc2026m000073_ArtemisIIFlightDay6Highlights_NoLowerThirds",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-07",
+      "streams": [
+        "Duration: 00:41:52.13, start: 0.000000, bitrate: 1570 kb/s",
+        "Stream #0:0[0x1](und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(progressive), 640x360 [SAR 1:1 DAR 16:9], 1500 kb/s, 30 fps, 30 tbr, 30k tbn (default)",
+        "Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 32000 Hz, stereo, fltp, 64 kb/s (default)"
+      ],
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "a6p.mp4",
+      "url": "https://images-assets.nasa.gov/video/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201~small.mp4",
+      "used": false,
+      "bytes": 692362702,
+      "sha256": "32aab2102549731fdf86f2789971fc5d1b8d517abc881ae99f2239d21149814a",
+      "id": "HD 049 Mercury_Gemini_Apollo_Resource Reel 1",
+      "title": "Mercury Gemini Apollo Resource Reel 1  SILENT",
+      "page": "https://images.nasa.gov/details/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201",
+      "credit": "NASA HQ / NASA",
+      "date": "2019-05-20",
+      "streams": [
+        "Duration: 01:00:03.67, start: 0.000000, bitrate: 1537 kb/s",
+        "Stream #0:0[0x1](eng): Audio: aac (HE-AACv2) (mp4a / 0x6134706D), 22050 Hz, stereo, fltp, 40 kb/s (default)",
+        "Stream #0:1[0x2](eng): Video: h264 (Constrained Baseline) (avc1 / 0x31637661), yuv420p(progressive), 640x360 [SAR 1:1 DAR 16:9], 1494 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+      ],
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "c4p.mp4",
+      "url": "https://images-assets.nasa.gov/video/jsc2026m000346/jsc2026m000346~small.mp4",
+      "used": false,
+      "bytes": 78047386,
+      "sha256": "a27f8ad4eaab7fc4fed3f4ee50b6ccd2839f3972094a86a923bfc9c5c5ce20b0",
+      "id": "jsc2026m000346",
+      "title": "Artemis II Orion Mission Evaluation Room During Lunar Flyby",
+      "page": "https://images.nasa.gov/details/jsc2026m000346",
+      "credit": "NASA JSC / NASA/Rad Sinyak",
+      "date": "2026-04-06",
+      "streams": [
+        "Duration: 00:06:37.40, start: 0.000000, bitrate: 1571 kb/s",
+        "Stream #0:0[0x1](und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 640x266 [SAR 1:1 DAR 320:133], 1502 kb/s, 30 fps, 30 tbr, 30k tbn (default)",
+        "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 32000 Hz, stereo, fltp, 64 kb/s (default)"
+      ],
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "launch.mp3",
+      "url": "https://apollojournals.org/afj/ap08fj/audio/a08_p01_audio.mp3",
+      "used": false,
+      "bytes": 67137417,
+      "sha256": "335ab1eb09dc60d7d73488430c8d9bb0e851f580bd2e0d76f8a196369f963514",
+      "streams": [
+        "Duration: 01:09:56.09, start: 0.000000, bitrate: 127 kb/s",
+        "Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 128 kb/s"
+      ],
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e000190.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e000190/art002e000190~orig.jpg",
+      "used": false,
+      "bytes": 1390575,
+      "sha256": "ef7df0550266ec469fcb91423c2f6206aad2b3aa2992b70d008279380d2d465b",
+      "id": "art002e000190",
+      "title": "Artemis II Captures the Terminator Line",
+      "page": "https://images.nasa.gov/details/art002e000190",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-02",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e014055.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e014055/art002e014055~orig.jpg",
+      "used": false,
+      "bytes": 1267378,
+      "sha256": "3cdbe4df40b335039c97d75c606377c6362b68f388be8866bfe6cc556e13c3d8",
+      "id": "art002e014055",
+      "title": "Craters Along the Lunar Terminator ",
+      "page": "https://images.nasa.gov/details/art002e014055",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e016299.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e016299/art002e016299~orig.jpg",
+      "used": false,
+      "bytes": 470911,
+      "sha256": "930a8bfd058b8f98e43808be8f506a394572e2d02277c6ea7c02a19da791396d",
+      "id": "art002e016299",
+      "title": "Earthrise Captured by Orion",
+      "page": "https://images.nasa.gov/details/art002e016299",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        4000,
+        3000
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e019570.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e019570/art002e019570~orig.jpg",
+      "used": false,
+      "bytes": 595702,
+      "sha256": "056d51974892def5ea164dd02c89cb094a94c25d9c8e632cc8711fc15b421e41",
+      "id": "art002e019570",
+      "title": "Crescent Moon Ahead of Flyby",
+      "page": "https://images.nasa.gov/details/art002e019570",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-07",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art002e009298.jpg",
+      "url": "https://images-assets.nasa.gov/image/art002e009298/art002e009298~orig.jpg",
+      "used": false,
+      "bytes": 4333122,
+      "sha256": "20c93dcf6efb872ad0cb5433fad42c52ae9bdfe8ecda00724082f8b070533910",
+      "id": "art002e009298",
+      "title": "Artemis II Total Solar Eclipse, Partial Frame",
+      "page": "https://images.nasa.gov/details/art002e009298",
+      "credit": "NASA JSC / NASA",
+      "date": "2026-04-06",
+      "pixels": [
+        5568,
+        3712
+      ],
+      "exif_orientation": 1,
+      "mode": "RGB",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "asc.html",
+      "url": "https://apollojournals.org/afj/ap08fj/01launch_ascent.html",
+      "used": false,
+      "bytes": 167057,
+      "sha256": "7d533859a7d081a9a6e174e9206c22755139f5812babb510b7f3a02e4fa69e9a",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "orbit.html",
+      "url": "https://apollojournals.org/afj/ap08fj/21day4_orbit9.html",
+      "used": false,
+      "bytes": 113984,
+      "sha256": "7b40ee4515f75fe677969379319e554f5ca4fb0b2076325a58cfdfddba870700",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "art.txt",
+      "url": "https://www.nasa.gov/artemis-ii-multimedia/",
+      "used": false,
+      "bytes": 397867,
+      "sha256": "5afa0325803bc7d853ffc0b8a2932e7f20fe2f2f1fb5bad25e9227d07da1bf39",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "goddard.txt",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo8_xmas.html",
+      "used": false,
+      "bytes": 3381,
+      "sha256": "b6b3d3d4373192f69bf2e5e5b7e9dc0125a01e343b5b665bb0b46c30e846a0d1",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "quad.txt",
+      "url": "https://www.honeysucklecreek.net/msfn_missions/Apollo_8_mission/apollo8_video.html",
+      "used": false,
+      "bytes": 10998,
+      "sha256": "e5e772a4b4a4946b3458d60c709fe6e64a46b8c9e687082f4015906e9ecbe924",
+      "reuse": "Research only, excluded from film"
+    },
+    {
+      "file": "earth.txt",
+      "url": "https://science.nasa.gov/svs/earthrise-in-4k/",
+      "used": false,
+      "bytes": 462692,
+      "sha256": "0cc861fc94e485369fc812a2d83b69a41bad5df4d79b9f4c5f488f5df3e75490",
+      "reuse": "Research only, excluded from film"
+    }
+  ]
+}

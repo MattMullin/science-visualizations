@@ -1,0 +1,100 @@
+1
+00:00:00,100 --> 00:00:03,770
+[Apollo 8 launch control]
+Three, two, one, zero.
+
+2
+00:00:03,950 --> 00:00:05,750
+[Artemis II launch commentary]
+And liftoff!
+
+3
+00:00:06,060 --> 00:00:09,000
+The crew of Artemis II,
+now bound for the Moon.
+
+4
+00:00:09,870 --> 00:00:13,050
+[Bill Anders, Apollo 8]
+And, uh, for all the people back on Earth,
+
+5
+00:00:13,100 --> 00:00:15,100
+the crew of Apollo 8
+
+6
+00:00:15,770 --> 00:00:18,270
+has a message that we would like
+to send to you.
+
+7
+00:00:20,870 --> 00:00:24,770
+In the beginning, God created
+the heaven and the earth.
+
+8
+00:00:25,540 --> 00:00:28,520
+And the earth was without form,
+and void.
+
+9
+00:00:29,000 --> 00:00:31,630
+And darkness was upon
+the face of the deep.
+
+10
+00:00:32,230 --> 00:00:35,690
+And the spirit of God moved
+upon the face of the waters.
+
+11
+00:00:36,460 --> 00:00:39,310
+And God said, “Let there be light.”
+
+12
+00:00:39,880 --> 00:00:41,140
+And there was light.
+
+13
+00:00:41,750 --> 00:00:44,650
+And God saw the light,
+that it was good.
+
+14
+00:00:45,160 --> 00:00:47,300
+And God divided the light
+from the darkness.
+
+15
+00:00:49,590 --> 00:00:52,540
+[Victor Glover, Artemis II]
+And to all of you down there on Earth
+
+16
+00:00:53,380 --> 00:00:54,890
+and around Earth,
+
+17
+00:00:55,140 --> 00:00:57,160
+we love you from the Moon.
+
+18
+00:00:59,900 --> 00:01:02,160
+[Frank Borman, Apollo 8]
+And from the crew of Apollo 8,
+
+19
+00:01:02,370 --> 00:01:05,450
+we close with good night, good luck,
+
+20
+00:01:05,840 --> 00:01:07,230
+a Merry Christmas,
+
+21
+00:01:07,570 --> 00:01:09,530
+and God bless all of you,
+
+22
+00:01:09,650 --> 00:01:11,650
+all of you on the good Earth.
