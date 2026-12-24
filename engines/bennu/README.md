@@ -6,6 +6,18 @@
 
 A WebGL 2 viewer by Matt Mullin for Daily Science Visualizations. Drag to orbit, pinch or scroll to zoom, and use two fingers or right-drag to pan. Switch the light to see how boulders cast shadows. Choose **Elevation** and tap a rock to measure its height. **Places** includes a higher-resolution Nightingale tile and a spacecraft replay.
 
+## Explore the terrain in 3D
+
+[Open Osprey](https://mattmullin.space/bennu?osprey) · [Try a 5 cm patch](https://mattmullin.space/bennu?terrain)
+
+Zoom into the globe or select **Places → Explore at center**. Each patch uses one of 800 [OLA v21 public terrain models](https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_lidar_tileset_models/global_tileset_models/OLAv21_05cm/). The viewer tests the nearest tile intersections, displays one roughly 50 m square patch at a time and returns to the globe when you zoom out. Edges, steep slopes, missing coverage and archive outages can limit exploration. On a failed request the current surface remains in view.
+
+[terrain.mjs](terrain.mjs) accepts only identifiers from [the catalog](site/catalog.js). It requests the FITS header and the three body-fixed position planes from NASA PDS, converts kilometres to metres, rounds coordinates to 2 mm, then delta-encodes and compresses them. The browser builds 2 million triangles from the original 1,002,001 posted vertices. A 5 cm grid describes the derived terrain sampling. The point spacing, beam footprint and vertical accuracy of individual measurements differ.
+
+**PolyCam** projects [NASA’s panchromatic global mosaic](site/atlas/index.json) onto the measured relief. The source image is 31,417 × 15,709 pixels with about 5 cm per pixel at the equator. The browser requests only neighboring WebP sections from a set of 128. It uses body-fixed longitude and latitude. Different source shape models, illumination, terrain slopes and camera registration can produce offsets. Missing polar coverage and edges expose the shaded mesh.
+
+The blue ring marks Osprey, the backup sample site. The [1 cm SPO v54 product](https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_tag_digital_terrain_models/tag_products/TAG_SPOv54/) uses the same combined terrain technique as Nightingale. [Osprey camera fits](osprey-poses.json) project 35 calibrated May 26, 2020 frames over about 99.8% of its grid. Only Nightingale has a collection event and comparison slider.
+
 ## Nightingale up close
 
 [Explore the 1 cm grid](https://mattmullin.space/bennu?nightingale&cm) · [Compare PolyCam photographs](https://mattmullin.space/bennu?compare) · [Watch touchdown](https://mattmullin.space/bennu?touchdown)
@@ -22,7 +34,9 @@ The comparison uses [NASA's released before and after photographs](https://www.n
 
 ## Run the app
 
-The ready-to-serve app lives in [site](site). From this directory, run the command below and open [the local viewer](http://127.0.0.1:8731/). No build or API key is needed.
+For streaming terrain, run `node serve.mjs` with Node 20 or later and open [the full viewer](http://127.0.0.1:8731/bennu/). Run `node check-area.mjs` after installing dependencies with BENNU_URL set to that address. The production route uses [the same handler](terrain.mjs) at /bennu/terrain/[id] and resolves the catalog import from the static viewer folder.
+
+The static version includes the globe, both 1 cm sites and the Nightingale 5 cm model. It can run without the archive endpoint. The ready-to-serve app lives in [site](site). From this directory, run the command below and open [the local viewer](http://127.0.0.1:8731/). No build or API key is needed.
 
 ```sh
 python -m http.server 8731 --bind 127.0.0.1 --directory site
@@ -57,6 +71,10 @@ python tile.py
 node tile.mjs
 python elevation.py
 node nightingale.mjs
+node nightingale.mjs --osprey
+node catalog.mjs
+# Install rasterio for Python before rebuilding the photo tiles
+node atlas.mjs
 python flight.py
 npm run offline
 ```

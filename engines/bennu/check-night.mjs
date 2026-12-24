@@ -59,7 +59,7 @@ try{
    for(let i=0;i<17;i++){
     const stateNow=await state()
     if(stateNow.micro)break
-    const target=await p.locator('.target').boundingBox()
+    const target=await p.locator('#sample .target').boundingBox()
     assert(target,'Marker lost during scroll')
     await p.mouse.move(target.x+9,target.y+9)
     await p.mouse.wheel(0,-245)

@@ -298,5 +298,86 @@
         "sha256": "bccde796ae5d9ae149e5960cd23d4cce8f8b0ad79065c7b857dbad8ddb8af0bf"
       }
     }
+  },
+  "osprey": {
+    "name": "Osprey",
+    "role": "Backup sample site, no collection",
+    "origin": [
+      6.073360797017813,
+      254.09600138664246,
+      52.276499569416046
+    ],
+    "archive": [
+      {
+        "file": "hr.fits",
+        "url": "https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_tag_digital_terrain_models/tag_products/TAG_SPOv54/l_00010mm_spo_dtm_1162n08863_v054.fits",
+        "sha256": "e5369b58824cb106ed894279c718f7ee16e2a1094ffecb6b08594f5860edd81a"
+      }
+    ],
+    "reconC": "https://sbnarchive.psi.edu/pds4/orex/orex.ocams/data_calibrated/sample_collection/",
+    "frames": [
+      "20200526T223556S144_pol_iofL2pan.fits",
+      "20200526T223600S927_pol_iofL2pan.fits",
+      "20200526T223605S707_pol_iofL2pan.fits",
+      "20200526T223610S488_pol_iofL2pan.fits",
+      "20200526T223615S271_pol_iofL2pan.fits",
+      "20200526T223620S050_pol_iofL2pan.fits",
+      "20200526T223845S817_pol_iofL2pan.fits",
+      "20200526T223850S446_pol_iofL2pan.fits",
+      "20200526T223855S076_pol_iofL2pan.fits",
+      "20200526T223859S706_pol_iofL2pan.fits",
+      "20200526T223904S338_pol_iofL2pan.fits",
+      "20200526T223908S968_pol_iofL2pan.fits",
+      "20200526T224250S373_pol_iofL2pan.fits",
+      "20200526T224254S939_pol_iofL2pan.fits",
+      "20200526T224259S503_pol_iofL2pan.fits",
+      "20200526T224304S068_pol_iofL2pan.fits",
+      "20200526T224308S636_pol_iofL2pan.fits",
+      "20200526T224313S202_pol_iofL2pan.fits",
+      "20200526T224528S233_pol_iofL2pan.fits",
+      "20200526T224532S294_pol_iofL2pan.fits",
+      "20200526T224536S763_pol_iofL2pan.fits",
+      "20200526T224541S231_pol_iofL2pan.fits",
+      "20200526T224545S697_pol_iofL2pan.fits",
+      "20200526T224550S166_pol_iofL2pan.fits",
+      "20200526T224927S547_pol_iofL2pan.fits",
+      "20200526T224931S888_pol_iofL2pan.fits",
+      "20200526T224936S229_pol_iofL2pan.fits",
+      "20200526T224940S571_pol_iofL2pan.fits",
+      "20200526T224944S912_pol_iofL2pan.fits",
+      "20200526T224949S249_pol_iofL2pan.fits",
+      "20200526T225200S712_pol_iofL2pan.fits",
+      "20200526T225205S791_pol_iofL2pan.fits",
+      "20200526T225209S836_pol_iofL2pan.fits",
+      "20200526T225214S231_pol_iofL2pan.fits",
+      "20200526T225218S627_pol_iofL2pan.fits"
+    ],
+    "terrain": "SPO v54 metric XYZ from all 1001 × 1001 grid points, nominal 1 cm, OLA and stereophotoclinometry. Coordinates relative to origin in 0.5 mm steps.",
+    "imagery": "Fitted projection of PolyCam I/F onto the terrain using osprey-poses.json. Approximate alignment. Relief shading in gaps.",
+    "coverage": 0.9981380193051278,
+    "sourceDate": "2020-05-26",
+    "credits": "NASA / Goddard / University of Arizona / CSA / York University / MDA / NASA PDS",
+    "assets": {
+      "centimetre.bin": {
+        "bytes": 2754433,
+        "sha256": "591a7e17256ad91a75e65c584047160fc92c9622a0c74c86d1fa5ba66550242f"
+      },
+      "polycam.webp": {
+        "bytes": 3517338,
+        "sha256": "bc01c473b4c39e740f224bfa6d2c89f78afbffc81c81cc802d985c9beb0565f2"
+      }
+    }
+  },
+  "regional": {
+    "source": "https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_lidar_tileset_models/global_tileset_models/OLAv21_05cm/",
+    "catalog": "catalog.js",
+    "tiles": 800,
+    "gridSpacingM": 0.05,
+    "verticesPerTile": 1002001,
+    "trianglesPerTile": 2000000,
+    "geometry": "OLA v21 derived gridded terrain. Select by ray intersection and tile center. FITS planes 4 to 6 in km converted to metres and encoded in 2 mm steps. The grid spacing differs from independent laser resolution and accuracy.",
+    "photos": "atlas/index.json",
+    "overlay": "Global PolyCam mosaic reprojected by body-fixed latitude and east longitude onto independent OLA terrain. Approximate registration. Polar gaps and patch edges can expose the illuminated mesh.",
+    "credits": "NASA / Goddard / University of Arizona / CSA / York University / MDA / NASA PDS"
   }
 }

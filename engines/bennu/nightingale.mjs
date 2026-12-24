@@ -9,12 +9,15 @@ import {levels} from './site/levels.js'
 const {MeshoptEncoder:E}=meshopt
 await E.ready
 const json=f=>JSON.parse(fs.readFileSync(f,'utf8').replace(/^\uFEFF/,''))
-const source=process.env.NIGHTINGALE_DIR||'source/nightingale'
-const files=json('nightingale-sources.json'), poses=json('polycam-poses.json')
-const base='https://sbnarchive.psi.edu/pds4/orex/orex.ocams/data_calibrated/recon_c/'
+const osprey=process.argv.includes('--osprey')?json('osprey-poses.json'):null
+const name=osprey?'osprey':'nightingale'
+const source=process.env.NIGHTINGALE_DIR||'source/'+name
+const origin=osprey?osprey.origin:levels.origin
+const files=osprey?[osprey.dtm]:json('nightingale-sources.json'), poses=osprey?osprey.frames:json('polycam-poses.json')
+const base=osprey?'https://sbnarchive.psi.edu/pds4/orex/orex.ocams/data_calibrated/sample_collection/':'https://sbnarchive.psi.edu/pds4/orex/orex.ocams/data_calibrated/recon_c/'
 const sha=b=>createHash('sha256').update(b).digest('hex')
 fs.mkdirSync(source,{recursive:true})
-const out='site/nightingale/'
+const out='site/'+name+'/'
 fs.mkdirSync(out,{recursive:true})
 function original(file){
  const f=path.join(source,file)
@@ -27,7 +30,7 @@ function original(file){
 const data=original('hr.fits'), count=1001*1001, p=new Float64Array(3*count), packed=new Int16Array(4*count)
 for(let i=0;i<count;i++)for(let k=0;k<3;k++){
  const v=p[i*3+k]=data.readFloatBE(8640+4*(count*(3+k)+i))*1000
- const dx=Math.round((v-levels.origin[k])*2000)
+ const dx=Math.round((v-origin[k])*2000)
  if(!Number.isFinite(v)||Math.abs(dx)>32767)throw Error('Bounds')
  packed[4*i+k]=dx
 }
@@ -78,21 +81,31 @@ const pixels=Buffer.alloc(sum.length)
 let covered=0,core=0
 for(let i=0;i<pixels.length;i++){
  if(weights[i]<=0){
-  if(Math.abs(i%width-1257)<900&&Math.abs(Math.floor(i/width)-1542)<900)core++
+  if(Math.abs(i%width-(osprey?1500:1257))<900&&Math.abs(Math.floor(i/width)-(osprey?1500:1542))<900)core++
   continue
  }
  covered++
- pixels[i]=Math.min(255,Math.round(16+232*Math.sqrt(sum[i]/weights[i]/.035)))
+ pixels[i]=Math.min(255,Math.round(16+232*Math.sqrt(sum[i]/weights[i]/(osprey?.052:.035))))
 }
 const coverage=covered/pixels.length
 console.log(poses.length,'frames, coverage',coverage,'missing in central 6 m',core)
 if(coverage<.90||core>50000)throw Error('Insufficient coverage')
 function convert(args,input){execFileSync(ffmpeg,['-loglevel','error','-y',...args],{input,windowsHide:true})}
 convert(['-f','rawvideo','-pix_fmt','gray','-s',width+'x'+width,'-i','-','-frames:v','1','-quality','95',out+'polycam.webp'],pixels)
+if(!osprey){
 for(const f of ['before.png','after.png'])fs.writeFileSync(out+f,original(f))
 original('sam.mp4')
 convert(['-ss','22.86','-t','5.5','-i',path.join(source,'sam.mp4'),'-an','-vf','crop=2160:2160:840:0,scale=1024:1024:flags=lanczos,format=yuv420p','-c:v','libx264','-crf','16','-threads','5','-movflags','+faststart',out+'touchdown.mp4'])
+}
 const record=json('site/manifest.json')
+if(osprey)record.osprey={
+ name:'Osprey',role:'Backup sample site, no collection',origin,archive:files,reconC:base,frames:poses.map(p=>p.file),
+ terrain:'SPO v54 metric XYZ from all 1001 × 1001 grid points, nominal 1 cm, OLA and stereophotoclinometry. Coordinates relative to origin in 0.5 mm steps.',
+ imagery:'Fitted projection of PolyCam I/F onto the terrain using osprey-poses.json. Approximate alignment. Relief shading in gaps.',
+ coverage,sourceDate:'2020-05-26',credits:'NASA / Goddard / University of Arizona / CSA / York University / MDA / NASA PDS',
+ assets:Object.fromEntries(fs.readdirSync(out).map(f=>{const b=fs.readFileSync(out+f);return [f,{bytes:b.length,sha256:sha(b)}]}))
+}
+else
 record.nightingale={
   archive:files.filter(i=>i.file!=='mid.fits'),reconC:base,frames:poses.map(p=>p.file),
   terrain:'SPO v54, 1001 × 1001 grid, nominal 1 cm. OLA and stereophotoclinometry. XYZ in metres relative to the OLA tile origin, quantized at 0.5 mm. Two triangles per cell.',

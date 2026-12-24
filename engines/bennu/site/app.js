@@ -1,7 +1,10 @@
 import {levels} from './levels.js'
 import {createSurface} from './render.js'
 const $=s=>document.querySelector(s),canvas=$('canvas')
+import {osprey,distance} from './regional.js'
 const query=new URLSearchParams(location.search)
+const streaming=location.protocol!=='file:'&&/^\/bennu(?:-viewer)?(?:\/|$)/.test(location.pathname)&&'DecompressionStream' in window
+let loadRegion,loadImage,abort
 const mobile=query.get('quality')==='mobile'||(!query.has('quality')&&(matchMedia('(pointer:coarse)').matches||innerWidth<=710))
 const bare=value=>document.body.classList.toggle('bare',value)
 bare(query.has('clean'))
@@ -24,8 +27,9 @@ function clearSample(){
 }
 function showLegend(){
  const mode=s.elevation?(s.micro?'micro':s.tile?'local':'global'):'off'
- if(mode===lastLegend)return
- lastLegend=mode
+ const key=mode+String(s.range)
+ if(key===lastLegend)return
+ lastLegend=key
  document.body.classList.toggle('mapped',s.elevation)
  $('#legend').hidden=!s.elevation
  $('#elevation').setAttribute('aria-pressed',String(s.elevation))
@@ -33,7 +37,7 @@ function showLegend(){
  $('#heightLabel').textContent=s.tile?'Local scale · m':'Elevation · m'
  $('#datum').textContent='Zero at '+levels.radius.toFixed(1)+' m radius'
  $('#spectrum').style.background='linear-gradient(to right,'+levels.palette.join(',')+')'
- const [lo,hi]=s.micro?[-26,-21]:s.tile?levels.tileRange:levels.globalRange
+ const [lo,hi]=s.range||(s.micro?[-26,-21]:s.tile?levels.tileRange:levels.globalRange)
  $('#ticks').replaceChildren()
  for(let i=0;i<=5;i++){
    const label=document.createElement('span')
@@ -53,8 +57,14 @@ function inspect(x,y){
 }
 $('#elevation').onclick=()=>{menu(false);s.elevation=!s.elevation;request()}
 function labelSite(){
- const el=$('#sample')
- const p=marker()
+ const el=$('#sample'),other=$('#backup'),b=!s.tile&&marker(true)
+ other.hidden=!b||b.x<12||b.x>innerWidth-12||b.y<84||b.y>innerHeight-92||!$('#menu').hidden
+ if(!other.hidden){
+   other.style.left=b.x+'px';other.style.top=b.y+'px'
+   other.classList.toggle('flip',b.x>innerWidth-145)
+   other.classList.toggle('below',b.y<innerHeight-175)
+ }
+ const p=!s.osprey&&!s.region&&marker()
  el.hidden=!p||p.x<10||p.y<10||p.x>innerWidth-10||p.y>innerHeight-10
  if(el.hidden)return
  el.style.left=p.x+'px';el.style.top=p.y+'px'
@@ -100,7 +110,7 @@ function menu(show){
  $('#places').setAttribute('aria-expanded',String(show))
 }
 function stop(clear=true){
- if(loadId){busy=false;loadId++;$('#loading').hidden=true}
+ if(loadId){abort?.abort();busy=false;loadId++;$('#loading').hidden=true}
  move=null;paused=null;mode='';playState()
  if(clear)$('#caption').hidden=true
 }
@@ -109,16 +119,24 @@ function animate(fn,duration,type='goto'){
 }
 function leaveTile(){
  if(!s.tile)return
- Object.assign(s,{tile:false,full:false,micro:false,photo:false,lon:41.8,lat:55.9,span:67,x:0,y:0})
+ const {lat,lon}=s.focus||places[3]
+ Object.assign(s,{tile:false,full:false,micro:false,photo:false,osprey:false,region:false,range:null,focus:null,lon,lat,span:67,x:0,y:0})
+ $('#here').hidden=!streaming
  $('#tileCaption').hidden=true
  $('#play').hidden=false;$('#compare').hidden=true
 }
 const ratio=()=>Math.min(innerWidth,innerHeight)/Math.max(innerWidth,innerHeight)
 function controls(){
+ $('#siteName').textContent=s.osprey?'Osprey · Backup site':s.region?Math.abs(s.focus.lat).toFixed(2)+'° '+(s.focus.lat<0?'S':'N')+' · '+s.focus.lon.toFixed(2)+'° E':'Nightingale'
+ $('#here').hidden=true
+ $('#grid').hidden=!!s.region||(!!s.osprey&&!streaming)
+ $('#cm').hidden=!!s.region&&distance(s.focus,osprey)>4&&distance(s.focus,places[3])>4
  $('#grid').setAttribute('aria-pressed',String(!!s.full))
  $('#cm').setAttribute('aria-pressed',String(!!s.micro))
  $('#imagery').setAttribute('aria-pressed',String(!!s.photo&&!s.elevation))
- $('#sourceName').textContent=s.micro?
+ $('#sourceName').textContent=s.region?
+  (s.photo&&!s.elevation?'5 cm grid · PolyCam mosaic':'5 cm grid · OLA v21'):s.osprey?
+  (s.photo&&!s.elevation?'1 cm grid · PolyCam · 26 May 2020':'1 cm grid · LiDAR + imaging'):s.micro?
   (s.photo&&!s.elevation?'PolyCam · 3 Mar 2020':'1 cm grid · LiDAR + imaging'):
   s.full?'5 cm grid · OLA v21':'OLA v21 · Overview'
  $('#light').title=s.photo&&!s.elevation?'Switch to simulated sunlight':'Change sun direction (L)'
@@ -143,7 +161,7 @@ async function closeUp(full=false,resetView=true,micro=false,photo=micro,auto=fa
    }else if(wasMicro&&!resetView){
      s.span=Math.min(14,27*ratio());s.x=0;s.y=0
    }
-   Object.assign(s,{tile:true,full,micro,photo})
+   Object.assign(s,{tile:true,full,micro,photo,osprey:false,region:false,range:null,focus:null})
    $('#tileCaption').hidden=false
    $('#play').hidden=true;$('#compare').hidden=false
    $('#loading').hidden=true
@@ -161,10 +179,57 @@ async function closeUp(full=false,resetView=true,micro=false,photo=micro,auto=fa
    console.error(err)
  }
 }
+async function area(other=false,x=innerWidth/2,y=innerHeight/2){
+ if(!loadTile||(!other&&!streaming))return
+ stop();menu(false)
+ if(dirty)draw()
+ const point=other||s.osprey?osprey:sample(x,y)
+ const id=++loadId
+ $('#loading').hidden=false
+ if(!point){$('#loading').textContent='Center a spot on Bennu first.';return}
+ busy=true
+ abort=new AbortController()
+ $('#loading').textContent=other?'Loading Osprey and PolyCam…':'Loading 5 cm terrain from the OLA archive…'
+ try{
+   const data=other?await loadTile(false,true,true):await loadRegion(point,abort.signal)
+   if(id!==loadId)return
+   Object.assign(s,{tile:true,region:!other,osprey:other,full:!other,micro:other,photo:other,focus:point,
+     lat:point.lat,lon:point.lon,x:0,y:0,range:other?[13,18]:data.range,
+     span:other?Math.min(4,6.5*ratio()):Math.min(13,19*ratio())})
+   if(other)s.elevation=false
+   $('#tileCaption').hidden=false
+   $('#play').hidden=false;$('#compare').hidden=true
+   $('#loading').hidden=true;busy=false
+   request()
+ }catch(err){
+   if(id!==loadId)return
+   busy=false
+   $('#loading').textContent='Terrain unavailable here. Try again or choose a nearby spot.'
+   console.warn(err.message)
+ }
+}
+$('#here').onclick=()=>area()
+$('#toOsprey').onclick=$('#backupLabel').onclick=()=>area(true)
 $('#local').onclick=()=>closeUp()
-$('#grid').onclick=()=>closeUp(!s.full,false)
-$('#cm').onclick=()=>{if(!s.micro)closeUp(false,false,true);else{stop();s.photo=false;request()}}
-$('#imagery').onclick=()=>{
+$('#grid').onclick=()=>s.osprey?area():closeUp(!s.full,false)
+$('#cm').onclick=()=>{
+ if(s.region)return distance(s.focus,osprey)<=4?area(true):closeUp(false,true,true)
+ if(!s.micro)closeUp(false,false,true);else{stop();s.photo=false;request()}}
+$('#imagery').onclick=async()=>{
+ if(s.region){
+   stop()
+   const id=++loadId
+   if(s.photo&&!s.elevation){s.photo=false;request();return}
+   $('#loading').textContent='Loading PolyCam mosaic…';$('#loading').hidden=false
+   try{
+     await loadImage(s.focus)
+     if(id!==loadId)return
+     $('#loading').hidden=true;s.photo=true;s.elevation=false;request()
+   }catch{
+     if(id===loadId)$('#loading').textContent='Photography unavailable. Select PolyCam to retry.'
+   }
+   return
+ }
  if(!s.micro)return closeUp(false,false,true)
  stop();s.photo=s.elevation||!s.photo;s.elevation=false;request()
 }
@@ -175,7 +240,7 @@ $('#siteLabel').onclick=()=>{
  else if(s.span<100)closeUp(true)
  else go(3)
 }
-$('#back').onclick=()=>go(3)
+$('#back').onclick=()=>{if(s.focus){stop();leaveTile();request()}else go(3)}
 function go(k){
  stop();menu(false);leaveTile()
  const target=places[k],a={...s},delta=((target.lon-a.lon)%360+540)%360-180
@@ -227,9 +292,13 @@ function play(){
 }
 function constrain(){
  const r=Math.hypot(s.x,s.y),limit=s.tile?Math.max(6,15*Math.cos((s.lat-56)*Math.PI/180)*Math.cos((s.lon-43)*Math.PI/260)):218+.27*s.span
- const maxPan=s.micro?Math.min(3.6,Math.max(.65,4.1-s.span*.46)):limit
+ const maxPan=s.micro?Math.min(3.6,Math.max(.65,4.1-s.span*.46)):s.region?9:limit
  if(r>maxPan){s.x*=maxPan/r;s.y*=maxPan/r}
- if(s.micro){s.lat=clamp(s.lat,23,85);s.lon=clamp(s.lon,-1,85)}
+ if(s.focus){
+   const {lat,lon}=s.focus
+   s.lat=clamp(s.lat,lat-35,lat+35);s.lon=clamp(s.lon,lon-46,lon+46)
+ }
+ else if(s.micro){s.lat=clamp(s.lat,23,85);s.lon=clamp(s.lon,-1,85)}
  else if(s.tile){s.lat=clamp(s.lat,13,99);s.lon=clamp(s.lon,-12,98)}
  else s.lat=clamp(s.lat,-90,90)
  request()
@@ -240,14 +309,19 @@ function zoom(f,x=innerWidth/2,y=innerHeight/2,center=false){
  if(f<1&&!s.tile&&desired<51){
    const p=marker()
    if(p&&Math.hypot(p.x-x,p.y-y)*unit()<18)return closeUp(true)
+   const b=marker(true)
+   if(b&&Math.hypot(b.x-x,b.y-y)*unit()<12)return area(true)
+   if(streaming&&desired<46)return area(false,x,y)
  }
- if(f<1&&s.tile&&!s.micro&&desired<6.4&&Math.hypot(s.x,s.y)<2.6)return closeUp(false,false,true,true,true)
+ if(f<1&&s.region&&desired<6.4&&Math.hypot(s.x,s.y)<2.6&&!$('#cm').hidden)return $('#cm').click()
+ if(f>1&&s.osprey&&desired>Math.min(6.6,8.5*ratio())){stop();leaveTile();request();return}
+ if(f<1&&s.tile&&!s.region&&!s.micro&&desired<6.4&&Math.hypot(s.x,s.y)<2.6)return closeUp(false,false,true,true,true)
  if(f>1&&s.micro&&desired>Math.min(6.6,8.5*ratio()))return closeUp(true,false)
  if(f>1&&s.tile&&!s.micro&&desired>Math.min(40,55*ratio())){
    stop();leaveTile();request();return
  }
  stop()
- const m=unit();s.span=s.micro?clamp(desired,.85,Math.min(6.6,8.5*ratio())):s.tile?clamp(desired,5,95):clamp(desired,46,1150)
+ const m=unit();s.span=s.micro?clamp(desired,.85,Math.min(6.6,8.5*ratio())):s.region?clamp(desired,2.5,42):s.tile?clamp(desired,5,95):clamp(desired,46,1150)
  const d=center?m:m-unit()
  s.x+=(x-innerWidth/2)*d;s.y-=(y-innerHeight/2)*d
  constrain()
@@ -368,11 +442,14 @@ $('#return3D').onclick=()=>{sam.pause();evidence.close()}
 evidence.onclose=()=>sam.pause()
 try{
  const surface=await createSurface(canvas,mobile)
+ loadRegion=surface.loadRegion;loadImage=surface.loadImage;$('#here').hidden=!streaming
  const paint=surface.draw;loadTile=surface.loadTile;sample=surface.sample;marker=surface.marker
  render=(...args)=>{const text=s.photo&&!s.elevation?'Relight':s.side<0?'Sun left':'Sun right';if($('#light span').textContent!==text)$('#light span').textContent=text;paint(...args)}
  draw();$('#loading').hidden=true
  window.bennu={quality:mobile?'mobile':'detail',state:()=>({...s}),frame(t){stop();leaveTile();bare(true);fly(clamp(t,0,1));draw()}}
  if(query.has('compare')||query.has('touchdown'))archive(query.has('touchdown'))
+ else if(query.has('osprey'))area(true)
+ else if(query.has('terrain'))area()
  else if(query.has('cm'))closeUp(false,true,true)
  else if(query.has('nightingale'))closeUp(query.has('full'))
  else if(query.has('fly'))play()

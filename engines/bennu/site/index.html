@@ -23,6 +23,7 @@
 <div id="sample" class="ui" hidden>
   <span class="target"></span><button id="siteLabel" title="Zoom to the sampling area">Nightingale<small>Sample site</small></button>
 </div>
+<div id="backup" class="ui below" hidden><span class="target"></span><button id="backupLabel">Osprey<small>Backup site</small></button></div>
 <header class="ui"><div class="mission">OSIRIS-REx <i></i> OLA</div><h1>Bennu</h1></header>
 <div class="ui top">
 <button id="elevation" title="Toggle radial elevation (E)" aria-pressed="false"><svg><path d="M2 18 8 8l3 5 5-9 6 14Z M12.5 10.3l3 1.2 2.3-3.3"/></svg>Elevation</button>
@@ -47,6 +48,8 @@
 <button data-view="3">Sample site <small>55.9° N · 41.8° E</small></button>
 <button id="local">Nightingale close-up <small>OLA terrain</small></button>
 <button id="toCm">Sample site in 3D <small>1 cm + PolyCam</small></button>
+<button id="toOsprey">Osprey · backup <small>1 cm + PolyCam</small></button>
+<button id="here" hidden>Explore at center <small>5 cm LiDAR</small></button>
 <button id="toPhotos">Before / after <small>NASA photos</small></button>
 <button id="toSam">Touchdown <small>SamCam</small></button>
 <button data-view="0">Whole asteroid</button>
@@ -62,8 +65,8 @@
 <div class="ui hint">Drag to orbit · Scroll to zoom</div>
 <div class="ui" id="caption" hidden></div>
 <div class="ui" id="tileCaption" hidden>
-<div class="location"><button id="back" aria-label="Back to global view" title="Back to global view">←</button><div>Nightingale<small id="sourceName"></small></div></div>
-<div class="tileActions" aria-label="Nightingale terrain and imagery">
+<div class="location"><button id="back" aria-label="Back to global view" title="Back to global view">←</button><div><span id="siteName">Nightingale</span><small id="sourceName"></small></div></div>
+<div class="tileActions" aria-label="Local terrain and imagery">
 <button id="grid" aria-pressed="false" title="Full OLA grid">5 cm</button>
 <button id="cm" aria-pressed="false" title="Zoom into the 1 cm combined terrain">1 cm</button>
 <button id="imagery" aria-pressed="false" title="Show PolyCam surface photography">PolyCam</button>
@@ -79,6 +82,9 @@
 <p>Press E or select Elevation, then tap the surface. Zero is a sphere with the same volume as the global model, with a radius of 244.6 m. Positive heights sit farther from the center. This measures radial height, independent of gravity.</p>
 <p>Colors show height and shading shows slope. Nightingale uses a narrower color scale with the same zero point. Readings come from the displayed mesh, so treat them as approximate.</p>
 <p>This is a simplified version of <a href="https://science.nasa.gov/svs/asteroid-bennu-3d-models/" target="_blank" rel="noopener">NASA’s OLA v21 model</a>. On the global view, slopes from the full mesh guide the shading. Switch the Sun to see which ridges cast shadows. The sunlight is simulated.</p>
+<h3>Where can I explore in 3D?</h3>
+<p>Drag to orbit. Zoom close to the surface online or choose <b>Places → Explore at center</b> to request a 50 m terrain patch from the <a href="https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_lidar_tileset_models/global_tileset_models/OLAv21_05cm/" target="_blank" rel="noopener">OLA archive</a>. The 5 cm grid follows the measured shape. PolyCam overlays the global photo mosaic. The two maps can shift relative to one another. At gaps and near the poles you may see simulated relief. Zoom out to choose another patch.</p>
+<p>The blue ring marks <a href="https://www.nasa.gov/missions/osiris-rex-swoops-over-sample-site-osprey/" target="_blank" rel="noopener">Osprey</a>, the backup site. Its 1 cm grid combines laser and image measurements. We fitted 35 PolyCam photos from May 26, 2020 to this surface. Alignments are approximate. Only Nightingale was sampled.</p>
 <h3>Where did OSIRIS-REx collect its sample?</h3>
 <p>The gold ring marks Nightingale at <a href="https://link.springer.com/article/10.1007/s11214-022-00887-2" target="_blank" rel="noopener">55.9° N, 41.8° E</a>. Those coordinates are rounded. The ring indicates the sampling area. Select its label to zoom in.</p>
 <p>Select <b>1 cm</b> to explore the <a href="https://sbnarchive.psi.edu/pds4/orex/orex.altimetry/data_derived_altimetry_tag_digital_terrain_models/tag_products/TAG_SPOv54/" target="_blank" rel="noopener">10 m sampling area model</a>. It combines laser ranging and terrain inferred from photographs. The 1 cm spacing describes grid density. Individual pebbles can be visible in photographs without having any corresponding 3D relief.</p>

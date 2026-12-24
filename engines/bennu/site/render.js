@@ -1,10 +1,11 @@
+import {osprey,nearest,downloadGrid,polycam} from './regional.js'
 import {levels} from './levels.js'
 import * as T from './vendor/three.module.min.js'
 import {MeshoptDecoder as D} from './vendor/decode.js'
 
 async function geometry(name){
-  const micro=name==='centimetre'
-  const res=micro?await fetch('nightingale/centimetre.bin'):await fetch('data/'+name+'.bin')
+  const micro=name==='centimetre'||name==='osprey'
+  const res=name==='osprey'?await fetch('osprey/centimetre.bin'):micro?await fetch('nightingale/centimetre.bin'):await fetch('data/'+name+'.bin')
   if(!res.ok)throw Error('Unable to load '+name)
   const buffer=await res.arrayBuffer()
   const [nv,ni,end,scale]=new Uint32Array(buffer,0,4)
@@ -45,7 +46,8 @@ void main(){
 }`
 const fragmentShader=`
 uniform sampler2D relief,photoMap;
-uniform bool usePhoto;
+uniform bool usePhoto,regional;
+uniform vec4 photoWindow;
 uniform highp sampler2DShadow depths;
 uniform vec3 sun,viewDir;
 uniform mat4 lightMatrix;
@@ -100,16 +102,31 @@ void main(){
     display=elevationColor(height)*shade;
   }
   if(usePhoto && !elevation){
-    float value=texture2D(photoMap,gridUV).r;
-    // The photo carries its own illumination. Keep relief visible at gaps.
-    display=mix(display,vec3(value),smoothstep(.015,.06,value));
+    vec2 q=gridUV;
+    if(regional){
+      vec3 unitPos=normalize(P+tileOrigin);
+      vec2 ll=vec2(atan(unitPos.y,unitPos.x)*.159154943,.5-asin(clamp(unitPos.z,-1.,1.))*.318309886);
+      vec2 d=ll-photoWindow.xy;
+      d.x-=floor(d.x+.5);
+      q=d*photoWindow.zw+.5;
+    }
+    float value=texture2D(photoMap,q).r;
+    if(regional){
+      float edge=max(abs(q.x-.5),abs(q.y-.5));
+      // Black in the mosaic is usually shadow. Do not replace it with sunlit rock.
+      float visible=1.-smoothstep(.475,.5,edge);
+      if(abs(normalize(P+tileOrigin).z)>.987)visible*=smoothstep(.001,.045,value);
+      display=mix(display,vec3(.025+value*.975),visible);
+    }else{
+      display=mix(display,vec3(value),smoothstep(.015,.06,value));
+    }
   }
   gl_FragColor=vec4(display,1.);
 }`
 
 // Meshopt orders neighbouring faces together. One bounds check per block
 // keeps the single marker sightline cheap, including on the 2M-face tile.
-function terrainQueries(g,offset){
+function terrainQueries(g,offset,point={lon:41.8,lat:55.9}){
   const pos=g.attributes.position, idx=g.index.array, blocks=[], step=384*3
   const a=new T.Vector3(),b=a.clone(),c=a.clone(),hit=a.clone()
   for(let i=0;i<idx.length;i+=step){
@@ -134,7 +151,7 @@ function terrainQueries(g,offset){
     return any?false:Number.isFinite(best)?ray.at(Math.sqrt(best),new T.Vector3()):null
   }
   // Mission coordinates rounded to a tenth of a degree, east positive.
-  const lon=41.8*Math.PI/180,lat=55.9*Math.PI/180
+  const lon=point.lon*Math.PI/180,lat=point.lat*Math.PI/180
   const out=new T.Vector3(Math.cos(lat)*Math.cos(lon),Math.cos(lat)*Math.sin(lon),Math.sin(lat))
   const origin=out.clone().multiplyScalar(400).sub(offset)
   const site=first(new T.Ray(origin,out.clone().negate()))
@@ -166,7 +183,7 @@ export async function createSurface(canvas,mobile){
   const sun=new T.Vector3(),dir=new T.Vector3(),lightMatrix=new T.Matrix4()
   const tileOrigin=new T.Vector3(...levels.origin)
   const uniforms={
-    photoMap:{value:texture},usePhoto:{value:false},elevation:{value:false},tileOrigin:{value:tileOrigin},referenceRadius:{value:levels.radius},
+    regional:{value:false},photoWindow:{value:new T.Vector4()},photoMap:{value:texture},usePhoto:{value:false},elevation:{value:false},tileOrigin:{value:tileOrigin},referenceRadius:{value:levels.radius},
     heightRange:{value:new T.Vector2(...levels.globalRange)},
     ramp:{value:levels.palette.map(hex=>new T.Color(hex).convertLinearToSRGB())},
     localTile:{value:false},extent:{value:600},sun:{value:sun},viewDir:{value:dir},relief:{value:texture},
@@ -176,35 +193,77 @@ export async function createSurface(canvas,mobile){
   const east=new T.Vector3(),north=new T.Vector3(),last=new T.Vector3()
   const rad=Math.PI/180
   const globe={geometry:geo,query:terrainQueries(geo,new T.Vector3())}
+  const backup=terrainQueries(geo,new T.Vector3(),osprey)
   let current=globe
   const tiles={},pending={}
-  async function loadTile(full=false,micro=false){
-    const name=micro?'centimetre':full?'full':mobile?'compact':'local'
-    if(!pending[name])pending[name]=Promise.all([geometry(name),micro?new T.TextureLoader().loadAsync('nightingale/polycam.webp'):null]).then(([g,photo])=>{
+  let region=null
+  async function loadRegion(point,signal){
+    for(const key of nearest(point)){
+      if(signal.aborted)return
+      const {xyz,origin}=await downloadGrid(key,signal)
+      if(signal.aborted)return
+      const idx=new Uint32Array(6000000)
+      for(let y=0,k=0;y<1000;y++)for(let j=y*1001;j<y*1001+1000;j++){
+        idx[k++]=j;idx[k++]=j+1001;idx[k++]=j+1
+        idx[k++]=j+1;idx[k++]=j+1001;idx[k++]=j+1002
+      }
+      const g=new T.BufferGeometry()
+      g.setIndex(new T.BufferAttribute(idx,1))
+      g.setAttribute('position',new T.BufferAttribute(xyz,3))
+      const offset=new T.Vector3(...origin)
+      let query
+      try{query=terrainQueries(g,offset,point)}catch{g.dispose();continue}
+      g.computeVertexNormals()
+      g.computeBoundingSphere()
+      region?.geometry.dispose();region?.photo?.dispose()
+      region={geometry:g,query,offset}
+      const level=query.site.clone().add(offset).length()-levels.radius
+      return {id:key.id,range:[Math.floor(level)-7,Math.floor(level)+8]}
+    }
+    throw Error('No terrain intersection')
+  }
+  async function loadImage(point){
+    if(region?.photo)return
+    const target=region
+    const layer=await polycam(point)
+    if(region!==target)return
+    const tex=new T.CanvasTexture(layer.canvas)
+    tex.flipY=false;tex.anisotropy=Math.min(4,gl.capabilities.getMaxAnisotropy())
+    target.photo=tex
+    uniforms.photoWindow.value.fromArray(layer.window)
+  }
+  async function loadTile(full=false,micro=false,other=false){
+    const name=other?'osprey':micro?'centimetre':full?'full':mobile?'compact':'local'
+    if(!pending[name])pending[name]=Promise.all([geometry(name),other?new T.TextureLoader().loadAsync('osprey/polycam.webp'):micro?new T.TextureLoader().loadAsync('nightingale/polycam.webp'):null]).then(([g,photo])=>{
       if(photo){
         photo.flipY=false
         photo.anisotropy=Math.min(4,gl.capabilities.getMaxAnisotropy())
-        uniforms.photoMap.value=photo
+        photo.needsUpdate=true
       }
-      tiles[name]={geometry:g,query:terrainQueries(g,tileOrigin)}
+      const offset=new T.Vector3(...(other?osprey.origin:levels.origin))
+      tiles[name]={geometry:g,query:terrainQueries(g,offset,other?osprey:undefined),offset,photo}
     }).catch(err=>{delete pending[name];throw err})
     await pending[name]
   }
-  function marker(){
-    const p=current.query.site.clone().project(cam)
-    if(Math.abs(p.x)>1 || Math.abs(p.y)>1 || !current.query.visible(dir))return null
+  function marker(other=false){
+    const query=other?backup:current.query
+    const p=query.site.clone().project(cam)
+    if(Math.abs(p.x)>1 || Math.abs(p.y)>1 || !query.visible(dir))return null
     return {x:(1+p.x)*canvas.clientWidth/2,y:(1-p.y)*canvas.clientHeight/2}
   }
   function draw(s,w,h,unit){
     uniforms.elevation.value=!!s.elevation
-    uniforms.usePhoto.value=!!(s.micro&&s.photo)
-    uniforms.heightRange.value.fromArray(s.micro?[-26,-21]:s.tile?levels.tileRange:levels.globalRange)
-    const next=s.tile?tiles[s.micro?'centimetre':s.full?'full':mobile?'compact':'local']:globe
+    uniforms.usePhoto.value=!!((s.micro||s.region)&&s.photo)
+    uniforms.regional.value=!!s.region
+    uniforms.heightRange.value.fromArray(s.range|| (s.micro?[-26,-21]:s.tile?levels.tileRange:levels.globalRange))
+    const next=s.region?region:s.tile?tiles[s.osprey?'osprey':s.micro?'centimetre':s.full?'full':mobile?'compact':'local']:globe
+    uniforms.photoMap.value=next.photo||texture
     if(current!==next){
+      if(next.offset)tileOrigin.copy(next.offset)
       current=next
       rock.geometry=current.geometry
       uniforms.localTile.value=!!s.tile
-      const radius=s.micro?12:s.tile?50:300
+      const radius=s.micro?12:s.tile?65:300
       uniforms.extent.value=2*radius
       uniforms.pixel.value=2*radius/size
       lamp.left=lamp.bottom=-radius;lamp.right=lamp.top=radius
@@ -227,7 +286,7 @@ export async function createSurface(canvas,mobile){
     cam.bottom=s.y-h*unit/2;cam.top=s.y+h*unit/2
     cam.updateProjectionMatrix()
     sun.copy(dir).multiplyScalar(.42).addScaledVector(east,s.side*.85).addScaledVector(north,.52).normalize()
-    if((!uniforms.usePhoto.value||s.elevation)&&last.distanceToSquared(sun)>1e-12){
+    if(last.distanceToSquared(sun)>1e-12){
       lamp.position.copy(sun).multiplyScalar(450)
       lamp.up.set(0,0,1);lamp.lookAt(0,0,0)
       scene.overrideMaterial=depthMat
@@ -249,5 +308,5 @@ export async function createSurface(canvas,mobile){
     const radius=p.length()
     return {height:radius-levels.radius,radius,lat:Math.asin(p.z/radius)/rad,lon:(Math.atan2(p.y,p.x)/rad+360)%360}
   }
-  return {draw,loadTile,sample,marker}
+  return {draw,loadTile,loadRegion,loadImage,sample,marker}
 }

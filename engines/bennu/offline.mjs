@@ -6,11 +6,13 @@ for(const file of fs.readdirSync('site/data')){
  const path='data/'+file
  media[path]=fs.readFileSync('site/'+path).toString('base64')
 }
-for(const file of fs.readdirSync('site/nightingale')){
- const path='nightingale/'+file
+for(const folder of ['nightingale','osprey'])for(const file of fs.readdirSync('site/'+folder)){
+ const path=folder+'/'+file
  media[path]=fs.readFileSync('site/'+path).toString('base64')
 }
 const src=read('render.js')
+  .replace("fetch('osprey/centimetre.bin')","fetch(offline('osprey/centimetre.bin'))")
+  .replace("loadAsync('osprey/polycam.webp')","loadAsync(offline('osprey/polycam.webp'))")
   .replace("fetch('nightingale/centimetre.bin')","fetch(offline('nightingale/centimetre.bin'))")
   .replace("loadAsync('nightingale/polycam.webp')","loadAsync(offline('nightingale/polycam.webp'))")
   .replace("fetch('data/'+name+'.bin')","fetch(offline('data/'+name+'.bin'))")
