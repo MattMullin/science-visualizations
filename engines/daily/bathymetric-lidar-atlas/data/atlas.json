@@ -1,0 +1,568 @@
+[
+  {
+    "vrt": "FL_DryTortugas_NGS_DEM_2015_m6212_EPSG-26917.vrt",
+    "inputs": [
+      "FL1422_Blk_J_navd88_g12b_dem_v02.tif"
+    ],
+    "offset": [
+      8100,
+      10750
+    ],
+    "transform": [
+      1.0,
+      0.0,
+      310031.065,
+      0.0,
+      -1.0,
+      2725837.765
+    ],
+    "crs": "EPSG:26917",
+    "source": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/FL_DryTortugas_NGS_DEM_2015_6212/index.html",
+    "metadata": "https://www.fisheries.noaa.gov/inport/item/48371",
+    "id": "dry",
+    "n": 1536,
+    "title": "Dry Tortugas",
+    "place": "Garden Key & Bush Key",
+    "region": "Florida",
+    "date": "14–23 Mar 2015",
+    "agency": "NOAA NGS",
+    "spacing": "1 m",
+    "horizontal": "NAD83 / UTM 17N",
+    "datum": "NAVD88 · GEOID12B",
+    "plane": -0.266,
+    "waterURL": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8724580/datums.json?units=metric",
+    "reference": "Regional MSL proxy from Key West station 8724580, 1983–2001. The station’s 1.662 m MSL minus 1.928 m NAVD88 gives −0.266 m.",
+    "description": "Follow the hexagonal footprint of Fort Jefferson east along the narrow sand bridge to Bush Key.",
+    "low": -7,
+    "high": 2,
+    "dx": 1.0,
+    "dy": 1.0,
+    "center": [
+      -82.86914913667823,
+      24.628231528841997
+    ],
+    "corners": [
+      [
+        -82.87683673057013,
+        24.635069539856325
+      ],
+      [
+        -82.86166782478736,
+        24.635258160865813
+      ],
+      [
+        -82.86146237858343,
+        24.621393068968324
+      ],
+      [
+        -82.876629612772,
+        24.62120456794855
+      ]
+    ],
+    "view": [
+      0.49,
+      0.49,
+      -16,
+      54,
+      1.15
+    ],
+    "layers": [
+      {
+        "file": "dry.bin.gz",
+        "bytes": 3635037,
+        "sha256": "45359ec42cfca952ebc7b767ec3a4920e70d3e1e0b39d95e405e0c7241002f39",
+        "min": -8.280400276184082,
+        "max": 3.447700023651123,
+        "samples": 2129661,
+        "scale": 100
+      }
+    ]
+  },
+  {
+    "inputs": [
+      "LooeKey_IntersectPoints.zip",
+      "2004_LooeKey_Lidar_Clip.zip",
+      "2016_LooeKey_Lidar_Clip.zip"
+    ],
+    "offset": [
+      1040,
+      755
+    ],
+    "transform": [
+      2,
+      0,
+      457520.616799,
+      0,
+      -2,
+      2716328.9535
+    ],
+    "crs": "EPSG:3724",
+    "source": "https://coastal.er.usgs.gov/data-release/doi-P9JTOOMB/",
+    "metadata": "https://doi.org/10.5066/P9JTOOMB",
+    "id": "looe",
+    "n": 1024,
+    "title": "Looe Key",
+    "place": "Outer reef",
+    "region": "Florida",
+    "date": "Dec 2004 · Jul–Nov 2016",
+    "agency": "USGS · USACE · NOAA",
+    "spacing": "2 m pairs",
+    "horizontal": "NAD83(NSRS2007) / UTM 17N",
+    "datum": "NAVD88 · GEOID12B",
+    "plane": -0.266,
+    "waterURL": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8724580/datums.json?units=metric",
+    "reference": "Regional MSL proxy from Key West station 8724580, 1983–2001. The station’s 1.662 m MSL minus 1.928 m NAVD88 gives −0.266 m.",
+    "description": "Compare the reef crest and the channels on its seaward slope at the same USGS sample locations.",
+    "low": -18,
+    "high": 0,
+    "dx": 2,
+    "dy": 2,
+    "center": [
+      -81.40933959178841,
+      24.551102171917602
+    ],
+    "corners": [
+      [
+        -81.41948134746912,
+        24.560322517474482
+      ],
+      [
+        -81.39925786613934,
+        24.560377448079997
+      ],
+      [
+        -81.3991993187943,
+        24.541881113537514
+      ],
+      [
+        -81.41941983475088,
+        24.541826229652113
+      ]
+    ],
+    "view": [
+      0.51,
+      0.53,
+      13,
+      48,
+      1.05
+    ],
+    "layers": [
+      {
+        "file": "looe.bin.gz",
+        "bytes": 1925457,
+        "sha256": "a6a64a9edf27421131b027dfe206e2707937c354d69d3f43abf55044aae9a618",
+        "min": -19.579999923706055,
+        "max": -0.6100000143051147,
+        "samples": 1009232,
+        "scale": 100
+      },
+      {
+        "file": "looe-2004.bin.gz",
+        "bytes": 1844663,
+        "sha256": "98779bdc71c3e10da0bf4f75832ab51aeb751086253464b1e8a64a90bc676b68",
+        "min": -19.854877471923828,
+        "max": -1.3655040264129639,
+        "samples": 1009232,
+        "scale": 100
+      },
+      {
+        "file": "looe-change.bin.gz",
+        "bytes": 1308043,
+        "sha256": "cd747de479c27d1cc0472d02f93c53e865857be986f35307a0160602a5550681",
+        "min": -3.1488327980041504,
+        "max": 3.2980432510375977,
+        "samples": 1009232,
+        "scale": 1000
+      }
+    ]
+  },
+  {
+    "vrt": "USACE_Maui_HI_LMSL_DEM_2013_m9337_EPSG-6322.vrt",
+    "inputs": [
+      "2013_NCMP_HI_Maui_4QGH6482_BareEarth_1mGrid.tif",
+      "2013_NCMP_HI_Maui_4QGH6484_BareEarth_1mGrid.tif",
+      "2013_NCMP_HI_Maui_4QGH6483_BareEarth_1mGrid.tif",
+      "2013_NCMP_HI_Maui_4QGH6582_BareEarth_1mGrid.tif",
+      "2013_NCMP_HI_Maui_4QGH6583_BareEarth_1mGrid.tif",
+      "2013_NCMP_HI_Maui_4QGH6584_BareEarth_1mGrid.tif",
+      "2013_NCMP_HI_Maui_4QGH6683_BareEarth_1mGrid.tif",
+      "2013_NCMP_HI_Maui_4QGH6684_BareEarth_1mGrid.tif",
+      "2013_NCMP_HI_Maui_4QGH6682_BareEarth_1mGrid.tif"
+    ],
+    "offset": [
+      28380,
+      43820
+    ],
+    "transform": [
+      8.999279999995535e-06,
+      0.0,
+      -156.45818484684713,
+      0.0,
+      -8.9992799999956e-06,
+      20.643489023390195
+    ],
+    "crs": "EPSG:6322",
+    "source": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/index.html",
+    "metadata": "https://www.fisheries.noaa.gov/inport/item/64845",
+    "id": "maui",
+    "n": 1792,
+    "title": "Maui",
+    "place": "Mākena · Puʻu Ōlaʻi",
+    "region": "Hawaiʻi",
+    "date": "16 Oct – 25 Nov 2013",
+    "agency": "USACE NCMP",
+    "spacing": "1 m nominal",
+    "horizontal": "NAD83(PA11) geographic",
+    "datum": "LMSL",
+    "plane": 0,
+    "waterURL": "",
+    "reference": "Zero is local mean sea level in the distributed DEM. The source reports a −0.601 m local adjustment, already applied.",
+    "description": "Trace the flank of Puʻu Ōlaʻi from its summit to the submerged slopes off Mākena.",
+    "low": -40,
+    "high": 100,
+    "dx": 0.9379118919843211,
+    "dy": 0.9963311985268586,
+    "center": [
+      -156.45012149196714,
+      20.635425668510198
+    ],
+    "corners": [
+      [
+        -156.45818484684713,
+        20.643489023390195
+      ],
+      [
+        -156.44205813708714,
+        20.643489023390195
+      ],
+      [
+        -156.44205813708714,
+        20.627362313630204
+      ],
+      [
+        -156.45818484684713,
+        20.627362313630204
+      ]
+    ],
+    "view": [
+      0.46,
+      0.5,
+      -28,
+      49,
+      1.08
+    ],
+    "layers": [
+      {
+        "file": "maui.bin.gz",
+        "bytes": 7037020,
+        "sha256": "4ea4ed7a05aeaf92656b2b3b95588c3109cec8e5540d70c76cdcfe4a1f19a649",
+        "min": -36.67511749267578,
+        "max": 111.37968444824219,
+        "samples": 3210434,
+        "scale": 100
+      }
+    ]
+  },
+  {
+    "vrt": "MI_SlpBear_DEM_2021_m9449_EPSG-6345.vrt",
+    "inputs": [
+      "57709900.tif",
+      "57859890.tif",
+      "57709885.tif",
+      "57859900.tif",
+      "57909890.tif",
+      "57959875.tif",
+      "57909895.tif",
+      "57959890.tif",
+      "57909875.tif",
+      "57759875.tif",
+      "57759890.tif",
+      "57809880.tif",
+      "57859885.tif",
+      "57759900.tif",
+      "57809885.tif",
+      "57909900.tif",
+      "57909880.tif",
+      "57959880.tif",
+      "57959885.tif",
+      "57759895.tif",
+      "57709880.tif",
+      "57759880.tif",
+      "57809875.tif",
+      "57909885.tif",
+      "57959895.tif",
+      "57709875.tif",
+      "57709890.tif",
+      "57809895.tif",
+      "57859895.tif",
+      "57859880.tif",
+      "57859875.tif",
+      "57759885.tif",
+      "57809900.tif",
+      "57809890.tif",
+      "57959900.tif",
+      "57709895.tif"
+    ],
+    "offset": [
+      6340,
+      10
+    ],
+    "transform": [
+      2.0,
+      0.0,
+      577384.0,
+      0.0,
+      -2.0,
+      4990176.0
+    ],
+    "crs": "EPSG:6345",
+    "source": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/index.html",
+    "metadata": "https://www.fisheries.noaa.gov/inport/item/66544",
+    "id": "bear",
+    "n": 1280,
+    "title": "Sleeping Bear Dunes",
+    "place": "North Manitou Island",
+    "region": "Michigan",
+    "date": "31 Aug & 3 Sep 2021",
+    "agency": "NOAA · Woolpert · NV5",
+    "spacing": "2 m",
+    "horizontal": "NAD83(2011) / UTM 16N",
+    "datum": "NAVD88 · GEOID18",
+    "plane": 177,
+    "waterURL": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=hourly_height&application=atlas&begin_date=20210831&end_date=20210903&datum=IGLD&station=9087023&time_zone=gmt&units=metric&format=json",
+    "reference": "Illustrative +177 m NAVD88 plane. Ludington station 9087023 averaged 177.024 m IGLD85 over both flight days (48 hourly values, UTC). Rounded for context with no local datum conversion.",
+    "description": "Curved ridges fan out from the southern tip of North Manitou Island into Lake Michigan.",
+    "low": 154,
+    "high": 230,
+    "dx": 2.0,
+    "dy": 2.0,
+    "center": [
+      -86.00106517300749,
+      45.0491527111748
+    ],
+    "corners": [
+      [
+        -86.0171198171739,
+        45.060814376952514
+      ],
+      [
+        -85.98460943045626,
+        45.060529934088926
+      ],
+      [
+        -85.98501705177135,
+        45.03748882259766
+      ],
+      [
+        -86.01751439262851,
+        45.03777303831362
+      ]
+    ],
+    "view": [
+      0.48,
+      0.4,
+      14,
+      49,
+      1.15
+    ],
+    "layers": [
+      {
+        "file": "bear.bin.gz",
+        "bytes": 2971008,
+        "sha256": "2adb3e8045b9f53a1367c06bb6221fd81f69ab40e71fc13083caba6e4cad0cb5",
+        "min": 153.1320037841797,
+        "max": 256.04998779296875,
+        "samples": 1635692,
+        "scale": 100
+      }
+    ]
+  },
+  {
+    "vrt": "NGS_MA_marthasvineyard_nantucket_DEM_2016_m8461_EPSG-26919.vrt",
+    "inputs": [
+      "2016_373000e_4582500n_dem.tif",
+      "2016_373000e_4583000n_dem.tif",
+      "2016_373000e_4583500n_dem.tif",
+      "2016_373000e_4584000n_dem.tif",
+      "2016_373500e_4582500n_dem.tif",
+      "2016_373500e_4583000n_dem.tif",
+      "2016_373500e_4583500n_dem.tif",
+      "2016_373500e_4584000n_dem.tif",
+      "2016_374000e_4582500n_dem.tif",
+      "2016_374000e_4583000n_dem.tif",
+      "2016_374000e_4583500n_dem.tif",
+      "2016_374000e_4584000n_dem.tif",
+      "2016_374500e_4582500n_dem.tif",
+      "2016_374500e_4583000n_dem.tif",
+      "2016_374500e_4583500n_dem.tif",
+      "2016_374500e_4584000n_dem.tif",
+      "2016_375000e_4582500n_dem.tif",
+      "2016_375000e_4583000n_dem.tif",
+      "2016_375000e_4583500n_dem.tif",
+      "2016_375000e_4584000n_dem.tif"
+    ],
+    "offset": [
+      28860,
+      11750
+    ],
+    "transform": [
+      1.0,
+      0.0,
+      373360.0,
+      0.0,
+      -1.0,
+      4583980.0
+    ],
+    "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+    "source": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/index.html",
+    "metadata": "https://www.fisheries.noaa.gov/inport/item/51268",
+    "id": "vineyard",
+    "n": 1664,
+    "title": "Martha’s Vineyard",
+    "place": "Edgartown Harbor",
+    "region": "Massachusetts",
+    "date": "4 Oct – 1 Nov 2016",
+    "agency": "NOAA NGS",
+    "spacing": "1 m",
+    "horizontal": "NAD83(2011) / UTM 19N",
+    "datum": "NAVD88 · GEOID12B",
+    "plane": -0.116,
+    "waterURL": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8447930/datums.json?units=metric",
+    "reference": "Regional MSL proxy from Woods Hole station 8447930, 1983–2001. The station’s 1.096 m MSL minus 1.212 m NAVD88 gives −0.116 m.",
+    "description": "Two hooked shorelines mark the entrance to Edgartown Harbor, across from Chappaquiddick Island.",
+    "low": -8,
+    "high": 12,
+    "dx": 1.0,
+    "dy": 1.0,
+    "center": [
+      -70.50478972238598,
+      41.390029800375586
+    ],
+    "corners": [
+      [
+        -70.51491191525335,
+        41.39739096262685
+      ],
+      [
+        -70.49501311173775,
+        41.39765127906171
+      ],
+      [
+        -70.49466981208313,
+        41.38266769986615
+      ],
+      [
+        -70.51456405046966,
+        41.38240751972842
+      ]
+    ],
+    "view": [
+      0.49,
+      0.48,
+      18,
+      58,
+      1.07
+    ],
+    "layers": [
+      {
+        "file": "vineyard.bin.gz",
+        "bytes": 4870445,
+        "sha256": "c12a1fc147ec712c01114622497d528de920af023174bc658dfde31cd6cc5342",
+        "min": -9.655692100524902,
+        "max": 14.711112976074219,
+        "samples": 2536971,
+        "scale": 100
+      }
+    ]
+  },
+  {
+    "vrt": "NGS_MA_marthasvineyard_nantucket_DEM_2016_m8461_EPSG-26919.vrt",
+    "inputs": [
+      "2016_412000e_4582000n_dem.tif",
+      "2016_412000e_4582500n_dem.tif",
+      "2016_412000e_4583000n_dem.tif",
+      "2016_412000e_4583500n_dem.tif",
+      "2016_412500e_4582000n_dem.tif",
+      "2016_412500e_4582500n_dem.tif",
+      "2016_412500e_4583000n_dem.tif",
+      "2016_412500e_4583500n_dem.tif",
+      "2016_413000e_4582000n_dem.tif",
+      "2016_413000e_4582500n_dem.tif",
+      "2016_413000e_4583000n_dem.tif",
+      "2016_413000e_4583500n_dem.tif"
+    ],
+    "offset": [
+      67400,
+      12370
+    ],
+    "transform": [
+      1.0,
+      0.0,
+      411900.0,
+      0.0,
+      -1.0,
+      4583360.0
+    ],
+    "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+    "source": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/index.html",
+    "metadata": "https://www.fisheries.noaa.gov/inport/item/51268",
+    "id": "nantucket",
+    "n": 1408,
+    "title": "Nantucket",
+    "place": "Great Point",
+    "region": "Massachusetts",
+    "date": "4 Oct – 1 Nov 2016",
+    "agency": "NOAA NGS",
+    "spacing": "1 m",
+    "horizontal": "NAD83(2011) / UTM 19N",
+    "datum": "NAVD88 · GEOID12B",
+    "plane": -0.116,
+    "waterURL": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8447930/datums.json?units=metric",
+    "reference": "Regional MSL proxy from Woods Hole station 8447930, 1983–2001. The station’s 1.096 m MSL minus 1.212 m NAVD88 gives −0.116 m.",
+    "description": "The northern tip of Great Point bends toward the shoals of Nantucket Sound.",
+    "low": -8,
+    "high": 12,
+    "dx": 1.0,
+    "dy": 1.0,
+    "center": [
+      -70.04536223276165,
+      41.39068989005193
+    ],
+    "corners": [
+      [
+        -70.05388397769858,
+        41.39695337812763
+      ],
+      [
+        -70.03704364279659,
+        41.39710640078108
+      ],
+      [
+        -70.03684212330907,
+        41.38442574495427
+      ],
+      [
+        -70.05367918724232,
+        41.384272790109314
+      ]
+    ],
+    "view": [
+      0.49,
+      0.5,
+      -22,
+      55,
+      1.12
+    ],
+    "layers": [
+      {
+        "file": "nantucket.bin.gz",
+        "bytes": 3211038,
+        "sha256": "0eb241e3b4300c2f5d53fd572277254576d9bf337fa2baf94619a408739ce6b2",
+        "min": -8.951878547668457,
+        "max": 6.909708023071289,
+        "samples": 1697965,
+        "scale": 100
+      }
+    ]
+  }
+]

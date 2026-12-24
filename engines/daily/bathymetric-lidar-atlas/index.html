@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050e18">
+<title>Bathymetric LiDAR Atlas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="map" tabindex="0" aria-label="3D elevation model. Drag to orbit, shift-drag to pan, scroll to zoom. Use arrow keys to orbit, Shift and arrows to pan. Press Home to reset."></canvas>
+<div class="scrim"></div>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 10Q8 2 18 8T35 6M1 17Q8 9 18 15T35 13M1 24Q8 16 18 22T35 20"/></svg>Bathymetric LiDAR Atlas</div>
+ <button id="info" class="glass" aria-expanded="false" aria-controls="details"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></svg>Survey</button>
+</header>
+<section id="headline" aria-live="polite">
+ <h1 id="title">Dry Tortugas</h1>
+ <div id="where"></div>
+ <div id="meta"></div>
+ <div id="modes" class="glass" hidden></div>
+</section>
+<aside id="details" class="glass" hidden></aside>
+<div id="status" class="glass" role="status">Loading survey…</div>
+<div id="tools" class="glass">
+ <button id="north" title="Grid north up · overhead" aria-label="North up and top down"><span>N</span><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 20 22 12 17 4 22Z"/></svg></button>
+ <button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+ <button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+ <button id="pan" title="Pan instead of orbit" aria-label="Pan mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg></button>
+ <button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 .5 6"/></svg></button>
+</div>
+<div id="pick" class="glass" hidden></div>
+<footer>
+ <div class="row">
+ <div id="legend"><div id="quantity"></div><div id="colors"></div><div id="ticks"></div></div>
+ <section class="glass" id="water">
+ <button id="fade" title="Reveal terrain or restore water" aria-label="Animate water reveal"><svg viewBox="0 0 24 24"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/></svg></button>
+ <label for="opacity">Water</label><input id="opacity" type="range" min="0" max="100" value="68" aria-label="Illustrative water opacity"><output id="value">68%</output>
+ <button id="vertical" title="Vertical scale" aria-label="Toggle vertical exaggeration">1× <span>height</span></button>
+ </section>
+ <div id="scale"><span></span><div></div></div>
+ </div>
+ <nav aria-label="Survey locations"></nav>
+ <div class="notes"><span>Drag to orbit · Shift-drag to pan · Scroll to zoom</span><span>Dark gaps lack data · Illustrative water · Not for navigation</span></div>
+</footer>
+<script type="module" src="app.js"></script>
+</body></html>

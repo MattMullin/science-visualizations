@@ -1,0 +1,2049 @@
+{
+  "attribution": "NOAA Office for Coastal Management, NGS, USACE JALBTCX, NOAA CO-OPS and USGS Yates et al. (2019), doi:10.5066/P9JTOOMB. Federal public data. Credit providers and retain source limitations. Not for navigation.",
+  "commands": [
+    "python scripts/fetch.py",
+    "python scripts/build.py"
+  ],
+  "files": {
+    "lake.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=hourly_height&application=atlas&begin_date=20210831&end_date=20210903&datum=IGLD&station=9087023&time_zone=gmt&units=metric&format=json",
+      "bytes": 6176,
+      "sha256": "2e4ab6aa8f6a455f3caacdc6493d426ea5482ee25d8d179f4c757e13e4bfd109"
+    },
+    "8724580.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8724580/datums.json?units=metric",
+      "bytes": 2223,
+      "sha256": "21aef86e1b68073bf7a50d45cb4587d39f08cd4d27cac1e82c0c10586056bbaf"
+    },
+    "8447930.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8447930/datums.json?units=metric",
+      "bytes": 2228,
+      "sha256": "04a601d7e8b80daa875d559c15ebe2987574300d623b563d647d7ed8216a72e4"
+    },
+    "FL_DryTortugas_NGS_DEM_2015_m6212_EPSG-26917.vrt": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/FL_DryTortugas_NGS_DEM_2015_6212/FL_DryTortugas_NGS_DEM_2015_m6212_EPSG-26917.vrt",
+      "bytes": 1560,
+      "sha256": "f2df2546e95a7049285c2af4bbb59bbe714f95733ab1b3746cdd20b9bf994967"
+    },
+    "FL1422_Blk_J_navd88_g12b_dem_v02.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/FL_DryTortugas_NGS_DEM_2015_6212/FL1422_Blk_J_navd88_g12b_dem_v02.tif",
+      "bytes": 193222754,
+      "sha256": "0cf2cb989e5958ef02f19da8e693028fd8842ac9c406ed9ba736d03b119590fe",
+      "shape": [
+        19692,
+        19084
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        301931.065,
+        0.0,
+        -1.0,
+        2736587.765
+      ],
+      "nodata": -32767.0,
+      "crs": "EPSG:26917",
+      "bounds": [
+        301931.065,
+        2716895.765,
+        321015.065,
+        2736587.765
+      ]
+    },
+    "LooeKey_IntersectPoints.zip": {
+      "url": "https://coastal.er.usgs.gov/data-release/doi-P9JTOOMB/data/LooeKey_IntersectPoints.zip",
+      "bytes": 118407604,
+      "sha256": "9aee4a29f3b3de5c99b824024181682ec53cca7d67b7940dac9623e437cfecd4"
+    },
+    "2004_LooeKey_Lidar_Clip.zip": {
+      "url": "https://coastal.er.usgs.gov/data-release/doi-P9JTOOMB/data/2004_LooeKey_Lidar_Clip.zip",
+      "bytes": 66241294,
+      "sha256": "50f869ea36b08e6c4f6d35f6f31c75e94ab33f9bab2dc0ab326790fdb368fc51",
+      "shape": [
+        4340,
+        7650
+      ],
+      "transform": [
+        0.9558295041450005,
+        0.0,
+        455440.61679939984,
+        0.0,
+        -0.955829504145039,
+        2717838.569921497
+      ],
+      "nodata": -32767.0,
+      "crs": "EPSG:3724",
+      "bounds": [
+        455440.61679939984,
+        2713690.2698735073,
+        462752.7125061091,
+        2717838.569921497
+      ]
+    },
+    "2016_LooeKey_Lidar_Clip.zip": {
+      "url": "https://coastal.er.usgs.gov/data-release/doi-P9JTOOMB/data/2016_LooeKey_Lidar_Clip.zip",
+      "bytes": 25106316,
+      "sha256": "7d880270e2be6013e844f78e25997148e4108e910c00d38712a2554b12678c20",
+      "shape": [
+        4148,
+        7313
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        455440.0,
+        0.0,
+        -1.0,
+        2717839.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "EPSG:3724",
+      "bounds": [
+        455440.0,
+        2713691.0,
+        462753.0,
+        2717839.0
+      ]
+    },
+    "USACE_Maui_HI_LMSL_DEM_2013_m9337_EPSG-6322.vrt": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/USACE_Maui_HI_LMSL_DEM_2013_m9337_EPSG-6322.vrt",
+      "bytes": 352073,
+      "sha256": "c824f0aae7ad3aa14695e558779adc0145a8f74d6f15f3de6f5ba39f8ecaa15b"
+    },
+    "2013_NCMP_HI_Maui_4QGH6482_BareEarth_1mGrid.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/2013_NCMP_HI_Maui_4QGH6482_BareEarth_1mGrid.tif",
+      "bytes": 896946,
+      "sha256": "5dd3b6b0446768822fb5408c7ff8b1756fcb2f4e5d4cd94d899af5559dcbf969",
+      "shape": [
+        1017,
+        487
+      ],
+      "transform": [
+        8.999279999992913e-06,
+        0.0,
+        -156.461415586753,
+        0.0,
+        -8.999279999994104e-06,
+        20.627614290797993
+      ],
+      "nodata": -3.4028234663852886e+38,
+      "crs": "EPSG:6322",
+      "bounds": [
+        -156.461415586753,
+        20.618462023038,
+        -156.457032937393,
+        20.627614290797993
+      ]
+    },
+    "2013_NCMP_HI_Maui_4QGH6484_BareEarth_1mGrid.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/2013_NCMP_HI_Maui_4QGH6484_BareEarth_1mGrid.tif",
+      "bytes": 2772065,
+      "sha256": "bd4882fa46c3a02427102bdbf26bdb0b885b95694f5d3dcf32db98d873103207",
+      "shape": [
+        1022,
+        946
+      ],
+      "transform": [
+        8.999280000006054e-06,
+        0.0,
+        -156.465249280058,
+        0.0,
+        -8.999280000004341e-06,
+        20.645711842994004
+      ],
+      "nodata": -3.4028234663852886e+38,
+      "crs": "EPSG:6322",
+      "bounds": [
+        -156.465249280058,
+        20.636514578834,
+        -156.456735961178,
+        20.645711842994004
+      ]
+    },
+    "2013_NCMP_HI_Maui_4QGH6483_BareEarth_1mGrid.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/2013_NCMP_HI_Maui_4QGH6483_BareEarth_1mGrid.tif",
+      "bytes": 2109999,
+      "sha256": "c10e854f9fa6f6ba3e6701783418065aafc3264c3aa80ab96ff4b3d327f6a0a0",
+      "shape": [
+        1024,
+        880
+      ],
+      "transform": [
+        8.999279999987277e-06,
+        0.0,
+        -156.464799316055,
+        0.0,
+        -8.999279999987592e-06,
+        20.63670356365599
+      ],
+      "nodata": -3.4028234663852886e+38,
+      "crs": "EPSG:6322",
+      "bounds": [
+        -156.464799316055,
+        20.627488300936,
+        -156.45687994965502,
+        20.63670356365599
+      ]
+    },
+    "2013_NCMP_HI_Maui_4QGH6582_BareEarth_1mGrid.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/2013_NCMP_HI_Maui_4QGH6582_BareEarth_1mGrid.tif",
+      "bytes": 3578421,
+      "sha256": "ea48c8983951f867643713c21aa6ff677ab0681eeb9807a08b5e910c54a97ea7",
+      "shape": [
+        1027,
+        1091
+      ],
+      "transform": [
+        8.999279999992753e-06,
+        0.0,
+        -156.457257919366,
+        0.0,
+        -8.999279999993722e-06,
+        20.627560295116993
+      ],
+      "nodata": -3.4028234663852886e+38,
+      "crs": "EPSG:6322",
+      "bounds": [
+        -156.457257919366,
+        20.618318034557,
+        -156.447439704886,
+        20.627560295116993
+      ]
+    },
+    "2013_NCMP_HI_Maui_4QGH6583_BareEarth_1mGrid.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/2013_NCMP_HI_Maui_4QGH6583_BareEarth_1mGrid.tif",
+      "bytes": 3804409,
+      "sha256": "3091d5e3826eceed7e3ec3a1b7589ebe04a7678eb6693c254af4cf874bc7d867",
+      "shape": [
+        1027,
+        1091
+      ],
+      "transform": [
+        8.999279999992753e-06,
+        0.0,
+        -156.457104931605,
+        0.0,
+        -8.999279999993722e-06,
+        20.636586573014995
+      ],
+      "nodata": -3.4028234663852886e+38,
+      "crs": "EPSG:6322",
+      "bounds": [
+        -156.457104931605,
+        20.627344312455,
+        -156.447286717125,
+        20.636586573014995
+      ]
+    },
+    "2013_NCMP_HI_Maui_4QGH6584_BareEarth_1mGrid.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/2013_NCMP_HI_Maui_4QGH6584_BareEarth_1mGrid.tif",
+      "bytes": 3720585,
+      "sha256": "cfdb982b6d8f4aed5e8c883c947dcd14de2d92e49a666ee38cd2cc1786654944",
+      "shape": [
+        1027,
+        1091
+      ],
+      "transform": [
+        8.999279999992753e-06,
+        0.0,
+        -156.456960943124,
+        0.0,
+        -8.999279999993722e-06,
+        20.645612850912993
+      ],
+      "nodata": -3.4028234663852886e+38,
+      "crs": "EPSG:6322",
+      "bounds": [
+        -156.456960943124,
+        20.636370590353,
+        -156.447142728644,
+        20.645612850912993
+      ]
+    },
+    "2013_NCMP_HI_Maui_4QGH6683_BareEarth_1mGrid.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/2013_NCMP_HI_Maui_4QGH6683_BareEarth_1mGrid.tif",
+      "bytes": 3778741,
+      "sha256": "22440854c2ece9e70792918156c99df3eaa03cf1140bee7c22f02e2ab2fa6de4",
+      "shape": [
+        1027,
+        1091
+      ],
+      "transform": [
+        8.999279999992753e-06,
+        0.0,
+        -156.447520698344,
+        0.0,
+        -8.999279999993722e-06,
+        20.636442584533995
+      ],
+      "nodata": -3.4028234663852886e+38,
+      "crs": "EPSG:6322",
+      "bounds": [
+        -156.447520698344,
+        20.627200323974,
+        -156.437702483864,
+        20.636442584533995
+      ]
+    },
+    "2013_NCMP_HI_Maui_4QGH6684_BareEarth_1mGrid.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/2013_NCMP_HI_Maui_4QGH6684_BareEarth_1mGrid.tif",
+      "bytes": 3684214,
+      "sha256": "744da6b8828e8e0fb734b7ddb4e22bd3eefefce26ccc731c3f703d89818055ca",
+      "shape": [
+        1027,
+        1091
+      ],
+      "transform": [
+        8.999279999992753e-06,
+        0.0,
+        -156.447367710583,
+        0.0,
+        -8.999279999993722e-06,
+        20.645477861711992
+      ],
+      "nodata": -3.4028234663852886e+38,
+      "crs": "EPSG:6322",
+      "bounds": [
+        -156.447367710583,
+        20.636235601152,
+        -156.437549496103,
+        20.645477861711992
+      ]
+    },
+    "2013_NCMP_HI_Maui_4QGH6682_BareEarth_1mGrid.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_Maui_HI_LMSL_DEM_2013_9337/2013_NCMP_HI_Maui_4QGH6682_BareEarth_1mGrid.tif",
+      "bytes": 3999527,
+      "sha256": "223caba274b0ca81dfe7ba68c91f51a5c65e407af746f59116305559745b2414",
+      "shape": [
+        1027,
+        1091
+      ],
+      "transform": [
+        8.999279999992753e-06,
+        0.0,
+        -156.447673686105,
+        0.0,
+        -8.999279999993722e-06,
+        20.627416306635993
+      ],
+      "nodata": -3.4028234663852886e+38,
+      "crs": "EPSG:6322",
+      "bounds": [
+        -156.447673686105,
+        20.618174046076,
+        -156.437855471625,
+        20.627416306635993
+      ]
+    },
+    "MI_SlpBear_DEM_2021_m9449_EPSG-6345.vrt": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/MI_SlpBear_DEM_2021_m9449_EPSG-6345.vrt",
+      "bytes": 262766,
+      "sha256": "7af50889c5517e3037b890704ca7794454056793f8b0cbcd3bf056db83f8e593"
+    },
+    "57709900.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57709900.tif",
+      "bytes": 51844,
+      "sha256": "9186b2f872e11b67413b35b384bd5f53b1ac30050de4fc47f5a5406b69abec1e",
+      "shape": [
+        98,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577000.0,
+        0.0,
+        -2.0,
+        4990196.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577000.0,
+        4990000.0,
+        577500.0,
+        4990196.0
+      ]
+    },
+    "57859890.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57859890.tif",
+      "bytes": 126246,
+      "sha256": "dd7bb1d07e7891482e14d7d5f7d6b595e878d2ee12436212c7cc61b2dd5eb5da",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578500.0,
+        0.0,
+        -2.0,
+        4989500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578500.0,
+        4989000.0,
+        579000.0,
+        4989500.0
+      ]
+    },
+    "57709885.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57709885.tif",
+      "bytes": 132468,
+      "sha256": "e1d45eeeec748ca59a49155a3c7c261c0d8f043dfe58b74a60e88755bba26f1c",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577000.0,
+        0.0,
+        -2.0,
+        4989000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577000.0,
+        4988500.0,
+        577500.0,
+        4989000.0
+      ]
+    },
+    "57859900.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57859900.tif",
+      "bytes": 60907,
+      "sha256": "ea95b83b4b5e95fe9c408fdbfcb4226a587ca6df1ecea19b302d2c1192a69a71",
+      "shape": [
+        98,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578500.0,
+        0.0,
+        -2.0,
+        4990196.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578500.0,
+        4990000.0,
+        579000.0,
+        4990196.0
+      ]
+    },
+    "57909890.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57909890.tif",
+      "bytes": 128440,
+      "sha256": "a3edeb525f66bf69896dcbb31e5cfbef98a3a47c7622ce6e7c3bba38a05f35b4",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579000.0,
+        0.0,
+        -2.0,
+        4989500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579000.0,
+        4989000.0,
+        579500.0,
+        4989500.0
+      ]
+    },
+    "57959875.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57959875.tif",
+      "bytes": 127370,
+      "sha256": "605663a3624170cf97ca1f6d5dd782ef1ff42b7f396c425ecf7a820cd1f955ad",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579500.0,
+        0.0,
+        -2.0,
+        4988000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579500.0,
+        4987500.0,
+        580000.0,
+        4988000.0
+      ]
+    },
+    "57909895.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57909895.tif",
+      "bytes": 133936,
+      "sha256": "6c5958433e4b1d9ad896e7e7278b61061fbf9dbb0c9347f93d01636201d25074",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579000.0,
+        0.0,
+        -2.0,
+        4990000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579000.0,
+        4989500.0,
+        579500.0,
+        4990000.0
+      ]
+    },
+    "57959890.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57959890.tif",
+      "bytes": 126148,
+      "sha256": "0a64b125ef9e6a2317e6a37abd39b5eebab3f5f7d985f95b3860b185b1501f9d",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579500.0,
+        0.0,
+        -2.0,
+        4989500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579500.0,
+        4989000.0,
+        580000.0,
+        4989500.0
+      ]
+    },
+    "57909875.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57909875.tif",
+      "bytes": 131667,
+      "sha256": "9a5716a49f7c1b04d2d3e581f7ed0a4642288b7526e3d4531b79a26d484de8e3",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579000.0,
+        0.0,
+        -2.0,
+        4988000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579000.0,
+        4987500.0,
+        579500.0,
+        4988000.0
+      ]
+    },
+    "57759875.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57759875.tif",
+      "bytes": 127474,
+      "sha256": "096415baa5d42a5ca7b51614f5fc8ba6dd9b309ced42b8263d8272e8dabfc54a",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577500.0,
+        0.0,
+        -2.0,
+        4988000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577500.0,
+        4987500.0,
+        578000.0,
+        4988000.0
+      ]
+    },
+    "57759890.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57759890.tif",
+      "bytes": 128476,
+      "sha256": "e0e2b65e10c50ad2388ffbb1738b8d543c177dd8ba6a3dc9a0cc155cc65ada6a",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577500.0,
+        0.0,
+        -2.0,
+        4989500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577500.0,
+        4989000.0,
+        578000.0,
+        4989500.0
+      ]
+    },
+    "57809880.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57809880.tif",
+      "bytes": 128938,
+      "sha256": "04208be94f458294980435f070af80e812730a7a3025fda0d318680d471d08ef",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578000.0,
+        0.0,
+        -2.0,
+        4988500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578000.0,
+        4988000.0,
+        578500.0,
+        4988500.0
+      ]
+    },
+    "57859885.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57859885.tif",
+      "bytes": 130389,
+      "sha256": "06e4989f2860a590670c279e52fde44938f629b08d0a172b72cf1df22ee112fe",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578500.0,
+        0.0,
+        -2.0,
+        4989000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578500.0,
+        4988500.0,
+        579000.0,
+        4989000.0
+      ]
+    },
+    "57759900.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57759900.tif",
+      "bytes": 52256,
+      "sha256": "10f1f45a2abed09f956edac72cd5902bde04e4608edac4fef0ef63e33423bb44",
+      "shape": [
+        98,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577500.0,
+        0.0,
+        -2.0,
+        4990196.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577500.0,
+        4990000.0,
+        578000.0,
+        4990196.0
+      ]
+    },
+    "57809885.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57809885.tif",
+      "bytes": 128382,
+      "sha256": "fa9f90f9e474938b439b36f8e57bacf867741ca877441172a6025f6188db1784",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578000.0,
+        0.0,
+        -2.0,
+        4989000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578000.0,
+        4988500.0,
+        578500.0,
+        4989000.0
+      ]
+    },
+    "57909900.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57909900.tif",
+      "bytes": 60512,
+      "sha256": "b7b1c07eea62e1f74c87a19a03132f247573d893e77ec97ba651b99fa66c38d9",
+      "shape": [
+        98,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579000.0,
+        0.0,
+        -2.0,
+        4990196.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579000.0,
+        4990000.0,
+        579500.0,
+        4990196.0
+      ]
+    },
+    "57909880.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57909880.tif",
+      "bytes": 127498,
+      "sha256": "9bbd6c0f4758faaa9b731084a521febf98750d42b4279e7b1cd35ae34f472ac5",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579000.0,
+        0.0,
+        -2.0,
+        4988500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579000.0,
+        4988000.0,
+        579500.0,
+        4988500.0
+      ]
+    },
+    "57959880.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57959880.tif",
+      "bytes": 127165,
+      "sha256": "c4051dc05d263c02b71e1a53d78cdc011ea3943f2bfa255ddb4e2ad062c9dde5",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579500.0,
+        0.0,
+        -2.0,
+        4988500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579500.0,
+        4988000.0,
+        580000.0,
+        4988500.0
+      ]
+    },
+    "57959885.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57959885.tif",
+      "bytes": 126305,
+      "sha256": "8f2546b07e03990bfe8c10889d572720bc033ca4a30d18bdd3b2420f3c3eecf9",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579500.0,
+        0.0,
+        -2.0,
+        4989000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579500.0,
+        4988500.0,
+        580000.0,
+        4989000.0
+      ]
+    },
+    "57759895.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57759895.tif",
+      "bytes": 126534,
+      "sha256": "61d8fb8555eb000ae504cce6aa1452014e51a2a54047fa1c6c21a544ce3e7ec8",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577500.0,
+        0.0,
+        -2.0,
+        4990000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577500.0,
+        4989500.0,
+        578000.0,
+        4990000.0
+      ]
+    },
+    "57709880.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57709880.tif",
+      "bytes": 117595,
+      "sha256": "bd552d8161855cd42623d765aca7aebeb83a14eec19782220b595d042326527f",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577000.0,
+        0.0,
+        -2.0,
+        4988500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577000.0,
+        4988000.0,
+        577500.0,
+        4988500.0
+      ]
+    },
+    "57759880.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57759880.tif",
+      "bytes": 131211,
+      "sha256": "142b5255d0bc978046d51d227042df97c1dbb6f3e31d0c7e51c6fc8bcdb379c8",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577500.0,
+        0.0,
+        -2.0,
+        4988500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577500.0,
+        4988000.0,
+        578000.0,
+        4988500.0
+      ]
+    },
+    "57809875.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57809875.tif",
+      "bytes": 128256,
+      "sha256": "0bccca7e61b5f1335f6b3ec9b1b0547f5c84b0739cc23b3cd38df859851c0c9f",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578000.0,
+        0.0,
+        -2.0,
+        4988000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578000.0,
+        4987500.0,
+        578500.0,
+        4988000.0
+      ]
+    },
+    "57909885.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57909885.tif",
+      "bytes": 127662,
+      "sha256": "416d34efa89179860f4c583fcf6ea7e6fb168306d9e20863458e8f120b109862",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579000.0,
+        0.0,
+        -2.0,
+        4989000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579000.0,
+        4988500.0,
+        579500.0,
+        4989000.0
+      ]
+    },
+    "57959895.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57959895.tif",
+      "bytes": 127811,
+      "sha256": "cc6420b810fe7ab135da4085be677cfa379d1447875ed2822ba9691bbae63b72",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579500.0,
+        0.0,
+        -2.0,
+        4990000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579500.0,
+        4989500.0,
+        580000.0,
+        4990000.0
+      ]
+    },
+    "57709875.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57709875.tif",
+      "bytes": 38228,
+      "sha256": "88759af517724df2253c4607c6ad839fd06cffbeed123504724bebaae3616c5f",
+      "shape": [
+        178,
+        146
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577208.0,
+        0.0,
+        -2.0,
+        4988000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577208.0,
+        4987644.0,
+        577500.0,
+        4988000.0
+      ]
+    },
+    "57709890.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57709890.tif",
+      "bytes": 130686,
+      "sha256": "7033dd8f7ee7f157703d5099b0fa68760a6ae6242dd6e577fa03375363d10608",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577000.0,
+        0.0,
+        -2.0,
+        4989500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577000.0,
+        4989000.0,
+        577500.0,
+        4989500.0
+      ]
+    },
+    "57809895.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57809895.tif",
+      "bytes": 134845,
+      "sha256": "c6847a66a8070407168143bef8b9a45a6f94db61403f1680da6b7d0fa5ca8b87",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578000.0,
+        0.0,
+        -2.0,
+        4990000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578000.0,
+        4989500.0,
+        578500.0,
+        4990000.0
+      ]
+    },
+    "57859895.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57859895.tif",
+      "bytes": 146585,
+      "sha256": "11f9985d6d41fd5479a29afea0dfec871338d8e8a3b42878a07bf1fd3ff6268f",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578500.0,
+        0.0,
+        -2.0,
+        4990000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578500.0,
+        4989500.0,
+        579000.0,
+        4990000.0
+      ]
+    },
+    "57859880.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57859880.tif",
+      "bytes": 129560,
+      "sha256": "3030265a8e35e5a41c621037f46303695b331829529859f45d2860b2c4bdc665",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578500.0,
+        0.0,
+        -2.0,
+        4988500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578500.0,
+        4988000.0,
+        579000.0,
+        4988500.0
+      ]
+    },
+    "57859875.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57859875.tif",
+      "bytes": 132945,
+      "sha256": "dd3b9903befedc481c1e6cf2af530761ff9937a254a5ad04e03b0810fb666578",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578500.0,
+        0.0,
+        -2.0,
+        4988000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578500.0,
+        4987500.0,
+        579000.0,
+        4988000.0
+      ]
+    },
+    "57759885.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57759885.tif",
+      "bytes": 131542,
+      "sha256": "3f7c100e98ae2fe86e5c753542bef144cd7b82cd9996229a492ad6f89b10ae53",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577500.0,
+        0.0,
+        -2.0,
+        4989000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577500.0,
+        4988500.0,
+        578000.0,
+        4989000.0
+      ]
+    },
+    "57809900.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57809900.tif",
+      "bytes": 60012,
+      "sha256": "b3b34399f8c933e7d612fd306b4b482e67bb5a2ecb1f88528c746e7583d39684",
+      "shape": [
+        98,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578000.0,
+        0.0,
+        -2.0,
+        4990196.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578000.0,
+        4990000.0,
+        578500.0,
+        4990196.0
+      ]
+    },
+    "57809890.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57809890.tif",
+      "bytes": 124009,
+      "sha256": "f9d7e52f19a662fc1994653b6050063e20df28166af2f283e56ade7b3127eef1",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        578000.0,
+        0.0,
+        -2.0,
+        4989500.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        578000.0,
+        4989000.0,
+        578500.0,
+        4989500.0
+      ]
+    },
+    "57959900.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57959900.tif",
+      "bytes": 57802,
+      "sha256": "eb68d5b9870d1ba2b720329ec8668512a27b165f4c684da73e4595f7c4c75bca",
+      "shape": [
+        98,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        579500.0,
+        0.0,
+        -2.0,
+        4990196.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        579500.0,
+        4990000.0,
+        580000.0,
+        4990196.0
+      ]
+    },
+    "57709895.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/MI_SlpBear_DEM_2021_9449/57709895.tif",
+      "bytes": 129521,
+      "sha256": "bce6ae884f096dbb8d852131d03570742851fd8b8a06736165efec03cfaa58d3",
+      "shape": [
+        250,
+        250
+      ],
+      "transform": [
+        2.0,
+        0.0,
+        577000.0,
+        0.0,
+        -2.0,
+        4990000.0
+      ],
+      "nodata": -999999.0,
+      "crs": "EPSG:6345",
+      "bounds": [
+        577000.0,
+        4989500.0,
+        577500.0,
+        4990000.0
+      ]
+    },
+    "NGS_MA_marthasvineyard_nantucket_DEM_2016_m8461_EPSG-26919.vrt": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/NGS_MA_marthasvineyard_nantucket_DEM_2016_m8461_EPSG-26919.vrt",
+      "bytes": 1477045,
+      "sha256": "3f15d2a495ef97e7a56caeddfddfc029aab13ad91d54c4eefb261d9b920d9486"
+    },
+    "2016_373000e_4582500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_373000e_4582500n_dem.tif",
+      "bytes": 655784,
+      "sha256": "5ec727f047353172b29d3cd26b466fd499e56cc6c6b3ddfb0b2e9169333a3e54",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        373000.0,
+        0.0,
+        -1.0,
+        4582500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        373000.0,
+        4582000.0,
+        373500.0,
+        4582500.0
+      ]
+    },
+    "2016_373000e_4583000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_373000e_4583000n_dem.tif",
+      "bytes": 673667,
+      "sha256": "063128f500952347356ce0e8cb0b55fcb98047a681fd47d1351334aaf45fce16",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        373000.0,
+        0.0,
+        -1.0,
+        4583000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        373000.0,
+        4582500.0,
+        373500.0,
+        4583000.0
+      ]
+    },
+    "2016_373000e_4583500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_373000e_4583500n_dem.tif",
+      "bytes": 650766,
+      "sha256": "8b4f63bdea0a0c2a2df5b0506719a328ac10e66e5c8821a1bcb8d5017f3a1ffb",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        373000.0,
+        0.0,
+        -1.0,
+        4583500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        373000.0,
+        4583000.0,
+        373500.0,
+        4583500.0
+      ]
+    },
+    "2016_373000e_4584000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_373000e_4584000n_dem.tif",
+      "bytes": 675698,
+      "sha256": "34bccece254ab0c75987410e14e46c73b915491351a1ce18636969fe5abb1bdf",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        373000.0,
+        0.0,
+        -1.0,
+        4584000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        373000.0,
+        4583500.0,
+        373500.0,
+        4584000.0
+      ]
+    },
+    "2016_373500e_4582500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_373500e_4582500n_dem.tif",
+      "bytes": 668818,
+      "sha256": "1f15061cbdbae1003e63e209435e6cf39c407891480c28e912dc7f0a5116b453",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        373500.0,
+        0.0,
+        -1.0,
+        4582500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        373500.0,
+        4582000.0,
+        374000.0,
+        4582500.0
+      ]
+    },
+    "2016_373500e_4583000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_373500e_4583000n_dem.tif",
+      "bytes": 607394,
+      "sha256": "7285151e831e639fdbd6ca5b0bdb6fbdd399c378bdbcb70b86201cf255c3b787",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        373500.0,
+        0.0,
+        -1.0,
+        4583000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        373500.0,
+        4582500.0,
+        374000.0,
+        4583000.0
+      ]
+    },
+    "2016_373500e_4583500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_373500e_4583500n_dem.tif",
+      "bytes": 630763,
+      "sha256": "4b4e54100c4d434433adc424cf2a5a9a4894a9796e5c3b0ddd374c15ba7bc391",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        373500.0,
+        0.0,
+        -1.0,
+        4583500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        373500.0,
+        4583000.0,
+        374000.0,
+        4583500.0
+      ]
+    },
+    "2016_373500e_4584000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_373500e_4584000n_dem.tif",
+      "bytes": 714994,
+      "sha256": "88b00458b07116f560565f7cacd8acf48a51751d613358bb10d62fc63caad4fb",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        373500.0,
+        0.0,
+        -1.0,
+        4584000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        373500.0,
+        4583500.0,
+        374000.0,
+        4584000.0
+      ]
+    },
+    "2016_374000e_4582500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_374000e_4582500n_dem.tif",
+      "bytes": 568441,
+      "sha256": "6b29855543f1d5f1dd775ebe4379729f0bf238bbe12fe1e519f9476eb9277077",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        374000.0,
+        0.0,
+        -1.0,
+        4582500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        374000.0,
+        4582000.0,
+        374500.0,
+        4582500.0
+      ]
+    },
+    "2016_374000e_4583000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_374000e_4583000n_dem.tif",
+      "bytes": 719712,
+      "sha256": "bff71bc8c9de563b942f400967e238bc142f2f195eba6c93fca7eff69b1bfa14",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        374000.0,
+        0.0,
+        -1.0,
+        4583000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        374000.0,
+        4582500.0,
+        374500.0,
+        4583000.0
+      ]
+    },
+    "2016_374000e_4583500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_374000e_4583500n_dem.tif",
+      "bytes": 713352,
+      "sha256": "20838846ee47ba99996073927f616ad9053497180dc89034c332e1079a13f7e5",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        374000.0,
+        0.0,
+        -1.0,
+        4583500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        374000.0,
+        4583000.0,
+        374500.0,
+        4583500.0
+      ]
+    },
+    "2016_374000e_4584000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_374000e_4584000n_dem.tif",
+      "bytes": 734922,
+      "sha256": "fa19b15b66e9ca09b15322f43e0eb5dc37bd6369fc371bf9b14c73b3c4add679",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        374000.0,
+        0.0,
+        -1.0,
+        4584000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        374000.0,
+        4583500.0,
+        374500.0,
+        4584000.0
+      ]
+    },
+    "2016_374500e_4582500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_374500e_4582500n_dem.tif",
+      "bytes": 715732,
+      "sha256": "2e45a9c5a3462106262fd9bff5205f1e115c10060ecbd8b293c3df2c8ffdcba2",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        374500.0,
+        0.0,
+        -1.0,
+        4582500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        374500.0,
+        4582000.0,
+        375000.0,
+        4582500.0
+      ]
+    },
+    "2016_374500e_4583000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_374500e_4583000n_dem.tif",
+      "bytes": 549110,
+      "sha256": "0fa15af82810d8ec6e7b181fbc2d62db452fb1560ba40139dc971e9e3e233f7b",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        374500.0,
+        0.0,
+        -1.0,
+        4583000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        374500.0,
+        4582500.0,
+        375000.0,
+        4583000.0
+      ]
+    },
+    "2016_374500e_4583500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_374500e_4583500n_dem.tif",
+      "bytes": 510428,
+      "sha256": "a67029146288973384dc1e79f4e8b0dcf212285f4d3d5171c66766754397acb2",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        374500.0,
+        0.0,
+        -1.0,
+        4583500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        374500.0,
+        4583000.0,
+        375000.0,
+        4583500.0
+      ]
+    },
+    "2016_374500e_4584000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_374500e_4584000n_dem.tif",
+      "bytes": 690740,
+      "sha256": "69575b092fdcc041fc688a1026d2af8e22a78f4c6e663fe7bf24aa33e703893c",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        374500.0,
+        0.0,
+        -1.0,
+        4584000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        374500.0,
+        4583500.0,
+        375000.0,
+        4584000.0
+      ]
+    },
+    "2016_375000e_4582500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_375000e_4582500n_dem.tif",
+      "bytes": 665658,
+      "sha256": "f6b2280d7fbffb5a22a3486d8dab1982fac3db7d717b914ebb6fe08526cc8417",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        375000.0,
+        0.0,
+        -1.0,
+        4582500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        375000.0,
+        4582000.0,
+        375500.0,
+        4582500.0
+      ]
+    },
+    "2016_375000e_4583000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_375000e_4583000n_dem.tif",
+      "bytes": 449044,
+      "sha256": "303a34fac67d3507477abf0e5b899c4876eb0bfc23d68b7baa8d690711537651",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        375000.0,
+        0.0,
+        -1.0,
+        4583000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        375000.0,
+        4582500.0,
+        375500.0,
+        4583000.0
+      ]
+    },
+    "2016_375000e_4583500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_375000e_4583500n_dem.tif",
+      "bytes": 47206,
+      "sha256": "8c2182d107afcd0a8de5633cc4f6512bcb4dabfe5c8f8f75f307ff09215231c5",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        375000.0,
+        0.0,
+        -1.0,
+        4583500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        375000.0,
+        4583000.0,
+        375500.0,
+        4583500.0
+      ]
+    },
+    "2016_375000e_4584000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_375000e_4584000n_dem.tif",
+      "bytes": 293261,
+      "sha256": "51e5e351dca242e6c7e0752b285134f59a77815ee16bf5c786447095718d0d96",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        375000.0,
+        0.0,
+        -1.0,
+        4584000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        375000.0,
+        4583500.0,
+        375500.0,
+        4584000.0
+      ]
+    },
+    "2016_412000e_4582000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_412000e_4582000n_dem.tif",
+      "bytes": 71791,
+      "sha256": "b51f2531e0fefed790807a536c487006d9269534a9b87c425a7a9c0e9c275282",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        412000.0,
+        0.0,
+        -1.0,
+        4582000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        412000.0,
+        4581500.0,
+        412500.0,
+        4582000.0
+      ]
+    },
+    "2016_412000e_4582500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_412000e_4582500n_dem.tif",
+      "bytes": 520293,
+      "sha256": "f97c5fee47db383b8e377aed64c835790927024654b6ef5cdeff389f70804d02",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        412000.0,
+        0.0,
+        -1.0,
+        4582500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        412000.0,
+        4582000.0,
+        412500.0,
+        4582500.0
+      ]
+    },
+    "2016_412000e_4583000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_412000e_4583000n_dem.tif",
+      "bytes": 655819,
+      "sha256": "13300ddea7378c1e4e597a0159344520fa8806df7f920c8e9fbb46c2e1839596",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        412000.0,
+        0.0,
+        -1.0,
+        4583000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        412000.0,
+        4582500.0,
+        412500.0,
+        4583000.0
+      ]
+    },
+    "2016_412000e_4583500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_412000e_4583500n_dem.tif",
+      "bytes": 600380,
+      "sha256": "ffece119b36038e3264e5faa297dad37b5919a5295a3c63db67f942f382f1143",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        412000.0,
+        0.0,
+        -1.0,
+        4583500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        412000.0,
+        4583000.0,
+        412500.0,
+        4583500.0
+      ]
+    },
+    "2016_412500e_4582000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_412500e_4582000n_dem.tif",
+      "bytes": 644160,
+      "sha256": "256e9e6047cf7ee2452da0e81e01c4725a3e8cd3eae06bdf5d10708f7d8526b8",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        412500.0,
+        0.0,
+        -1.0,
+        4582000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        412500.0,
+        4581500.0,
+        413000.0,
+        4582000.0
+      ]
+    },
+    "2016_412500e_4582500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_412500e_4582500n_dem.tif",
+      "bytes": 764002,
+      "sha256": "fb8c5b8d31d26dd047ee462b25baa31a0a3c05a0d00701f180e11b1dce186d41",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        412500.0,
+        0.0,
+        -1.0,
+        4582500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        412500.0,
+        4582000.0,
+        413000.0,
+        4582500.0
+      ]
+    },
+    "2016_412500e_4583000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_412500e_4583000n_dem.tif",
+      "bytes": 679211,
+      "sha256": "fd6d9323f3841442ac636a5b5d88e72dd01c58842b309d5acde9eae4df9b0d41",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        412500.0,
+        0.0,
+        -1.0,
+        4583000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        412500.0,
+        4582500.0,
+        413000.0,
+        4583000.0
+      ]
+    },
+    "2016_412500e_4583500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_412500e_4583500n_dem.tif",
+      "bytes": 673410,
+      "sha256": "c6fce76b9430f463946969b4c668338c016884d9aa0bcd9c21374936a5f158b6",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        412500.0,
+        0.0,
+        -1.0,
+        4583500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        412500.0,
+        4583000.0,
+        413000.0,
+        4583500.0
+      ]
+    },
+    "2016_413000e_4582000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_413000e_4582000n_dem.tif",
+      "bytes": 727908,
+      "sha256": "72669e393dfb0655c1bbf81e45f0f41a36b3a6147deae537b781782647f35981",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        413000.0,
+        0.0,
+        -1.0,
+        4582000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        413000.0,
+        4581500.0,
+        413500.0,
+        4582000.0
+      ]
+    },
+    "2016_413000e_4582500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_413000e_4582500n_dem.tif",
+      "bytes": 678792,
+      "sha256": "585d350850ffd61317667508f8d3fd10abea43029490617b580610980d6db3f8",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        413000.0,
+        0.0,
+        -1.0,
+        4582500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        413000.0,
+        4582000.0,
+        413500.0,
+        4582500.0
+      ]
+    },
+    "2016_413000e_4583000n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_413000e_4583000n_dem.tif",
+      "bytes": 665326,
+      "sha256": "0dae8346e3842539dbc8759fc3ee66e215fd5fa96c2f43f8f4b3736b8d6d210b",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        413000.0,
+        0.0,
+        -1.0,
+        4583000.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        413000.0,
+        4582500.0,
+        413500.0,
+        4583000.0
+      ]
+    },
+    "2016_413000e_4583500n_dem.tif": {
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NGS_MA_marthasvineyard_nantucket_DEM_2016_8461/2016_413000e_4583500n_dem.tif",
+      "bytes": 671224,
+      "sha256": "bfcbfdd8e5c1c81cb35f999889b3263d2aec3b124781b9ff375425d3f2f2ccf4",
+      "shape": [
+        500,
+        500
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        413000.0,
+        0.0,
+        -1.0,
+        4583500.0
+      ],
+      "nodata": -3.4028230607370965e+38,
+      "crs": "COMPD_CS[\"NAD_1983_2011_UTM_Zone_19N + NAVD88 height\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "bounds": [
+        413000.0,
+        4583000.0,
+        413500.0,
+        4583500.0
+      ]
+    }
+  }
+}
