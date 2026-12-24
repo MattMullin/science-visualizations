@@ -1,0 +1,31 @@
+#openFlow,#stopFlow,#runFlow{pointer-events:auto;border-radius:26px;min-height:36px;padding:0 14px;background:#8af5e7;color:#031725;font-size:13px}
+#openFlow{margin-left:auto;white-space:nowrap}
+#check{margin-left:0}
+.flowing #tides,.flowing #openFlow,.flowing #pier,.flowing #check,.comparing #openFlow,#simulation{display:none}
+.flowing #simulation{display:block;pointer-events:auto;background:#041827ed;padding:14px 20px 8px}
+.flowing #wetKey{margin-left:auto}
+.flowing #tag{color:#ffce83}
+.flowbar,.series{display:flex;align-items:center;gap:12px}
+#runFlow{width:38px;background:#fff2;color:#8af5e7;font-size:15px}
+.series{margin-left:auto;gap:20px}
+.series button{font-size:14px;min-height:34px}
+.series span{font-weight:500;color:white}
+#graphFlow{position:relative;height:clamp(86px,12vh,156px);margin-top:5px}
+#flowLines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke:none;fill:none}
+#flowTime{position:absolute;inset:0;height:100%;width:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:none}
+#flowCursor{position:absolute;top:4px;bottom:20px;width:1px;background:white;box-shadow:0 0 10px #9bfcff}
+.flowing #pick{font-size:12px;white-space:normal;max-width:min(340px,94vw)}
+#graphFlow:focus-within{outline:1px solid #8af5e7}
+@media(max-width:1000px){.mapline #meta{display:none}.series{gap:10px}.series button{font-size:12px}}
+@media(max-width:760px){
+ .flowbar{flex-wrap:wrap;gap:5px}.series{width:100%;justify-content:space-between;gap:4px}
+ .series button{font-size:11px;gap:3px}#clockFlow{margin-left:auto;font-size:12px}
+ .flowing #simulation{padding:9px 12px 4px}
+ #graphFlow{height:80px;margin-top:0}
+ #openFlow,#check,#pier{padding:0 9px;font-size:11px;white-space:nowrap}
+ body:not(.comparing):not(.flowing) #scale{position:absolute;bottom:100%;left:0;margin-bottom:7px}
+ body:not(.comparing):not(.flowing) #wetKey{left:auto;right:0}
+ #openFlow{margin:0 auto 0 0}
+}
+@media(max-width:375px){#openFlow,#check,#pier{font-size:10px;padding:0 6px}.series button{font-size:10px}}
+@media(max-height:560px){.flowing #simulation{padding:5px 14px}.flowbar{flex-wrap:nowrap}.series{width:auto;margin-left:auto}#graphFlow{height:58px}.flowing .mapline{display:none}}

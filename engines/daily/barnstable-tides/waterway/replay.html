@@ -1,0 +1,17 @@
+<section id="simulation" class="glass">
+ <div class="flowbar">
+  <button id="runFlow" aria-label="Play simulation">▶</button>
+  <button id="stopFlow">Back to Now</button>
+  <b id="clockFlow"></b>
+  <div class="series">
+   <button id="seaPoint">Bay <span></span></button>
+   <button id="harborPoint">Harbor <span></span></button>
+   <button id="creekPoint">Bass Hole <span></span></button>
+  </div>
+ </div>
+ <div id="graphFlow">
+  <svg id="flowLines" aria-hidden="true"></svg>
+  <div id="flowCursor"></div>
+  <input type="range" aria-label="Model time on December 24, 2026, Eastern Standard Time" min="0" max="288" step="1" id="flowTime">
+ </div>
+</section>

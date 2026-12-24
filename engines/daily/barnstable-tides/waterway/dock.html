@@ -1,0 +1,50 @@
+<footer>
+ <div class="mapline">
+  <div id="scale"><span></span><div></div></div>
+  <div id="meta"></div>
+  <div id="wetKey"><i></i><span id="keyText">Model + channels</span><i></i>Wet flats</div>
+  <button id="openFlow">Flow replay</button>
+  <button class="glass" id="check">Compare low tide</button>
+  <button class="glass" id="pier" aria-haspopup="dialog"><i></i><span id="pierLabel">Town Pier gauge</span> ›</button>
+ </div>
+ <section class="glass" id="comparison">
+  <div><b>Satellite · 10 m</b><button id="return">Back to Now</button><b>LiDAR model</b></div>
+  <input type="range" aria-label="Satellite portion of map" id="swipe" min="0" max="100" value="48">
+ </section>
+ <section class="glass" id="tides">
+  <div class="tidehead">
+    <button id="play" aria-label="Play 24 hours" title="Play 24 hours">▶</button>
+    <button id="now" aria-pressed="true">Now</button>
+    <div id="chosen"></div>
+    <div id="turns"></div>
+  </div>
+  <div id="plot">
+   <svg id="chart" aria-hidden="true"></svg>
+   <div id="cursor"><i></i></div>
+   <input id="time" type="range" min="0" max="1440" step="1" value="360" aria-label="Explore 24 hours of predicted tides">
+  </div>
+ </section>
+ <div class="notes"><span id="feed">NOAA · Beach Point</span><span>Not for navigation</span></div>
+</footer>
+<div id="divider"></div>
+<dialog id="gauge" aria-labelledby="gaugeTitle">
+ <div class="ghead"><h2 id="gaugeTitle">Town Pier gauge</h2><button id="dismiss" aria-label="Close gauge">×</button></div>
+ <p id="gstatus" role="status"></p>
+ <a href="https://dashboard.hohonu.io/station/hohonu-41/Town-Pier-Barnstable-Harbor-Barnstable-MA" target="_blank" rel="noopener">Read the latest level on Hohonu ↗</a>
+ <p>Copy the <b>observed</b> height and “Last Updated” age from the pier dashboard. Check the units first.</p>
+ <form id="manual">
+  <label>Height<input id="reading" type="number" inputmode="decimal" step="any" required placeholder="ft"></label>
+  <label>Reference<select id="datum"><option value="ml">ft MLLW</option><option value="ft">ft NAVD88</option><option value="m">m NAVD88</option></select></label>
+  <label>Minutes ago<input id="age" type="number" inputmode="numeric" required min="0" max="14" placeholder="0–14"></label>
+  <button class="apply">Apply reading to map</button>
+ </form>
+ <p id="manualError" role="alert"></p>
+ <button id="disconnect" hidden>Clear gauge and use predictions</button>
+ <details id="auto"><summary>Automatic updates</summary>
+ <p>Requires Hohonu access for station hohonu-41. <a href="https://hohonu.readme.io/reference/authentication-1" target="_blank" rel="noopener">Access instructions ↗</a></p>
+ <form id="connect" autocomplete="off"><input id="auth" type="password" placeholder="Hohonu API key" aria-label="Hohonu API key" autocomplete="off" required><button class="apply">Connect</button></form>
+ <p>Your key goes only to Hohonu and stays in memory until you disconnect or reload. Checks every two minutes while the app is visible.</p>
+ </details>
+ <a id="liveChart" href="https://dashboard.hohonu.io/chart/hohonu-41" target="_blank" rel="noopener noreferrer">View Hohonu’s live chart ↗</a>
+ <p>Now uses the pier elevation for up to 15 minutes. The curve and upcoming tides remain Beach Point predictions in ft MLLW. One gauge cannot measure the whole harbor.</p>
+</dialog>

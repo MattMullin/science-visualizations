@@ -1,0 +1,125 @@
+{
+ "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=naip&bbox=-70.438,41.697,-70.194,41.74&limit=90",
+ "tiles": [
+  {
+   "id": "ma_m_4107023_nw_19_060_20250704",
+   "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2025/ma_060cm_2025/41070/m_4107023_nw_19_060_20250704.tif",
+   "acquisition": "2025-07-04T16:00:00.000000Z",
+   "crs": "EPSG:26919",
+   "windowTransform": [
+    2.4,
+    0.0,
+    395960.4,
+    0.0,
+    -2.4,
+    4622786.4
+   ],
+   "sha256": "aa067959962c1d26fd96699b58cd92f6fadada4977196c25689563b0d826bcb0"
+  },
+  {
+   "id": "ma_m_4107022_nw_19_060_20250704",
+   "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2025/ma_060cm_2025/41070/m_4107022_nw_19_060_20250704.tif",
+   "acquisition": "2025-07-04T16:00:00.000000Z",
+   "crs": "EPSG:26919",
+   "windowTransform": [
+    2.40027014858172,
+    0.0,
+    385557.6,
+    0.0,
+    -2.4,
+    4622944.8
+   ],
+   "sha256": "d3963ce27f3855f051dd9edaa163c8726f0775999259880a9930dcb1f05b83a3"
+  },
+  {
+   "id": "ma_m_4107022_ne_19_060_20250704",
+   "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2025/ma_060cm_2025/41070/m_4107022_ne_19_060_20250704.tif",
+   "acquisition": "2025-07-04T16:00:00.000000Z",
+   "crs": "EPSG:26919",
+   "windowTransform": [
+    2.400270392068499,
+    0.0,
+    390759.0,
+    0.0,
+    -2.400409137401977,
+    4622863.8
+   ],
+   "sha256": "9ffdc5e711a2342938a3a910adb8e752cffa9ef0b59f8b356ac8df02276f5ceb"
+  },
+  {
+   "id": "ma_m_4107021_ne_19_060_20250704",
+   "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2025/ma_060cm_2025/41070/m_4107021_ne_19_060_20250704.tif",
+   "acquisition": "2025-07-04T16:00:00.000000Z",
+   "crs": "EPSG:26919",
+   "windowTransform": [
+    2.400539811066127,
+    0.0,
+    380355.6,
+    0.0,
+    -2.4006130790190734,
+    4623030.0
+   ],
+   "sha256": "12914702b2e8c062fb2f6b7c3edacd0a841f15640c55f8acc8485d439de3f3c1"
+  },
+  {
+   "id": "ma_m_4107023_nw_19_030_20230822_20231116",
+   "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107023_nw_19_030_20230822_20231116.tif",
+   "acquisition": "2023-08-22T16:00:00Z",
+   "crs": "EPSG:26919",
+   "windowTransform": [
+    2.4001221001221,
+    0.0,
+    395672.1,
+    0.0,
+    -2.4,
+    4623074.4
+   ],
+   "sha256": "b3a4f61d56175461f2104ac9512148ea2c63ac36559497221a8e1be0d9436159"
+  },
+  {
+   "id": "ma_m_4107022_nw_19_030_20230822_20231116",
+   "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107022_nw_19_030_20230822_20231116.tif",
+   "acquisition": "2023-08-22T16:00:00Z",
+   "crs": "EPSG:26919",
+   "windowTransform": [
+    2.400243803331979,
+    0.0,
+    385269.3,
+    0.0,
+    -2.4000944881889765,
+    4623233.1
+   ],
+   "sha256": "ad8a6ebcbdd5483dac9ea3cf85aa14f4e1b9a29514833f4fe78831f0fbc313fe"
+  },
+  {
+   "id": "ma_m_4107022_ne_19_030_20230822_20231116",
+   "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107022_ne_19_030_20230822_20231116.tif",
+   "acquisition": "2023-08-22T16:00:00Z",
+   "crs": "EPSG:26919",
+   "windowTransform": [
+    2.4002440016266773,
+    0.0,
+    390470.7,
+    0.0,
+    -2.400378190986448,
+    4623151.8
+   ],
+   "sha256": "3c5c88c6753ba5502fa33bec9a413bb9a697dc4f81c01bb3261eede159b122da"
+  },
+  {
+   "id": "ma_m_4107021_ne_19_030_20230822_20231116",
+   "source": "https://naipeuwest.blob.core.windows.net/naip/v002/ma/2023/ma_030cm_2023/41070/m_4107021_ne_19_030_20230822_20231116.tif",
+   "acquisition": "2023-08-22T16:00:00Z",
+   "crs": "EPSG:26919",
+   "windowTransform": [
+    2.400487210718636,
+    0.0,
+    380067.6,
+    0.0,
+    -2.400566750629723,
+    4623318.0
+   ],
+   "sha256": "041b91256b69a851623e6200101c63063aeefd202f171cb8de868da4e6b40d14"
+  }
+ ]
+}

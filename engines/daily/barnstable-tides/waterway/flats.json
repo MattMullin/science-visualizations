@@ -1,0 +1,83 @@
+{
+  "scenes": [
+    {
+      "id": "S2B_19TCG_20250602_0_L2A",
+      "stac": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/T/CG/2025/6/S2B_19TCG_20250602_0_L2A/S2B_19TCG_20250602_0_L2A.json",
+      "captured": "2025-06-02T15:41:30.020000+00:00",
+      "noaaLowUTC": "2025-06-02T15:42:00+00:00",
+      "noaaLow_mMLLW": 0.204,
+      "SCL": {
+        "source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/T/CG/2025/6/S2B_19TCG_20250602_0_L2A/SCL.tif",
+        "window": [
+          4020,
+          3814,
+          1024,
+          358
+        ],
+        "sha256Bands": "b786d56b0fd012869378960c6ca4dd0927e7314d05addb9ac411291aca3c4616"
+      },
+      "class6CellsEast": 7137
+    },
+    {
+      "id": "S2C_19TCG_20250816_0_L2A",
+      "stac": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/T/CG/2025/8/S2C_19TCG_20250816_0_L2A/S2C_19TCG_20250816_0_L2A.json",
+      "captured": "2025-08-16T15:41:48.765000+00:00",
+      "noaaLowUTC": "2025-08-16T15:47:00+00:00",
+      "noaaLow_mMLLW": 0.195,
+      "SCL": {
+        "source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/T/CG/2025/8/S2C_19TCG_20250816_0_L2A/SCL.tif",
+        "window": [
+          4020,
+          3814,
+          1024,
+          358
+        ],
+        "sha256Bands": "e07f00f8be60f0b332461a81cb4f2c9d28b7b1cef34ae0a9aff8b67f9840ec33"
+      },
+      "class6CellsEast": 7151,
+      "TCI": {
+        "source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/T/CG/2025/8/S2C_19TCG_20250816_0_L2A/TCI.tif",
+        "window": [
+          8040,
+          7628,
+          2048,
+          717
+        ],
+        "sha256Bands": "adfc0ad579133603f98499e7c71dc99984eacb2d24b185dfe3e092be0464348d"
+      }
+    },
+    {
+      "id": "S2C_19TCG_20260423_0_L2A",
+      "stac": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/T/CG/2026/4/S2C_19TCG_20260423_0_L2A/S2C_19TCG_20260423_0_L2A.json",
+      "captured": "2026-04-23T15:41:29.736000+00:00",
+      "noaaLowUTC": "2026-04-23T15:26:00+00:00",
+      "noaaLow_mMLLW": -0.014,
+      "SCL": {
+        "source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/T/CG/2026/4/S2C_19TCG_20260423_0_L2A/SCL.tif",
+        "window": [
+          4020,
+          3814,
+          1024,
+          358
+        ],
+        "sha256Bands": "c1deb0e21e9094b4b9e1841158e1f8fcfb007dea1e0e34a344e7dad4dc0d55a8"
+      },
+      "class6CellsEast": 7205
+    }
+  ],
+  "credit": "Contains modified Copernicus Sentinel data (2025, 2026). Sentinel-2 L2A COGs via AWS Open Data.",
+  "crs": "WGS 84 / UTM zone 19N, EPSG:32619",
+  "eastBounds": [
+    394600,
+    4619560,
+    396900,
+    4621160
+  ],
+  "eastPixels": 9200,
+  "consensusEast": 7175,
+  "method": "Class 6 on at least two of three 20 m SCL scenes near predicted low water. Historical wet-flat indication only, not a present shoreline or depth. The 10 m August TCI is displayed separately. UTM grid alignment approximate to within a source pixel.",
+  "files": {
+    "august.jpg": "b5f125fa26f6dbc06b675015d1ff5aeeaf49ed36af9e6332951dc9d991ca9b2a",
+    "flats-mask.png": "56333533adabbb922504ea6957067b956c5e7525641238f0de545b7d8e9097a4"
+  }
+}

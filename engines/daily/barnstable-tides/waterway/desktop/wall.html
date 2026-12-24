@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Barnstable Tides</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#041322;color:#fff;font:500 clamp(14px,1vw,27px)/1.3 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+canvas,.shade{position:fixed;inset:0;width:100%;height:100%}
+.shade{background:linear-gradient(90deg,#03152755,transparent 25%),radial-gradient(ellipse 48% 55% at 95% 97%,#021629ed,transparent 90%),linear-gradient(0deg,#02132180,transparent 23%)}
+aside{position:fixed;bottom:8.4vh;right:4.5vw;text-align:right;text-shadow:0 1px 6px #031626ad}
+#clock{position:fixed;top:0;right:0;padding:5.6vh 4.5vw 12vh 15vw;text-align:right;text-shadow:0 1px 7px #031626ac;background:radial-gradient(ellipse at top right,#021629ad,transparent 72%)}
+#digits{font-weight:350;font-size:3.5em;letter-spacing:-.045em;line-height:1.08}
+#period{font-size:1em;margin-left:.55em;font-weight:600}
+#date{font-size:.86em;color:#e3f4f7;margin-top:.4em}
+body.quiet #clock{display:none}
+#place{font-size:1.22em;letter-spacing:.005em;font-weight:600}
+#height{font-size:4.05em;letter-spacing:-.06em;line-height:1.12;font-weight:350}
+#unit{font-size:.94em;font-weight:500;margin-left:.28em}
+#next{margin-top:.36em}
+#ref{color:#d5eef1;font-size:.76em;margin-top:.35em}
+svg{width:14.3em;height:2.1em;display:block;margin:.62em 0 .3em auto}
+#status{position:absolute;top:48%;width:100%;text-align:center}
+body.quiet aside,body.quiet .shade{display:none}
+</style></head><body><canvas id="map"></canvas><div class="shade"></div>
+<header id="clock"><time id="localNow"><span id="digits"></span><span id="period"></span></time><div id="date"></div></header>
+<aside><div id="place"></div>
+<div><span id="height"></span> <span id="unit">ft MLLW</span></div>
+<svg viewBox="0 0 286 42"><path id="line" fill="none" stroke="#ffffff88" stroke-width="1.8"/><path id="future" fill="none" stroke="#92f1e7" stroke-width="2.2"/><circle id="dot" r="4.6" fill="#fff" stroke="#026775" stroke-width="1.4"/></svg>
+<div id="next"></div><div id="ref"></div></aside>
+<div id="status">Loading tide map…</div><input hidden type="checkbox" checked id="channels"><div hidden id="pick"></div>

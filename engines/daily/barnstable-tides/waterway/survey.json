@@ -1,0 +1,4313 @@
+{
+ "source": "USACE NCMP 2018 East Coast topobathymetric DEM, Massachusetts, via NOAA Digital Coast. Federal public data. Unsuitable for navigation.",
+ "dates": "2018-05-09 to 2018-08-27 (statewide collection window)",
+ "nativeSpacing": 1,
+ "units": "m",
+ "vertical": "NAVD88 GEOID12B",
+ "horizontal": "NAD83(2011) UTM zone 19N, EPSG:6348",
+ "vrt": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/USACE_EastCoast_DEM_2018_m8691_EPSG-6348.vrt",
+ "vrtSHA256": "94ef1efc88590e571c1940e4c1c7b00eb4b8a6907d39c7b521e53994576cabda",
+ "width": 20480,
+ "height": 7168,
+ "transform": [
+  1.0,
+  0.0,
+  380398.5,
+  0.0,
+  -1.0,
+  4623764.5
+ ],
+ "corners": [
+  [
+   -70.43867070429182,
+   41.75670820338193
+  ],
+  [
+   -70.1923762015196,
+   41.75952864504968
+  ],
+  [
+   -70.19118310487266,
+   41.694979769489365
+  ],
+  [
+   -70.4372313534968,
+   41.69216567466473
+  ]
+ ],
+ "window": [
+  58400,
+  293300,
+  20480,
+  7168
+ ],
+ "inputs": [
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8020_BareEarth_1mGrid.tif",
+   "bytes": 677127,
+   "sha256": "964782509de72c10b9a9b668a7b27d0fb690200ce12f0823ed41bb0bb4594122",
+   "bounds": [
+    380380.5,
+    4620580.5,
+    381000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8021_BareEarth_1mGrid.tif",
+   "bytes": 3288095,
+   "sha256": "fd6bb8542f57cabcd6addf0426f3c34919b050217559fc481510dfdddf67b631",
+   "bounds": [
+    379998.5,
+    4620998.5,
+    381000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8022_BareEarth_1mGrid.tif",
+   "bytes": 3764523,
+   "sha256": "32084cab49917bb77362cd09fba3ae4fa05521ef2904b9a6edc2891ce02ff69e",
+   "bounds": [
+    379998.5,
+    4621998.5,
+    381000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8023_BareEarth_1mGrid.tif",
+   "bytes": 3431217,
+   "sha256": "2e8aeef5ea032c93e595ec898b01035d6f1d51aa8d430e6d14bb0d316ba8978c",
+   "bounds": [
+    379998.5,
+    4622998.5,
+    381000.5,
+    4624000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8119_BareEarth_1mGrid.tif",
+   "bytes": 296814,
+   "sha256": "df3413f2ca6400af8dd23342931ff1ceb8f1907f390c3b62afe13e51397cf6c2",
+   "bounds": [
+    381616.5,
+    4619708.5,
+    382000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8120_BareEarth_1mGrid.tif",
+   "bytes": 2802435,
+   "sha256": "a1b8b9096b5b60a084b5932a3a1a7697c66b56dbbb3592db490c6e926e4451e3",
+   "bounds": [
+    380998.5,
+    4619998.5,
+    382000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8122_BareEarth_1mGrid.tif",
+   "bytes": 3778022,
+   "sha256": "19c6f1e219a2d338ae226c8eecce428770be3ce82a9e30b4f6d7d6d53f650fb1",
+   "bounds": [
+    380998.5,
+    4621998.5,
+    382000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8123_BareEarth_1mGrid.tif",
+   "bytes": 3206800,
+   "sha256": "315718201e9371175bd5a46884fcb0c751efe094f623fd5ce829cae0329736c8",
+   "bounds": [
+    380998.5,
+    4622998.5,
+    382000.5,
+    4624000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8121_BareEarth_1mGrid.tif",
+   "bytes": 3723969,
+   "sha256": "ecaea545809aa3dfc2b3ffad5bb4ff573b085f77f1b52bdff7b689cb5bdf1e8a",
+   "bounds": [
+    380998.5,
+    4620998.5,
+    382000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8219_BareEarth_1mGrid.tif",
+   "bytes": 1842717,
+   "sha256": "256a75afb376aadd0d1dd75d691e0a77bb5ea5c2f9cd6d18e0ae236597d3dc2b",
+   "bounds": [
+    381998.5,
+    4619150.5,
+    383000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8220_BareEarth_1mGrid.tif",
+   "bytes": 3691239,
+   "sha256": "5ab0d2bd7fd89d0bd1412b638009a450b375ecfa41df677c41e1481ddc4bff62",
+   "bounds": [
+    381998.5,
+    4619998.5,
+    383000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8221_BareEarth_1mGrid.tif",
+   "bytes": 3441235,
+   "sha256": "b174d51736a858acc4584e542605b22779c0aebe596f7ace82517cdf1550026e",
+   "bounds": [
+    381998.5,
+    4620998.5,
+    383000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8222_BareEarth_1mGrid.tif",
+   "bytes": 3516374,
+   "sha256": "5987d77ba7633e8e2d55dfc3059b55ff125b666f8da79384eb7e06e102850ddd",
+   "bounds": [
+    381998.5,
+    4621998.5,
+    383000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8223_BareEarth_1mGrid.tif",
+   "bytes": 2032353,
+   "sha256": "f57bec3c27ca80334cc1f52f9dd5c5a2f2f678d63586692d2049b81dd9928015",
+   "bounds": [
+    381998.5,
+    4622998.5,
+    383000.5,
+    4623891.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8318_BareEarth_1mGrid.tif",
+   "bytes": 889518,
+   "sha256": "9f44996e7b32f20f29d92fe01e99ebc6300f86cf1d719ef8b0fcd920814fe91b",
+   "bounds": [
+    383005.5,
+    4618290.5,
+    384000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8319_BareEarth_1mGrid.tif",
+   "bytes": 3002662,
+   "sha256": "80ca3184e030258e5fc4cf9938cf944281d6d288381c96324cdc8287804af743",
+   "bounds": [
+    382998.5,
+    4618998.5,
+    384000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8320_BareEarth_1mGrid.tif",
+   "bytes": 3748675,
+   "sha256": "9fd19959710e5029add4ea886ce68fc6c47f3e140e7096adf14cb63e57a801f5",
+   "bounds": [
+    382998.5,
+    4619998.5,
+    384000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8323_BareEarth_1mGrid.tif",
+   "bytes": 677722,
+   "sha256": "9485e54af4eff184b8839ed7391ff8a229ecc56bc253d4ed956aea5c8ea81ebe",
+   "bounds": [
+    382998.5,
+    4622998.5,
+    383959.5,
+    4623520.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8321_BareEarth_1mGrid.tif",
+   "bytes": 3356752,
+   "sha256": "9bb4e1bfdcf27d0d1c89f85cd99e9e545048856a46d663756c5809077f19c7fb",
+   "bounds": [
+    382998.5,
+    4620998.5,
+    384000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8322_BareEarth_1mGrid.tif",
+   "bytes": 3399439,
+   "sha256": "228530a4eba62a937b14999caaf63d88d1cf7416c991ecbec51ff1e87264597c",
+   "bounds": [
+    382998.5,
+    4621998.5,
+    384000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8417_BareEarth_1mGrid.tif",
+   "bytes": 166260,
+   "sha256": "77a0f5ad19808e1f1192583630ec1f49232cf3e43a50af2b2b45cd16e8a6cba3",
+   "bounds": [
+    384564.5,
+    4617821.5,
+    385000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8418_BareEarth_1mGrid.tif",
+   "bytes": 2416398,
+   "sha256": "ae0b42076512d4f2499f7539172d8cf35628bcb9e9595c573682f5d29d6da045",
+   "bounds": [
+    383998.5,
+    4617998.5,
+    385000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8419_BareEarth_1mGrid.tif",
+   "bytes": 3668921,
+   "sha256": "c7629799bd55a3cbd9626a65899db3c85b872e0b081a899158d99c3f61ffbcd0",
+   "bounds": [
+    383998.5,
+    4618998.5,
+    385000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8421_BareEarth_1mGrid.tif",
+   "bytes": 3646431,
+   "sha256": "77969adf49b8dd1b16fb500a6dad46c857b7a44fc687e66793f003f97353cf05",
+   "bounds": [
+    383998.5,
+    4620998.5,
+    385000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8420_BareEarth_1mGrid.tif",
+   "bytes": 3776902,
+   "sha256": "806356455ae4de29e597cdf739617db26dc1366af3d7dce6cb98ca3aea01f46a",
+   "bounds": [
+    383998.5,
+    4619998.5,
+    385000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8422_BareEarth_1mGrid.tif",
+   "bytes": 2820064,
+   "sha256": "6620b9d0e25786964007f53f12532fbc0b76126ee38c84e96242fc0c67305c21",
+   "bounds": [
+    383998.5,
+    4621998.5,
+    385000.5,
+    4622963.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8517_BareEarth_1mGrid.tif",
+   "bytes": 1090342,
+   "sha256": "fe240b5f218f1de7b1e90dfdb74b91b64eecb6d67d9e1461ce731bec01ef626d",
+   "bounds": [
+    384998.5,
+    4617390.5,
+    386000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8519_BareEarth_1mGrid.tif",
+   "bytes": 3766347,
+   "sha256": "9c0627715661567da2819e006e4697b8a7515ae4228e6e7e9b3a2ce973427d8b",
+   "bounds": [
+    384998.5,
+    4618998.5,
+    386000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8518_BareEarth_1mGrid.tif",
+   "bytes": 3549191,
+   "sha256": "98af8cd39caec8119603681e1f7f4671444e133401ef3d4cac21a32b6294b67f",
+   "bounds": [
+    384998.5,
+    4617998.5,
+    386000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8521_BareEarth_1mGrid.tif",
+   "bytes": 3738349,
+   "sha256": "3608d1ea36ea9eb9170f9a8b434a1855e9c170a7c5b5575622bc611f3a253e0b",
+   "bounds": [
+    384998.5,
+    4620998.5,
+    386000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8520_BareEarth_1mGrid.tif",
+   "bytes": 3681637,
+   "sha256": "30e7333f9cf57a20eb085b29ddbaa304cb5875c8ad06602aadea24abd849634f",
+   "bounds": [
+    384998.5,
+    4619998.5,
+    386000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8522_BareEarth_1mGrid.tif",
+   "bytes": 2113635,
+   "sha256": "ebc0638fe3a9266b75647ea96895e9848411bc078756fdc477bab6c44cb246e7",
+   "bounds": [
+    384998.5,
+    4621998.5,
+    386000.5,
+    4622763.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8617_BareEarth_1mGrid.tif",
+   "bytes": 3122191,
+   "sha256": "eee171f23b628675b48af37f79dadbed9c82997c09caf72dd09ae5501c76b2e1",
+   "bounds": [
+    385998.5,
+    4617139.5,
+    387000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8618_BareEarth_1mGrid.tif",
+   "bytes": 3704592,
+   "sha256": "06b33c4eca86bd241af3c2df5e81354b1cb7831743387594db9c59321b79ff1e",
+   "bounds": [
+    385998.5,
+    4617998.5,
+    387000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8620_BareEarth_1mGrid.tif",
+   "bytes": 3521586,
+   "sha256": "eb0cb5be5e3a17773369dda8c2c94e75dfe3da4becab9a9edb76654680748fda",
+   "bounds": [
+    385998.5,
+    4619998.5,
+    387000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8619_BareEarth_1mGrid.tif",
+   "bytes": 3773788,
+   "sha256": "28f39a55b764cd1f192365ad745b75e78825a8fae37cb81ed3e4dc027f462036",
+   "bounds": [
+    385998.5,
+    4618998.5,
+    387000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8622_BareEarth_1mGrid.tif",
+   "bytes": 1900860,
+   "sha256": "90f1790b88a102779744489643c6ee47cd54acc5a04b79fd0ded4f4507c0c8f4",
+   "bounds": [
+    385998.5,
+    4621998.5,
+    387000.5,
+    4622622.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8621_BareEarth_1mGrid.tif",
+   "bytes": 3672430,
+   "sha256": "a85b1437262d843aa744e1c91c370ff88b10a5cdf3f0eacba6f5451242c1d87a",
+   "bounds": [
+    385998.5,
+    4620998.5,
+    387000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8720_BareEarth_1mGrid.tif",
+   "bytes": 3749661,
+   "sha256": "e64eb2666847797fd5d6664d9817a507f13adefd1f3111330956ce8f3cc93719",
+   "bounds": [
+    386998.5,
+    4619998.5,
+    388000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8717_BareEarth_1mGrid.tif",
+   "bytes": 3306836,
+   "sha256": "280f97f7194319b94079b9ae40753971a2445ea9173338d4721fad9b8092284d",
+   "bounds": [
+    386998.5,
+    4617076.5,
+    388000.5,
+    4617999.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8718_BareEarth_1mGrid.tif",
+   "bytes": 3823277,
+   "sha256": "b8d14a2456ecd58b28faa33d37e104949e7e7f364dc5e39015dea49f9395172b",
+   "bounds": [
+    386998.5,
+    4617998.5,
+    388000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8719_BareEarth_1mGrid.tif",
+   "bytes": 3735362,
+   "sha256": "9cd341c3ab5db2cfba2e1281afc01a2073bb55df4699b7990e08efb3ff440c8a",
+   "bounds": [
+    386998.5,
+    4618998.5,
+    388000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8722_BareEarth_1mGrid.tif",
+   "bytes": 1874900,
+   "sha256": "f29d0c86c9229c3862d480f62bd4e62ab44fb759e1efad8a5a312fa9dee8f3d1",
+   "bounds": [
+    386998.5,
+    4621998.5,
+    388000.5,
+    4622739.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8721_BareEarth_1mGrid.tif",
+   "bytes": 3606070,
+   "sha256": "7bea9f48aa3510499bc9d99f46c7d2666e24325039afc1d7766453adea09e823",
+   "bounds": [
+    386998.5,
+    4620998.5,
+    388000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8819_BareEarth_1mGrid.tif",
+   "bytes": 3885792,
+   "sha256": "6d8705e4383f2ed83b940f97cbec6fc1143520f74e2c2f1a6dbcbf64cb816ad6",
+   "bounds": [
+    387998.5,
+    4618998.5,
+    389000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8817_BareEarth_1mGrid.tif",
+   "bytes": 3435822,
+   "sha256": "75884fb8e53849c94ef78947e1d089d024e3f0fadd5623bca3793da7be338ade",
+   "bounds": [
+    387998.5,
+    4617062.5,
+    389000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8818_BareEarth_1mGrid.tif",
+   "bytes": 4018362,
+   "sha256": "d7a9ff2a362505b045eb99d0ae5a2fad96d0fb7abb7bc5209f6189adb633a55d",
+   "bounds": [
+    387998.5,
+    4617998.5,
+    389000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8820_BareEarth_1mGrid.tif",
+   "bytes": 3879875,
+   "sha256": "aff13d5b489b5791e4da932d70684fffe574a86ac0851ef746b5f4df89eb74c0",
+   "bounds": [
+    387998.5,
+    4619998.5,
+    389000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8821_BareEarth_1mGrid.tif",
+   "bytes": 3557079,
+   "sha256": "1ed98137ef3d44d2647d61701b95024a33ede172a8bf5bed2b1d6a44ed3fbdc8",
+   "bounds": [
+    387998.5,
+    4620998.5,
+    389000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8822_BareEarth_1mGrid.tif",
+   "bytes": 2270293,
+   "sha256": "2e5c88b2b746f67cef5a79b1931aa1cd4258ac4dfdcdbe17bd1446573fbd1c16",
+   "bounds": [
+    387998.5,
+    4621998.5,
+    389000.5,
+    4622925.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8916_BareEarth_1mGrid.tif",
+   "bytes": 6048,
+   "sha256": "7afafff1c4d9c0b71f4ab16773db53acab66f5c30adbed2bae18fda359ad3b02",
+   "bounds": [
+    389894.5,
+    4616982.5,
+    389999.5,
+    4617000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8917_BareEarth_1mGrid.tif",
+   "bytes": 3345502,
+   "sha256": "11e21fb345b42114ce4f1c59c38c9c1d301179a33552ae4ae1ec60a94e1268e2",
+   "bounds": [
+    388998.5,
+    4616998.5,
+    390000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8918_BareEarth_1mGrid.tif",
+   "bytes": 3868425,
+   "sha256": "37a5d28b1e69886c65e01b47a8a4a50e6aa3181f1a065f85bd78a667a350e590",
+   "bounds": [
+    388998.5,
+    4617998.5,
+    390000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8923_BareEarth_1mGrid.tif",
+   "bytes": 4312,
+   "sha256": "0be2f7bab43eb8e7319c5d7b6dde2f778b161ebd5665b88557da0562ad6c8fe6",
+   "bounds": [
+    389358.5,
+    4622998.5,
+    389996.5,
+    4623025.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8921_BareEarth_1mGrid.tif",
+   "bytes": 3518718,
+   "sha256": "3d95082160e265ff32e12c3c28be5f3bec2c66e0278a709068ced45950b626e9",
+   "bounds": [
+    388998.5,
+    4620998.5,
+    390000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8919_BareEarth_1mGrid.tif",
+   "bytes": 3805004,
+   "sha256": "603d8fc7c1a8c9a7ff105505b332ee824a300941e17f891f76f147917ffe9cf8",
+   "bounds": [
+    388998.5,
+    4618998.5,
+    390000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8920_BareEarth_1mGrid.tif",
+   "bytes": 3896471,
+   "sha256": "112d4444e280b81d50130334e3b9ad099b28ba0823d2a04f36659d6596d5facb",
+   "bounds": [
+    388998.5,
+    4619998.5,
+    390000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG8922_BareEarth_1mGrid.tif",
+   "bytes": 2997842,
+   "sha256": "3c0d996c483c6a3124171977b76834b7769a03afef7baa32245767e9eea63ff3",
+   "bounds": [
+    388998.5,
+    4621998.5,
+    390000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9016_BareEarth_1mGrid.tif",
+   "bytes": 101179,
+   "sha256": "1dd40d9e48402107fcdec14f9d472de365ff323a0c4f2c464162d8af95f71b2a",
+   "bounds": [
+    389998.5,
+    4616901.5,
+    391000.5,
+    4617000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9017_BareEarth_1mGrid.tif",
+   "bytes": 3351325,
+   "sha256": "be3081c494188ebe28bade34427b4a06cdf37c9b35481c9924efb02989f6a3e1",
+   "bounds": [
+    389998.5,
+    4616998.5,
+    391000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9020_BareEarth_1mGrid.tif",
+   "bytes": 3877752,
+   "sha256": "d810dda819d88a9758427e67b7c07a0028077e76d0757cf370a25b7859f9200a",
+   "bounds": [
+    389998.5,
+    4619998.5,
+    391000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9019_BareEarth_1mGrid.tif",
+   "bytes": 3898001,
+   "sha256": "c94f8414d37888d32d098e14a87c4e9d760491bc4414babfb76c831af3d6987f",
+   "bounds": [
+    389998.5,
+    4618998.5,
+    391000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9022_BareEarth_1mGrid.tif",
+   "bytes": 3045240,
+   "sha256": "b4033b41d244baa033c3840865a73993087d0c3eb4e8b09160f8b96b84e42542",
+   "bounds": [
+    389998.5,
+    4621998.5,
+    391000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9018_BareEarth_1mGrid.tif",
+   "bytes": 3686750,
+   "sha256": "924b60b563fb8c5de78c4bff45cf0461a937ede0b101b98a2b5a73ae1da1ff14",
+   "bounds": [
+    389998.5,
+    4617998.5,
+    391000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9023_BareEarth_1mGrid.tif",
+   "bytes": 19583,
+   "sha256": "60355fc612fff85145c6a829ee2881165ccfceacf263fec5d262b1b509515672",
+   "bounds": [
+    390000.5,
+    4622998.5,
+    390833.5,
+    4623089.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9021_BareEarth_1mGrid.tif",
+   "bytes": 3475588,
+   "sha256": "871936fbf106cde896d9e390f93b9b3dacef4c7bc0f258621cef48c3801e93fb",
+   "bounds": [
+    389998.5,
+    4620998.5,
+    391000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9116_BareEarth_1mGrid.tif",
+   "bytes": 204755,
+   "sha256": "d259435a0686ebf29dfb872a060d944e1dc45ef62501bc196546f0607fa9a60e",
+   "bounds": [
+    390998.5,
+    4616900.5,
+    392000.5,
+    4616999.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9120_BareEarth_1mGrid.tif",
+   "bytes": 3922488,
+   "sha256": "14aa35f861968987efb95641b1d3273b1a216035eaec3ab1349f2eb2210b8302",
+   "bounds": [
+    390998.5,
+    4619998.5,
+    392000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9118_BareEarth_1mGrid.tif",
+   "bytes": 3760469,
+   "sha256": "5c76660c71c201975f1dd3f6051b3f06ed15819eba681842651dde3cfed3f7fa",
+   "bounds": [
+    390998.5,
+    4617998.5,
+    392000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9117_BareEarth_1mGrid.tif",
+   "bytes": 3555014,
+   "sha256": "b292aae3aafa311a13322c576626596d46e37171f6653e187c18c0a60383c8e9",
+   "bounds": [
+    390998.5,
+    4616998.5,
+    392000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9121_BareEarth_1mGrid.tif",
+   "bytes": 3494583,
+   "sha256": "0f90187f41eab605ae0ad7d04e8b9b5915ca774b2877cd25f3de48842b72440f",
+   "bounds": [
+    390998.5,
+    4620998.5,
+    392000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9119_BareEarth_1mGrid.tif",
+   "bytes": 3895913,
+   "sha256": "43ca9dd6ce41662f52e1294f51de9ccd0b71f3afd3d333da3030848bbe92f8f6",
+   "bounds": [
+    390998.5,
+    4618998.5,
+    392000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9123_BareEarth_1mGrid.tif",
+   "bytes": 146100,
+   "sha256": "cdaf1a09ffb654673b285980be41053ea3028be21b7fcf98525acda7469a8559",
+   "bounds": [
+    391259.5,
+    4622998.5,
+    392000.5,
+    4623240.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9122_BareEarth_1mGrid.tif",
+   "bytes": 3229413,
+   "sha256": "243daa9d1984186759b9818f543d8803eb60db362d71d6f6838175af46b0ed35",
+   "bounds": [
+    390998.5,
+    4621998.5,
+    392000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9216_BareEarth_1mGrid.tif",
+   "bytes": 34905,
+   "sha256": "d8df6556f712e3fc1ed1fba0fd0c56006b5bd46a42b5f24791e673937527786f",
+   "bounds": [
+    391998.5,
+    4616910.5,
+    392164.5,
+    4617000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9218_BareEarth_1mGrid.tif",
+   "bytes": 3681631,
+   "sha256": "a67b592ccab252a92a93e3097030997d0f42916d95749a6529cbf2e1d0ac8b3f",
+   "bounds": [
+    391998.5,
+    4617998.5,
+    393000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9217_BareEarth_1mGrid.tif",
+   "bytes": 3243482,
+   "sha256": "a44b3ab0e9b200998743c1ee6d76211aa185adb2887e91b7327cafdd056af6d3",
+   "bounds": [
+    391998.5,
+    4616998.5,
+    393000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9219_BareEarth_1mGrid.tif",
+   "bytes": 3692035,
+   "sha256": "9b57ffe3a34add74847a96ed49b304896a18eb273d3b5eb88e94c2014db7e93a",
+   "bounds": [
+    391998.5,
+    4618998.5,
+    393000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9221_BareEarth_1mGrid.tif",
+   "bytes": 3518452,
+   "sha256": "74af19df4812c0082acdb452b1a7038ebbab97a529bced20053c2ef57f29d101",
+   "bounds": [
+    391998.5,
+    4620998.5,
+    393000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9222_BareEarth_1mGrid.tif",
+   "bytes": 3243919,
+   "sha256": "12de862f266f8195f4e6275c70a16f6265cac1dba4d700ae8b909eabedd3e211",
+   "bounds": [
+    391998.5,
+    4621998.5,
+    393000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9220_BareEarth_1mGrid.tif",
+   "bytes": 3914631,
+   "sha256": "4f5e1636b3879406b22e43496c13ca2178258956c01d10d04ebe22785d69957b",
+   "bounds": [
+    391998.5,
+    4619998.5,
+    393000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9223_BareEarth_1mGrid.tif",
+   "bytes": 814910,
+   "sha256": "a993a9c45ac8bdc27962b2f37b61efe8a09575ab3782b0c0aca858a0fe4ea580",
+   "bounds": [
+    391998.5,
+    4622998.5,
+    393000.5,
+    4623319.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9317_BareEarth_1mGrid.tif",
+   "bytes": 2542908,
+   "sha256": "379939de972ca10809f6227d4cb09e6cc2a04bc53b46f24372840240e43f48f1",
+   "bounds": [
+    392998.5,
+    4617103.5,
+    394000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9318_BareEarth_1mGrid.tif",
+   "bytes": 3695400,
+   "sha256": "37c2fa556eabf080903fdae8b9043787dde4684984a7b01c797123b18ab1e977",
+   "bounds": [
+    392998.5,
+    4617998.5,
+    394000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9323_BareEarth_1mGrid.tif",
+   "bytes": 894076,
+   "sha256": "42176524542feb36138d1caae294973d1f93fc1a9a0517c861634532425582f0",
+   "bounds": [
+    392998.5,
+    4622998.5,
+    394000.5,
+    4623305.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9322_BareEarth_1mGrid.tif",
+   "bytes": 3415600,
+   "sha256": "74373e3b77613bef690ff7c653e4217b1057a50f9479de4e3ecf0e27784cef70",
+   "bounds": [
+    392998.5,
+    4621998.5,
+    394000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9319_BareEarth_1mGrid.tif",
+   "bytes": 3735038,
+   "sha256": "1dc03aa7cb32083bc0d33ef63b1e42d4b87b29959b15bb9c5f29d29ae2c1c1f3",
+   "bounds": [
+    392998.5,
+    4618998.5,
+    394000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9320_BareEarth_1mGrid.tif",
+   "bytes": 3868337,
+   "sha256": "9fd2fa00d571332de136871fcfeabf0b644c0d1be78b5c44009db5af233bc822",
+   "bounds": [
+    392998.5,
+    4619998.5,
+    394000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9321_BareEarth_1mGrid.tif",
+   "bytes": 3628064,
+   "sha256": "de58e8726730cee99fb258087933033e729482839d4d4912819c74b0c850c91f",
+   "bounds": [
+    392998.5,
+    4620998.5,
+    394000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9418_BareEarth_1mGrid.tif",
+   "bytes": 3810997,
+   "sha256": "63ca7461953f39489e06ce779473215bda4ed5449d291dab38ae30a69a493d13",
+   "bounds": [
+    393998.5,
+    4617998.5,
+    395000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9417_BareEarth_1mGrid.tif",
+   "bytes": 2241052,
+   "sha256": "d0dfd7c7b6abee67580183558a92cc6ef946f22be9cfa9f37c12fa13463ce40d",
+   "bounds": [
+    393998.5,
+    4617254.5,
+    395000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9419_BareEarth_1mGrid.tif",
+   "bytes": 3650482,
+   "sha256": "c76d8f627147e94c28156f2b527ac091351355a4888ad3385bb5d7dd0ed8e9b5",
+   "bounds": [
+    393998.5,
+    4618998.5,
+    395000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9420_BareEarth_1mGrid.tif",
+   "bytes": 3653408,
+   "sha256": "99b9e662a8cb3a4a2e004a71f1a8afcaac9e1a08eb29236a49f05d20c554d20c",
+   "bounds": [
+    393998.5,
+    4619998.5,
+    395000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9423_BareEarth_1mGrid.tif",
+   "bytes": 768621,
+   "sha256": "a332fe02fe8fff760c3f27c87f633ca54eeca0e81b9efc46226c2a61375e4483",
+   "bounds": [
+    393998.5,
+    4622998.5,
+    395000.5,
+    4623269.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9422_BareEarth_1mGrid.tif",
+   "bytes": 3485196,
+   "sha256": "ecacf210d9fa9deabc76f56f93325882f22476a6cb30237cd929d999645f2514",
+   "bounds": [
+    393998.5,
+    4621998.5,
+    395000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9421_BareEarth_1mGrid.tif",
+   "bytes": 3634152,
+   "sha256": "5818100ed7545989a26e4dec9296ba7ad30e07b4065a2517569bdfca9cf0ba91",
+   "bounds": [
+    393998.5,
+    4620998.5,
+    395000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9517_BareEarth_1mGrid.tif",
+   "bytes": 1992660,
+   "sha256": "7e2a3606803d113eeff66422028a6ac671ca2a75090dc5ef0b533bd4f805d36d",
+   "bounds": [
+    394998.5,
+    4617381.5,
+    396000.5,
+    4617999.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9518_BareEarth_1mGrid.tif",
+   "bytes": 3917615,
+   "sha256": "574c8c0b520a0391ec193fcbd188f5a630333c7153b05f5b3f3237dd0682db86",
+   "bounds": [
+    394998.5,
+    4617998.5,
+    396000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9520_BareEarth_1mGrid.tif",
+   "bytes": 3756837,
+   "sha256": "d509127d7c527873f1c7ef45344de3d9104d35b4ed23cd2f4ac1cbc9b0f53361",
+   "bounds": [
+    394998.5,
+    4619998.5,
+    396000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9519_BareEarth_1mGrid.tif",
+   "bytes": 3851002,
+   "sha256": "e911c76fdda78be95c90ebc55a9863784b1038626155d3e280acebef3195212f",
+   "bounds": [
+    394998.5,
+    4618998.5,
+    396000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9521_BareEarth_1mGrid.tif",
+   "bytes": 3603131,
+   "sha256": "79579b361f07ccbcfa478bce23399270c7d7f026761d509713c2b541c9a128d3",
+   "bounds": [
+    394998.5,
+    4620998.5,
+    396000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9523_BareEarth_1mGrid.tif",
+   "bytes": 499456,
+   "sha256": "df5b7ed62699aedf2212549a186724563854064f5563af726ca887cf6060b8bc",
+   "bounds": [
+    394998.5,
+    4622998.5,
+    396000.5,
+    4623217.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9522_BareEarth_1mGrid.tif",
+   "bytes": 3455536,
+   "sha256": "3d5b64ce70db5b7cd4a4fac737b15c6e05a03b9afe450eb3663516c7512bed04",
+   "bounds": [
+    394998.5,
+    4621998.5,
+    396000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9617_BareEarth_1mGrid.tif",
+   "bytes": 830434,
+   "sha256": "6996e7d603ce4aff8a183a45594e97059b98de69eacaeb3d16eb0f41d6c6cc44",
+   "bounds": [
+    395998.5,
+    4617553.5,
+    397000.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9618_BareEarth_1mGrid.tif",
+   "bytes": 3807883,
+   "sha256": "2bb78c5225d8183435e894ee78e6815dddee4402403a2a8b59d2bb27ce173973",
+   "bounds": [
+    395998.5,
+    4617998.5,
+    397000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9619_BareEarth_1mGrid.tif",
+   "bytes": 3994168,
+   "sha256": "87f9e80beef485c0bb8a3459be5cfe6f6fecd78082e64a63f7b64ffd9526dfae",
+   "bounds": [
+    395998.5,
+    4618998.5,
+    397000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9623_BareEarth_1mGrid.tif",
+   "bytes": 652713,
+   "sha256": "89ce5ac3b128202c1667fa9c433987670018943ffd4e3777ae9270b1cd2b8dfc",
+   "bounds": [
+    395998.5,
+    4622998.5,
+    397000.5,
+    4623316.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9622_BareEarth_1mGrid.tif",
+   "bytes": 3403817,
+   "sha256": "acaa26bb7eca5d775534c2986f236b4cb31165ff5b9ef45417bad233d7f33fdd",
+   "bounds": [
+    395998.5,
+    4621998.5,
+    397000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9621_BareEarth_1mGrid.tif",
+   "bytes": 3645860,
+   "sha256": "32e63c56599f1d25db7138a3ff837b581a07a42d069c562066b38a6b907e7556",
+   "bounds": [
+    395998.5,
+    4620998.5,
+    397000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9620_BareEarth_1mGrid.tif",
+   "bytes": 3829316,
+   "sha256": "30316502589c52c238759cb069ae24ae76e802b109e2f6302268dbf547d9b041",
+   "bounds": [
+    395998.5,
+    4619998.5,
+    397000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9717_BareEarth_1mGrid.tif",
+   "bytes": 7311,
+   "sha256": "98cef8b4e12ed9651170d706d56907f4abacf1d1418faf811e28dbc409126957",
+   "bounds": [
+    396998.5,
+    4617970.5,
+    397071.5,
+    4618000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9718_BareEarth_1mGrid.tif",
+   "bytes": 2141278,
+   "sha256": "12ebe9821793f06a92e2dfa3517f5bb25ff9b3a9892638ea336d8c4960c803f1",
+   "bounds": [
+    396998.5,
+    4617998.5,
+    398000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9720_BareEarth_1mGrid.tif",
+   "bytes": 3984169,
+   "sha256": "fffef641285e3a6f0589c97ebb819ffa7e732e332e20f8b06d39e35885aff538",
+   "bounds": [
+    396998.5,
+    4619998.5,
+    398000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9719_BareEarth_1mGrid.tif",
+   "bytes": 3766248,
+   "sha256": "d612e6133ea0bcd4846c4246d8cbc4f3732a80ecc6a89a7a8e0861f314d047fd",
+   "bounds": [
+    396998.5,
+    4618998.5,
+    398000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9723_BareEarth_1mGrid.tif",
+   "bytes": 1743456,
+   "sha256": "50d3b3b0829344993625f6420b2d3ec4843b7ed7fb923bc382433fccde7a5023",
+   "bounds": [
+    396998.5,
+    4622998.5,
+    398000.5,
+    4623736.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9722_BareEarth_1mGrid.tif",
+   "bytes": 3370775,
+   "sha256": "55fd7ef69a1b026d25d40273324324cce21b661b6f9e4797ea05dbb23299b339",
+   "bounds": [
+    396998.5,
+    4621998.5,
+    398000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9721_BareEarth_1mGrid.tif",
+   "bytes": 3860630,
+   "sha256": "4943f7eb7989f76420fedbd254aa6fe889dabb1b072e798a4b409ecb7f08cb01",
+   "bounds": [
+    396998.5,
+    4620998.5,
+    398000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9818_BareEarth_1mGrid.tif",
+   "bytes": 608234,
+   "sha256": "a4e8e731f9772e4150a63d4bce71e415a7145a428124f19ef67de41ffdc09d5b",
+   "bounds": [
+    397998.5,
+    4618640.5,
+    398918.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9822_BareEarth_1mGrid.tif",
+   "bytes": 3363666,
+   "sha256": "65372b72eadc17008e3994c9130c434b9f488f3fec7db1bb660a8e25d43be57c",
+   "bounds": [
+    397998.5,
+    4621998.5,
+    399000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9820_BareEarth_1mGrid.tif",
+   "bytes": 3962678,
+   "sha256": "03077d045e9481ee1eb1078a9c0c92b6a1a48bb7f3a59e28a32de0085993f064",
+   "bounds": [
+    397998.5,
+    4619998.5,
+    399000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9821_BareEarth_1mGrid.tif",
+   "bytes": 3730255,
+   "sha256": "50552590dea5e78768533814ae95e330db572e596c50d27e7a7b5f51f48085e7",
+   "bounds": [
+    397998.5,
+    4620998.5,
+    399000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9819_BareEarth_1mGrid.tif",
+   "bytes": 3819000,
+   "sha256": "f7ed2f8ed8e6ced53c19a89dbc4138b35f49b77922b15940bf19f6142b684391",
+   "bounds": [
+    397998.5,
+    4618998.5,
+    399000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9823_BareEarth_1mGrid.tif",
+   "bytes": 2961396,
+   "sha256": "7fda87c60e86c3e6331adf2cf973a465aae805ec991ed8e444b0e5209dde6f61",
+   "bounds": [
+    397998.5,
+    4622998.5,
+    399000.5,
+    4624000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9918_BareEarth_1mGrid.tif",
+   "bytes": 130806,
+   "sha256": "031b7c8a414a24e01f0ca942ebce8c099a33f3e261b3b2e6523d17e092c42e6c",
+   "bounds": [
+    399761.5,
+    4618643.5,
+    400000.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9919_BareEarth_1mGrid.tif",
+   "bytes": 3259811,
+   "sha256": "ea3443d4098464a2de0f4f29c640e53f1d9c70ab9900fd44a77420ee7370d67a",
+   "bounds": [
+    398998.5,
+    4618998.5,
+    400000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9922_BareEarth_1mGrid.tif",
+   "bytes": 3478495,
+   "sha256": "5b18ca77e605e450f269511829dc28419626a330c7865fa21f08908f719d9473",
+   "bounds": [
+    398998.5,
+    4621998.5,
+    400000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9920_BareEarth_1mGrid.tif",
+   "bytes": 3737509,
+   "sha256": "40b22b7393c4dee9cb66725ec1f88f3b14858e24aa255aeebd78b9a4f4ffa87d",
+   "bounds": [
+    398998.5,
+    4619998.5,
+    400000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9921_BareEarth_1mGrid.tif",
+   "bytes": 3442393,
+   "sha256": "3b2133ab71145214ed94a0929081300ca8c1360ce00e14b39e5ca0b549b5ef76",
+   "bounds": [
+    398998.5,
+    4620998.5,
+    400000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TCG9923_BareEarth_1mGrid.tif",
+   "bytes": 3229149,
+   "sha256": "f4dd7281c52a74ff843fe03c54924e5b5962e07287723b8c4a800ebdaac944dd",
+   "bounds": [
+    398998.5,
+    4622998.5,
+    400000.5,
+    4624000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TDG0018_BareEarth_1mGrid.tif",
+   "bytes": 151806,
+   "sha256": "dc7cae3b0e1b375eb1d2f437df471a4880857f6cbcd0fbb38a04c13c10c6a8b1",
+   "bounds": [
+    399998.5,
+    4618631.5,
+    400195.5,
+    4619000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TDG0019_BareEarth_1mGrid.tif",
+   "bytes": 1609798,
+   "sha256": "97dfc21dce6eaa1acf3c7e18fb19d67dfcbc841c2b5e0caa6278a0e9c3da1ff6",
+   "bounds": [
+    399998.5,
+    4618998.5,
+    401000.5,
+    4620000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TDG0020_BareEarth_1mGrid.tif",
+   "bytes": 3651369,
+   "sha256": "fc43f85e28397efd88aa62262a416e0f51732b2e7d1f0dc7c340d795be58e8db",
+   "bounds": [
+    399998.5,
+    4619998.5,
+    401000.5,
+    4621000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TDG0023_BareEarth_1mGrid.tif",
+   "bytes": 3332980,
+   "sha256": "a7223804a18693a8c69cdede07180a8d9209b45840b0b825100965b06d248b50",
+   "bounds": [
+    399998.5,
+    4622998.5,
+    401000.5,
+    4624000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TDG0021_BareEarth_1mGrid.tif",
+   "bytes": 3569506,
+   "sha256": "b73b4477d5a79d1d52a469fa2fd2e667814204940855ee2089ce10f33f03cbc6",
+   "bounds": [
+    399998.5,
+    4620998.5,
+    401000.5,
+    4622000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  },
+  {
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/ma/2018_NCMP_MA_19TDG0022_BareEarth_1mGrid.tif",
+   "bytes": 3525432,
+   "sha256": "94ae82ee9d660065681186a7ea59c673d4d5d3e71bff84f29b2f1d2d8be0022b",
+   "bounds": [
+    399998.5,
+    4621998.5,
+    401000.5,
+    4623000.5
+   ],
+   "nodata": -3.4028234663852886e+38,
+   "crs": "EPSG:6348"
+  }
+ ],
+ "samples": 105137527,
+ "min": -14.071977615356445,
+ "max": 50.22346878051758,
+ "reference": "Illustrative +0.03048 m NAVD88. Mean tide level of 0.1 ft (Harbor station, summer 2015) from the Massachusetts Estuaries Project Barnstable Harbor draft, Table V-1. Not instantaneous or spatially varying.",
+ "report": "https://barnstable.gov/WaterResources/Barnstable%20MEP%20DRAFT.pdf",
+ "method": "Each overview block is the arithmetic mean of all its 1 m source cells. A single invalid cell excludes the whole block. Surface vertices at block centers. Heights rounded to centimeters. A one-sample overlap avoids seams. Shading emphasizes slopes. No infill.",
+ "tiles": {
+  "8-0-0": {
+   "bytes": 390702,
+   "sha256": "087ab23a05efe5571142de13bb3f825424855eb75ad13e8bb868a0cfadd0ae53"
+  },
+  "8-1-0": {
+   "bytes": 273202,
+   "sha256": "b193c1f09df7496b3a951e3dcbaaaacbdd4448782ac0d574e7b7ac921d58beb9"
+  },
+  "8-2-0": {
+   "bytes": 297575,
+   "sha256": "d619537bfa361640848a173de83e81daabfab9af094a825b3881e2e4a5b1d57d"
+  },
+  "8-3-0": {
+   "bytes": 284038,
+   "sha256": "51154e8239e6ce8cf7a9a5ca16854abb269dd937c50a1f1d557e1f0548f19408"
+  },
+  "8-4-0": {
+   "bytes": 389562,
+   "sha256": "d997e9b246096f045c34afd1e9ec511771103ea8fc4552daca2e3daf8d844d71"
+  },
+  "8-0-1": {
+   "bytes": 61368,
+   "sha256": "7a1ed69772ad121c2420109a0d94f4c6fb3f18b8f7336f397613407ceab0ba1d"
+  },
+  "8-1-1": {
+   "bytes": 262944,
+   "sha256": "7c95692ee5a369ac14926609f39a10f6ba439f717b76ffa5e9dff569d72ad5ee"
+  },
+  "8-2-1": {
+   "bytes": 290793,
+   "sha256": "aa593eee0391eca1d6de3e3c810f0725fd997157cfff31a8f1b7de9d3607339b"
+  },
+  "8-3-1": {
+   "bytes": 251109,
+   "sha256": "623bacec6fddfbd15f18324d805f4917a45158b8ab2e1c6d07bfc7984b57f97d"
+  },
+  "8-4-1": {
+   "bytes": 102567,
+   "sha256": "88ef9e6a78997a4192a610e62d87b847f83c7c9ddfcfee7a154294072f5307d1"
+  },
+  "4-0-0": {
+   "bytes": 397705,
+   "sha256": "4631ff9d0f30f3d8adfb9f30f1534aeded17d085054923858efad90dbbb026ac"
+  },
+  "4-1-0": {
+   "bytes": 255314,
+   "sha256": "549d7f5d2d493490ff824a2416396b1d55366c8f5a1d025b639819724e6ae0eb"
+  },
+  "4-2-0": {
+   "bytes": 133963,
+   "sha256": "592408bfa160ce2b1523806e9e7bb7eb39688fcd95e547656d67e96684d59b0a"
+  },
+  "4-3-0": {
+   "bytes": 115593,
+   "sha256": "ccb0fddb401f1157a150f211aa660cdd830e5891d349a30c12fe8e33885d0f69"
+  },
+  "4-4-0": {
+   "bytes": 150802,
+   "sha256": "8bf5064e1e866084ca83658ff032d2dc3d066572c508248464bf15b59ebfc6ca"
+  },
+  "4-5-0": {
+   "bytes": 190766,
+   "sha256": "a1afc49005b3fb26f1cb0a83871fc0f86f5547fb58d0f7230be579e130695a3c"
+  },
+  "4-6-0": {
+   "bytes": 226560,
+   "sha256": "4f8ef4dbf041ec8fb5b30b6c46c7b40b418d7cb35b877d81b3c47f5c10d443c6"
+  },
+  "4-7-0": {
+   "bytes": 189693,
+   "sha256": "c0ce0ac8e5c84c0d109dbfee90ca799091be843def8671a665c6cb56832d04ca"
+  },
+  "4-8-0": {
+   "bytes": 259092,
+   "sha256": "36642603cd4a515378cebc8532048dbd9540a70af8cc326222620f6b075df198"
+  },
+  "4-9-0": {
+   "bytes": 363643,
+   "sha256": "1fdf81b98f9f46ca55c0edc64da68814279265c037fbaa19a67b5f57a784cbb5"
+  },
+  "4-0-1": {
+   "bytes": 360475,
+   "sha256": "658a5ebed148d2040614cfcdc1fc9769d8228beb8a36a9a1fe6810be87b77222"
+  },
+  "4-1-1": {
+   "bytes": 478901,
+   "sha256": "51b563f5a3ca843ba103c58065e4a7e27d20f8d8f9a20ac1abe0dccabef2c283"
+  },
+  "4-2-1": {
+   "bytes": 415013,
+   "sha256": "e8803c74f45de2be03554c396061f9850116d5995eed90313c8c6576091e0d43"
+  },
+  "4-3-1": {
+   "bytes": 421553,
+   "sha256": "a2161dc8376a2900edd9840c87d08ee3d043247f8887e52a20392bde1a09c3e2"
+  },
+  "4-4-1": {
+   "bytes": 405195,
+   "sha256": "6d1eac80b47a5ffdfff9b278e960352c513302dac873aaa33d312e27bb0d2568"
+  },
+  "4-5-1": {
+   "bytes": 424341,
+   "sha256": "3b62e7248d67de6f7c85283960e2e73d4ef1c83890ac570a124a345a0a7136d0"
+  },
+  "4-6-1": {
+   "bytes": 383221,
+   "sha256": "735e5a713fec7da2f78d2ba45e78836dcd542003c78150eaf4706bde15c1ebfd"
+  },
+  "4-7-1": {
+   "bytes": 267305,
+   "sha256": "a94220d5b7a42bdd548f57168d82817cbca3bfd470755e57f9ffb2cbcaa436aa"
+  },
+  "4-8-1": {
+   "bytes": 418692,
+   "sha256": "c9ae586d2eb67009c0768b0f618b38cb6dbf4b172719a8194fd1985bcfe201e4"
+  },
+  "4-9-1": {
+   "bytes": 444494,
+   "sha256": "105f58ecff362cf9245b83039850f96cdf09ee74cbe5c6560713ff1be300b92b"
+  },
+  "4-0-2": {
+   "bytes": 11898,
+   "sha256": "efb3b7a9990cec59a15249e2c80bd4bd7299a9a56b3c42bd46745b4fb5000c78"
+  },
+  "4-1-2": {
+   "bytes": 209759,
+   "sha256": "c6ec5ccd168907017305f7a94a18821eff3abec380f2b0e9fbf36b06ec3f2148"
+  },
+  "4-2-2": {
+   "bytes": 414045,
+   "sha256": "11b76311537a4242bf115ae075bec2dd9053a7e086cc4cd653c01fa6e0ef431a"
+  },
+  "4-3-2": {
+   "bytes": 424993,
+   "sha256": "5125af91ce28812500c1bbffb06a3de5a49f9fde23df0e22f2cc3da74bdba947"
+  },
+  "4-4-2": {
+   "bytes": 400060,
+   "sha256": "6ba1a01b5c5ad0520a4a92691c5347f956a8f47ca7741a2f315d6ce8a6e33153"
+  },
+  "4-5-2": {
+   "bytes": 409277,
+   "sha256": "e58e78534eb9dc11c2d816f79b9977c2a3cdd008433a9f9c996dd8ba15e1d435"
+  },
+  "4-6-2": {
+   "bytes": 411923,
+   "sha256": "35436c69aac5b0dfe09d7d6e323413d0de8f2014ff46ac7ddec2d20062f66497"
+  },
+  "4-7-2": {
+   "bytes": 424898,
+   "sha256": "1804712f8180163482023de10d4a1687b4d0cd4f1129f80c91adc893350344b2"
+  },
+  "4-8-2": {
+   "bytes": 261965,
+   "sha256": "631b1bdf23dd53acaf8c002576b33c8084f6795598640b498b0270d1dc4f19a7"
+  },
+  "4-9-2": {
+   "bytes": 115697,
+   "sha256": "c7740dad114c15909464e736d0c9dc28980d95cc054c60ebd2763e4564eecbd4"
+  },
+  "4-2-3": {
+   "bytes": 42825,
+   "sha256": "eae1ec51d2a94fec63df0f2b41fa398537ed948a05df892ed3388c03e7b053b1"
+  },
+  "4-3-3": {
+   "bytes": 117454,
+   "sha256": "4bf7afe6cec3eefb21dd1e879d5c01ac2ba1fa783783c23513769c9dfcbb0eaa"
+  },
+  "4-4-3": {
+   "bytes": 153151,
+   "sha256": "6efbf1f2322b86b17495aa7cb7794884a767d0c5ae13586c636d85801ab3b510"
+  },
+  "4-5-3": {
+   "bytes": 163425,
+   "sha256": "7ccafd3441a4323e9bdd57edede9898451fa38ed193ae363f0603942613ffba8"
+  },
+  "4-6-3": {
+   "bytes": 86560,
+   "sha256": "825b2594b76b4ee30ab3a66d4a8ca32f3678129d1615ed157c68e4153d254a68"
+  },
+  "4-7-3": {
+   "bytes": 34633,
+   "sha256": "4781959d80d7ff709f1ba28737a1b1effd1d3bab3c8f19b038a3077c4777c3c3"
+  },
+  "2-0-0": {
+   "bytes": 370363,
+   "sha256": "f103588b25be96c8260113b5cc515a7c9ebf14014757e2b95f6a6631090073bd"
+  },
+  "2-1-0": {
+   "bytes": 371429,
+   "sha256": "5b9b20107257cdf609b9667dffbaad29d6a1f4cf160261bdfc93ff8819d56647"
+  },
+  "2-2-0": {
+   "bytes": 239094,
+   "sha256": "d982064094fa1e6bdc46cd89d726aedbe2100b46e29fa20959e1a334a481abc9"
+  },
+  "2-3-0": {
+   "bytes": 107298,
+   "sha256": "a3b664d93159058a2bbf126a0cfc27b0aff0d92af690cd2bbbc53bac333987e8"
+  },
+  "2-4-0": {
+   "bytes": 20571,
+   "sha256": "487a6b4add92fef3e197bb068909fdcb65c0ca85757d12ddf7b88dd24cd97607"
+  },
+  "2-8-0": {
+   "bytes": 65234,
+   "sha256": "513f381346d3eaa23ede15165262afa64929cfb1e20ea7d6ee8106e2a7ec2648"
+  },
+  "2-9-0": {
+   "bytes": 78801,
+   "sha256": "0c9999e57d01752a3c17919a4ba45a41a5958b6f6e562def43706af69714d2be"
+  },
+  "2-10-0": {
+   "bytes": 102012,
+   "sha256": "cc66690818aa23638edfa7edd230419b5d91161294ece8e62146ccb51eaed94f"
+  },
+  "2-11-0": {
+   "bytes": 162597,
+   "sha256": "23699953b796c29a66af2fb4763ea3d876f6609bb7eee39039d6953ec33142a7"
+  },
+  "2-12-0": {
+   "bytes": 189059,
+   "sha256": "576cb083abae1b10bd7b08aecc280b957cf62a036ef4deb152efc32ed4af3528"
+  },
+  "2-13-0": {
+   "bytes": 170240,
+   "sha256": "cc6694dffa306bdd97238150e4515068aad905c4b8a5ef3fff8f3b75e9f83208"
+  },
+  "2-14-0": {
+   "bytes": 150378,
+   "sha256": "465c618243437fc01885b1e8e895c98e5c3d74332729a4e25ccb39cd0d218b27"
+  },
+  "2-15-0": {
+   "bytes": 146585,
+   "sha256": "aafa73498e6eae5fe88134ad7a310cca3ff2fdeeee41462a4900c5783cffaad5"
+  },
+  "2-16-0": {
+   "bytes": 236597,
+   "sha256": "6b30ee6fdbdcc6404daa78ec973623e35236704fe3a5cd386bb0f6d207193dfc"
+  },
+  "2-17-0": {
+   "bytes": 347638,
+   "sha256": "7bbaaccf77f79630f50b74f0087a85123f83c18308541b62660f7bab07bb9337"
+  },
+  "2-18-0": {
+   "bytes": 332865,
+   "sha256": "1b675076480f629cb665b98fabe843e79a407170fd9cc7877a8d52440c0d68df"
+  },
+  "2-19-0": {
+   "bytes": 361815,
+   "sha256": "8841f2110e60e537d77f2715310a3243a2232ab894932c0d103e1f35a0a7e5c9"
+  },
+  "2-0-1": {
+   "bytes": 440594,
+   "sha256": "acaf482ad62ccafd26f84ea517c841fc8a1a08e47007cb38271dd92b84833db0"
+  },
+  "2-1-1": {
+   "bytes": 428052,
+   "sha256": "f5c580dfd99ce82503f308d4865596c3fe29048323df7efd8ca7ac265387acf3"
+  },
+  "2-2-1": {
+   "bytes": 391490,
+   "sha256": "8921fa6050ead56d26527eefaa37e8ec5a61754d6f71205b24ebd5a084572e95"
+  },
+  "2-3-1": {
+   "bytes": 346682,
+   "sha256": "57d32fb125fc85fe8c1f56b788a743c9dcae7b86810e5322f8cbbc3cbecc4de6"
+  },
+  "2-4-1": {
+   "bytes": 312754,
+   "sha256": "61d99f7349a9757e38b27267e6577c6dd1058afeab33167c1e3978f73cb6b8a8"
+  },
+  "2-5-1": {
+   "bytes": 275107,
+   "sha256": "65525a30808572dc3f8083f0504eef6d13170e15a659718a1a8830db66d7f326"
+  },
+  "2-6-1": {
+   "bytes": 271978,
+   "sha256": "e5dac25bd4891461b5e20cd5693b189fbe71cba335c5fc654e75f1f826afce36"
+  },
+  "2-7-1": {
+   "bytes": 278845,
+   "sha256": "ac1bf43bf8d10ed7f5d1db0a96e1c1c436c436968a40f581782cabbb83a8d449"
+  },
+  "2-8-1": {
+   "bytes": 307519,
+   "sha256": "94d98a83f242ad1bc4ced7369992f2120114e362e17a75a23ad296257077205d"
+  },
+  "2-9-1": {
+   "bytes": 313869,
+   "sha256": "d33a550572db20da20a78f84b7d7c7b89fe7babc744686e42faa341cbd06c98a"
+  },
+  "2-10-1": {
+   "bytes": 323782,
+   "sha256": "4aad6dff73fef3225a7607d98c5c210ce9a33646b31e2d1ab912eb88ddbbb63c"
+  },
+  "2-11-1": {
+   "bytes": 304709,
+   "sha256": "8ff8618ca41cff0fedc49de45df9caf60ecb3b45c7da54d9d454ec6f31194c99"
+  },
+  "2-12-1": {
+   "bytes": 330358,
+   "sha256": "95fd1a6060ff94b6af5b7d8865ad0d7d36720fe77bf9dc2d2a1ec8a32777a9c7"
+  },
+  "2-13-1": {
+   "bytes": 353431,
+   "sha256": "43ac05e3f2d86da4773f2af69ca640d0d5c169026d5ea477d9a6e9b1e0ea219c"
+  },
+  "2-14-1": {
+   "bytes": 319802,
+   "sha256": "54635960475cde457a965cedde71bc18b790d3dbc08f017c7b0f90693256b29b"
+  },
+  "2-15-1": {
+   "bytes": 308062,
+   "sha256": "3d285983a549dae00655d8f2987622c029841251c3e35e504cc73af0a7abbf73"
+  },
+  "2-16-1": {
+   "bytes": 302627,
+   "sha256": "0d0712e7ce547a769f19952d1e72d0f006ede5c1887cf16210ed0bdc9ac67c94"
+  },
+  "2-17-1": {
+   "bytes": 310420,
+   "sha256": "8a81b91c30d78ea24ccfb8cd7704b75564e2e46d676af80e32a728f332305bc2"
+  },
+  "2-18-1": {
+   "bytes": 383576,
+   "sha256": "9f1507a17d46bed44fbb7f339df5894a5aac02bdc8fcfb02407e98e384ce2328"
+  },
+  "2-19-1": {
+   "bytes": 435788,
+   "sha256": "eb33c3651817c9a099a840ef28952dc59765b94f0ea066cc43f0d8b13ccb88f2"
+  },
+  "2-0-2": {
+   "bytes": 441440,
+   "sha256": "68e210f22dd846e75a226a57e7faf1953753540e7a4a31736215cf75f03881ba"
+  },
+  "2-1-2": {
+   "bytes": 457175,
+   "sha256": "655f540993179044d058fc30c2216281f6050b2c778056026bfe15e64e608d2d"
+  },
+  "2-2-2": {
+   "bytes": 472277,
+   "sha256": "588321937017fc2f720a08c7d79088e5baace8115d5adcbee5765d63b9061ed2"
+  },
+  "2-3-2": {
+   "bytes": 476115,
+   "sha256": "cc9fe74f2b4c0a0650cf79af60cf56760d54664f554232aabfc2a957ab670751"
+  },
+  "2-4-2": {
+   "bytes": 460277,
+   "sha256": "3d70e7f1f5d4369b4e12fc5c9f5c755885d2fd992cfdbb0af07561dc23c6fb0f"
+  },
+  "2-5-2": {
+   "bytes": 442282,
+   "sha256": "71f7ef466561a3dcef38d21d78ac3e0f25828d3ef20182df36ee2a7175185f57"
+  },
+  "2-6-2": {
+   "bytes": 436132,
+   "sha256": "7388f99543330a8ce35b43f74da9399b68be72e38a9d6a8a2383423f1d7cc5af"
+  },
+  "2-7-2": {
+   "bytes": 431045,
+   "sha256": "48101d5e87fcb1f0c0f5f3406b5ea75c16ec4d1900126c52932b8355bfacc8c5"
+  },
+  "2-8-2": {
+   "bytes": 412310,
+   "sha256": "aa620f7ab2eea4b5fd26ce2fc3c928c6dfe510115b5aa4e6d297991b8ff260b7"
+  },
+  "2-9-2": {
+   "bytes": 404570,
+   "sha256": "74caf82023ff8bd6712cf03982667ba7078ec969b984b5bb316c9054ded718db"
+  },
+  "2-10-2": {
+   "bytes": 395049,
+   "sha256": "59c634e9e950f72ffde40d5dc0030b67aa8ceb50798bdd38a873c281b43eb96e"
+  },
+  "2-11-2": {
+   "bytes": 386460,
+   "sha256": "184a12162edb13449f43963074a2c56feb82f04326410e68ec1064de6e3332ba"
+  },
+  "2-12-2": {
+   "bytes": 329117,
+   "sha256": "f2f228ce8c54fc699737b9c3e2ee368a3e1eb3a3d7c57c64175a57d72d2242f7"
+  },
+  "2-13-2": {
+   "bytes": 375217,
+   "sha256": "02856d3ea687995647bab13c1dc13b8d63a62a209b14e61b7e7f15d2bbb4eb1a"
+  },
+  "2-14-2": {
+   "bytes": 274575,
+   "sha256": "769cc105bbf4f936a904cd8f0b8cfe9a43a5d4da014cc1a71a9213aab925bd5c"
+  },
+  "2-15-2": {
+   "bytes": 300835,
+   "sha256": "a3bb539e8313b36e708eab300b80b2a16c266155bc69da39cf6298045d8eafa5"
+  },
+  "2-16-2": {
+   "bytes": 342340,
+   "sha256": "569a05a288d77ea4df39d356c193fe77e51bc37830a290b80c708fd1ac116821"
+  },
+  "2-17-2": {
+   "bytes": 418366,
+   "sha256": "a7467b406e23a4d8fb2b559087947b78b0e5798a066d013aa0fc1d92254b8dd3"
+  },
+  "2-18-2": {
+   "bytes": 441362,
+   "sha256": "4079b65cd218654a557bc02be331cbf2c345ba7ef67d07d2d0229051d27e9dd8"
+  },
+  "2-19-2": {
+   "bytes": 444901,
+   "sha256": "b1e1929f08d077319e932392a4745a91236c62c48caa4da8992c1fa35f2eb5fe"
+  },
+  "2-0-3": {
+   "bytes": 84950,
+   "sha256": "d97937659ab08070058bea371dd717e724341d4b5285f884ebb729d4f3dc9019"
+  },
+  "2-1-3": {
+   "bytes": 394627,
+   "sha256": "a0af836fc01b47c5d5e42bb9947c4e0f0b77a80b15cb7b9d185bc02ffee9b540"
+  },
+  "2-2-3": {
+   "bytes": 460714,
+   "sha256": "6459ef401e8c53d31e8eec0349292f72a823b072f11fff0306f5704f686a304f"
+  },
+  "2-3-3": {
+   "bytes": 450633,
+   "sha256": "3d808ca428c31700eebbb95e2d541800758e1496943525baac1f0d9d337e91e3"
+  },
+  "2-4-3": {
+   "bytes": 378621,
+   "sha256": "b7d81d44b4a89f4f2aa1ffba4b8190c659313b5be9e2dcfa1bced6498c00a2c0"
+  },
+  "2-5-3": {
+   "bytes": 370542,
+   "sha256": "e7c392e9c6794a89cf39d48a27b9bb721560cf8dd80213ed7b58b7f6bd90b2b6"
+  },
+  "2-6-3": {
+   "bytes": 397734,
+   "sha256": "8f05cdae2a467171b2e9203bae684438e7467c47a9650a2106daf57794bacde3"
+  },
+  "2-7-3": {
+   "bytes": 406372,
+   "sha256": "4993a6a5b2a0e50c15c7920e65e3ee54e9d45e6e0c5b46862484ee37dc50069c"
+  },
+  "2-8-3": {
+   "bytes": 403247,
+   "sha256": "236162d7e076e0fc07fcd41c7f70897c0c798ae243c7fe1ba65e32dd499e11a5"
+  },
+  "2-9-3": {
+   "bytes": 410049,
+   "sha256": "42eeb655ab07110e48b2bdbc099970da298d96b53e068bd4bb9eab00d0bea2c3"
+  },
+  "2-10-3": {
+   "bytes": 436417,
+   "sha256": "d3b13cf95be1585c60021f6f4d714424abb5a825d311df358e243b4a2197d63e"
+  },
+  "2-11-3": {
+   "bytes": 468550,
+   "sha256": "40c0731647f8c8e800957a6aac10950ca21635553eff558f6286bbc3e5d8a707"
+  },
+  "2-12-3": {
+   "bytes": 419019,
+   "sha256": "28c61239193013f7067fe01ef61dd74f1cd620a077f42c9221fba661a2fa5445"
+  },
+  "2-13-3": {
+   "bytes": 419516,
+   "sha256": "2112ec8cce96f5d7841b3d4c9bd1a52e9a7d3ea42580fb4cbb0da0a0e10b217e"
+  },
+  "2-14-3": {
+   "bytes": 302502,
+   "sha256": "b8cdf19c98a66b185076814458da6b893955dea6de00c68db5f8a0bae5670677"
+  },
+  "2-15-3": {
+   "bytes": 326823,
+   "sha256": "2ca1567ac269ec0a613c98afa2abafc06a083e4a7c856fb2e50158c06088772b"
+  },
+  "2-16-3": {
+   "bytes": 440440,
+   "sha256": "1e5b3de28de2d0f1d7a1609f907a89ebd5b4b30dd97a5641de93a88ffba416bd"
+  },
+  "2-17-3": {
+   "bytes": 463281,
+   "sha256": "ab56f967ef509cd890ab430e962de30da44d30f9f0cdfa9be2f692a2d5e8a733"
+  },
+  "2-18-3": {
+   "bytes": 419677,
+   "sha256": "5037fbad3ef5f85426f6a00a73884b215a79b16f655b11d49e362ad7b1566597"
+  },
+  "2-19-3": {
+   "bytes": 453554,
+   "sha256": "f18b11d6dfaa7b1d19aee575a9c4e9f455e88443b00d3e447eca6b40943e88cb"
+  },
+  "2-1-4": {
+   "bytes": 33460,
+   "sha256": "a8a961c0cdf072a029d7c3e0dcb169be685cf5f2062504fb84dc7299e447b7a1"
+  },
+  "2-2-4": {
+   "bytes": 243610,
+   "sha256": "8f42957ffcf84354a42fe8dba9a1e6408f4854d89fb40d726cdc1f2f321c54c3"
+  },
+  "2-3-4": {
+   "bytes": 437905,
+   "sha256": "5123bc45951b6075d00c9514ae7ecf60feb504de04d14b3cae8e0dcc9130ef0b"
+  },
+  "2-4-4": {
+   "bytes": 460736,
+   "sha256": "5a06e9248c727d788bdcbc4872de29a0bd0ef561876e50be0c903967c0711087"
+  },
+  "2-5-4": {
+   "bytes": 419086,
+   "sha256": "bd4d78f7b4199d871e483c74dd4c41413a227469b10180adac7f6c3ca31fe1ac"
+  },
+  "2-6-4": {
+   "bytes": 410437,
+   "sha256": "94853ed48cb512d37ae8afad3e56ddb364aa6ed6ba2b7b04aaab58c2169526f1"
+  },
+  "2-7-4": {
+   "bytes": 414464,
+   "sha256": "9ed711c98a5a60ef15fb72b88d5295e318853f44e349a1f8a2d58538f8621c30"
+  },
+  "2-8-4": {
+   "bytes": 364177,
+   "sha256": "06f225e80fedd049ea40f5022f860705ebfe48af74eeccd56bbe92c77c89aa15"
+  },
+  "2-9-4": {
+   "bytes": 344683,
+   "sha256": "f6a097ff3402811c25a09b0e1323c6501edbf3c452cf6655185ab2ee939d370f"
+  },
+  "2-10-4": {
+   "bytes": 381527,
+   "sha256": "58296ecfc935682b8833f06c57e8662f014b30597472372e6e2823ab235765e4"
+  },
+  "2-11-4": {
+   "bytes": 386015,
+   "sha256": "0454f08e2254a319d974c8c6708f49dba3a161ce0556f3b8be4be82b081c76a4"
+  },
+  "2-12-4": {
+   "bytes": 394135,
+   "sha256": "cc15ff39fabeeeb5637a6e82d4762d38c48cd04b2ec538b16dfa8e736911f74b"
+  },
+  "2-13-4": {
+   "bytes": 359504,
+   "sha256": "accf352731362fd8e48750b5d934f25ce4d5bf481ce65c0325bdf7be976e173c"
+  },
+  "2-14-4": {
+   "bytes": 341449,
+   "sha256": "d0c8f5d3c17110d694c4778afe750bc95dbe046f0c0ef38888f1105d00daa40a"
+  },
+  "2-15-4": {
+   "bytes": 459853,
+   "sha256": "5121eddbc41b9517111ac007926046544c152209f0c006883e0871f16499cbd7"
+  },
+  "2-16-4": {
+   "bytes": 436441,
+   "sha256": "0b2c791b8ed2f6688e6900ed5a3bfabe21d94fc7e1661207d7cc8974507351b2"
+  },
+  "2-17-4": {
+   "bytes": 407729,
+   "sha256": "a23de5631872f241fe7c338322964d906d0ee4e56518ca87ebcc3621ead10572"
+  },
+  "2-18-4": {
+   "bytes": 278264,
+   "sha256": "b74f5512366595ebd448828b243498a12a6e30891dd51cfa57198cdaa42ad502"
+  },
+  "2-19-4": {
+   "bytes": 146736,
+   "sha256": "5f5be20ae3ccd9defbfa871917a2b6729c49f94e39951f7c6874cbd34fe810c0"
+  },
+  "2-3-5": {
+   "bytes": 105893,
+   "sha256": "4e8a1a184a8677817c1ccd7e046538882b5a936e35b480d97628d8ee9100e3d6"
+  },
+  "2-4-5": {
+   "bytes": 309437,
+   "sha256": "9a9d780022fed28520a3278f8e9f44f9eb470ae20ad5a4501001c504e0c4d6f6"
+  },
+  "2-5-5": {
+   "bytes": 424972,
+   "sha256": "90a7a63315bcec14df836c87124daf054f563b8dbb61d0b5637645e6ecf699b4"
+  },
+  "2-6-5": {
+   "bytes": 411773,
+   "sha256": "92a267cc8b5ec09337f863d9e2b83ddb88116c035722c9254c6dfa646e8611f0"
+  },
+  "2-7-5": {
+   "bytes": 442137,
+   "sha256": "9bc63231eceb3c9c3645d6ad71f05cf85f7a37aba56795d443b10a9c20a6c542"
+  },
+  "2-8-5": {
+   "bytes": 450864,
+   "sha256": "67b5270b09a2373fbdc4597e13f855c493af378a7450f09411c8e39022a44145"
+  },
+  "2-9-5": {
+   "bytes": 428291,
+   "sha256": "12bb23f7fb667d52a67c47be38bdc324fe173a0d5014665f7360880754357c88"
+  },
+  "2-10-5": {
+   "bytes": 432547,
+   "sha256": "5d0fb47917a22f60a833eb7cd52c82d6968379654ad6afac67a8f33e63effb60"
+  },
+  "2-11-5": {
+   "bytes": 430568,
+   "sha256": "98c28bbbca498e3a67eb4240631c6ab5f02f065d02036c5c0107cb061cdd7ad1"
+  },
+  "2-12-5": {
+   "bytes": 423309,
+   "sha256": "2594bdd21a42245e34be4d8dc41e0798a8bf6ca5998c74d55972ec8a0e0a2483"
+  },
+  "2-13-5": {
+   "bytes": 458130,
+   "sha256": "58fdf3683e8d176665eb7d71e1acc276e85af7470966c40e33bed98724079bc4"
+  },
+  "2-14-5": {
+   "bytes": 459660,
+   "sha256": "772550f6e8caabb1c88bef82ea50e3a0c49a15ef38223b76906b8293742e1b12"
+  },
+  "2-15-5": {
+   "bytes": 408268,
+   "sha256": "eda13eeb95a4f113c3184452e3266d7619b4259780313bf65bffbad6b463aa5e"
+  },
+  "2-16-5": {
+   "bytes": 158144,
+   "sha256": "8ad6d8a711066db13233aa6a08827f5e4f37e4aa81df616bb8428757c372b28d"
+  },
+  "2-17-5": {
+   "bytes": 6873,
+   "sha256": "4ee22bd4f24fc8e8a9a4aa616ac6c95c6b3c5095625ecdbb9b54f82329cd5518"
+  },
+  "2-19-5": {
+   "bytes": 2812,
+   "sha256": "1eae2f8c2c0263643240328021b3fc8475e96b6972633dec5ed3bd405d59d2a5"
+  },
+  "2-4-6": {
+   "bytes": 5243,
+   "sha256": "fa8595fab6576dd183d261dd8430af3f0546831a03be43b044cdc5689d797fef"
+  },
+  "2-5-6": {
+   "bytes": 149507,
+   "sha256": "fd55e6f39459d18eabce41e24170bec70fe1c877dff9ad02bba453627f6d559e"
+  },
+  "2-6-6": {
+   "bytes": 216764,
+   "sha256": "034eb6f41e0f97fa773aa779751fd02f0e912003a7bfeb856bddafe7b0d8927a"
+  },
+  "2-7-6": {
+   "bytes": 239720,
+   "sha256": "156b09e854f802b22f52bf619a4d7785f6a13bef40945a671e9a77fcdf467ba5"
+  },
+  "2-8-6": {
+   "bytes": 268751,
+   "sha256": "f9be86a1542dced14090da3dca680b93a1cc1355f4e5b0d42ada3f701230cf64"
+  },
+  "2-9-6": {
+   "bytes": 311855,
+   "sha256": "51c3ea10e4409b9a6aae730b9f525304627383cdd4029b55467d282bfc2f5789"
+  },
+  "2-10-6": {
+   "bytes": 328842,
+   "sha256": "3191e471a24bec065e4d3b29a4b6c9852179bfade0bd3b5a626673e55966e970"
+  },
+  "2-11-6": {
+   "bytes": 285911,
+   "sha256": "9e8e2fd77cfb054d99029e51d268c929e17220f813c8efc681c7fb084bb52bbc"
+  },
+  "2-12-6": {
+   "bytes": 198984,
+   "sha256": "649eeb1a19a7441fdaec8ac25e4602c0fdae3fd362c7a7f47d6b16011f739228"
+  },
+  "2-13-6": {
+   "bytes": 126500,
+   "sha256": "0be5d219b916d1407bc2bbaad684eed0eb6446e9d853f66768255b8868422aae"
+  },
+  "2-14-6": {
+   "bytes": 106305,
+   "sha256": "6d944d403912c0bafe58c83c073e25cdad44bbcaaff418a4cef19ef37f5a292f"
+  },
+  "2-15-6": {
+   "bytes": 24321,
+   "sha256": "783a93a36f3aef1ed9d63539843c1f4b9f4b32f08a52e748cadc21e750660d00"
+  },
+  "1-0-0": {
+   "bytes": 391809,
+   "sha256": "aa73709bd8b823035717b9bfe613280a28fce42db4a7ac218bce93c7d0b28d63"
+  },
+  "1-1-0": {
+   "bytes": 400416,
+   "sha256": "931449e074078d76c6eccd83c0074f52f080a2c8c8fa57ef53f2051dd034aec7"
+  },
+  "1-2-0": {
+   "bytes": 446421,
+   "sha256": "f4fe299ff65aaf338eda228944d96a2872412c061f8c17934da5c8c3acc087e2"
+  },
+  "1-3-0": {
+   "bytes": 374096,
+   "sha256": "ac27ecc015cc002cf4fa053b09326724ff6dbe088418817aaba32cc11590eda6"
+  },
+  "1-4-0": {
+   "bytes": 221964,
+   "sha256": "c070e5a9e60880fbaadd84234d154a275acee8a02e45923b41578a2865a6dd20"
+  },
+  "1-5-0": {
+   "bytes": 60653,
+   "sha256": "363369f1bcdbdf9568e617776831c259b78792ab7bd3c21e09069251b9ae9c72"
+  },
+  "1-23-0": {
+   "bytes": 24837,
+   "sha256": "584d81d61343c46c9653dd3f2ad4116cbd7e745cfdfca8399af7827449a86996"
+  },
+  "1-24-0": {
+   "bytes": 39928,
+   "sha256": "66d684e9b09add61dff9c2165fbd7f8e4a512c3d779fdca7b3a5c7b185cebed5"
+  },
+  "1-25-0": {
+   "bytes": 42610,
+   "sha256": "c5d27f2a266c5143474f2420b1f2c1c18a670b34b0cc630611d349220fb5da8d"
+  },
+  "1-26-0": {
+   "bytes": 25131,
+   "sha256": "e9ae7b7620d5658713298bb1c622f439193598f2800315a872e02efdd36aeb1a"
+  },
+  "1-27-0": {
+   "bytes": 8619,
+   "sha256": "87f8fc3776b33de23b0eb3f9cbc50766aa3f21eb2daf1c61cce82de1a94e3dff"
+  },
+  "1-31-0": {
+   "bytes": 3002,
+   "sha256": "3593f6cf44c493a50278d906a8bf921194eab3d5fb6cbf0e53957ee587aa6e2f"
+  },
+  "1-32-0": {
+   "bytes": 79708,
+   "sha256": "39ddda55640aa80466b87d66ee81ea543f0dc87e8f5017cd83ad8a639c46a963"
+  },
+  "1-33-0": {
+   "bytes": 249284,
+   "sha256": "f53c21e51b8b8b325e975eb046d8ede27e5b6645f52cdda218183e2ed73ff6dc"
+  },
+  "1-34-0": {
+   "bytes": 387367,
+   "sha256": "0621a41907f3cc01410d1941d669406d5f5137c3389fa3bbedb18936826bd40e"
+  },
+  "1-35-0": {
+   "bytes": 412424,
+   "sha256": "85bf79c6d29527e8fb6540489a8f8d9057aacbb70e42e5b8f74f9a25a503be17"
+  },
+  "1-36-0": {
+   "bytes": 398304,
+   "sha256": "10cd59c5934fa9e4159fcb82f200343c60e520d9900840055477d002fa390536"
+  },
+  "1-37-0": {
+   "bytes": 386180,
+   "sha256": "6f61a389eedf3201a33f6f1b8f745345d5b5bdcb0f18a42c086f8a0fc65b9f64"
+  },
+  "1-38-0": {
+   "bytes": 399112,
+   "sha256": "06e973bc69060554a70c0e8fb94257b03de0aef920bb25aa04663ee1da87f36f"
+  },
+  "1-39-0": {
+   "bytes": 416261,
+   "sha256": "49c24345a9205bd0f389cd6d4b4e77e95c6a5ae76ec4ab270d929bb8a330fffa"
+  },
+  "1-0-1": {
+   "bytes": 432756,
+   "sha256": "58fb27a934985dde1885c9a5880e2e4ae1127a73f415e68140f234e36023b40f"
+  },
+  "1-1-1": {
+   "bytes": 417928,
+   "sha256": "b4296fc5957cf06231699532dd1333e1987facfdfbe0cb2816a062e1527fa5d4"
+  },
+  "1-2-1": {
+   "bytes": 405825,
+   "sha256": "a83d3fea2a0820d3ce8127e1dc1d7c21327e03ffb4bec1107db6fbdc8fc4d0fb"
+  },
+  "1-3-1": {
+   "bytes": 409023,
+   "sha256": "e9951aa945920e29de2e1a2265a4cbfbd42046786beff2dd6eeb4168f2365f71"
+  },
+  "1-4-1": {
+   "bytes": 409109,
+   "sha256": "89efe7ece8d1d57b5791231560c933551a7c3370cb3606f99b771904980d41a3"
+  },
+  "1-5-1": {
+   "bytes": 381859,
+   "sha256": "af34eef2cba10081334334efe3b8432dc812c5f53a03997614fb5636daa9c7aa"
+  },
+  "1-6-1": {
+   "bytes": 297057,
+   "sha256": "7d636ec505813b15783dcc5ca7d6cc3063f6e87a91c1aaaa65d5df95586fa3a3"
+  },
+  "1-7-1": {
+   "bytes": 141655,
+   "sha256": "27b18236113266e397573432ba1a9bd5c31a033aa66c5e3fa3fe84168152b2fe"
+  },
+  "1-8-1": {
+   "bytes": 65341,
+   "sha256": "0800f131f5841ccedba338c6b16b85f3cd5604743feceaa308da5e322cdba961"
+  },
+  "1-9-1": {
+   "bytes": 4873,
+   "sha256": "6135dbd530a1c3eb4e6397c491c24e1d7de640b01543573c3b96f115720c0842"
+  },
+  "1-16-1": {
+   "bytes": 82432,
+   "sha256": "7ab6106e68b7f5c2c9beabc00258ea35ec189110cca9e83c8fd3d82f3f4a6231"
+  },
+  "1-17-1": {
+   "bytes": 165644,
+   "sha256": "3f582218c5360f4c0b5c7d1561f8cab47ac2158e5aed76fb57547ad768efe8b1"
+  },
+  "1-18-1": {
+   "bytes": 156211,
+   "sha256": "225a6a21335ad457f6b23388f4b859fb6fa357fb16ba41e939b55922d9743d2a"
+  },
+  "1-19-1": {
+   "bytes": 157864,
+   "sha256": "92ab3772de9063c7bfb437315d03c75f22162e6334876e85109bb949b1f3af7d"
+  },
+  "1-20-1": {
+   "bytes": 190848,
+   "sha256": "b7c94a6a6e98c5c1c947ef43dbfe7371e1affe011cab67d04abc012eadc34f8c"
+  },
+  "1-21-1": {
+   "bytes": 224305,
+   "sha256": "ad0b1220b0443dc56bd7507b8c54148669ad29168277e93d6f2e58ab273ec42a"
+  },
+  "1-22-1": {
+   "bytes": 324318,
+   "sha256": "4740bfbf8bb492b62a412848623f5819bf89ae35f0df44ef6abd07613f109d82"
+  },
+  "1-23-1": {
+   "bytes": 370103,
+   "sha256": "35720bdef6c17c9f12c16b2623c547cbcda398b2c734127846d83e5dd3a837ab"
+  },
+  "1-24-1": {
+   "bytes": 383107,
+   "sha256": "5c78047d28c4c5140d8bafdee49405279f6c90565a28fa6ac2dc2fd2db9c5c8e"
+  },
+  "1-25-1": {
+   "bytes": 388030,
+   "sha256": "97d2d6c11fca7d4eed47a8c43fd638ddb64bf500e0395c468bfc30597a6eca48"
+  },
+  "1-26-1": {
+   "bytes": 387933,
+   "sha256": "716f22ea540682d7ebce33cd33b7339e4bd4a483c7f617cc4bda6428bc55eecd"
+  },
+  "1-27-1": {
+   "bytes": 384924,
+   "sha256": "23ee5e0188353ced735dcc92c96379e3ab55db8b7931170494e7d6f710330897"
+  },
+  "1-28-1": {
+   "bytes": 364551,
+   "sha256": "bd25ab9b21439b536817dc736f56814f523d8e7c421473dc7a0691ba15259370"
+  },
+  "1-29-1": {
+   "bytes": 356340,
+   "sha256": "26b1cdd334afc39671b5f394c703b24d1b61fd687bcb51ce078c29552fc6d53c"
+  },
+  "1-30-1": {
+   "bytes": 347496,
+   "sha256": "edec161bc46599c7f4ec4616cd578847de830f550fb9a7692cefea82c9583bdb"
+  },
+  "1-31-1": {
+   "bytes": 351146,
+   "sha256": "f60dee5fd2c1e61ac59f6f63462215ec427fc86c7dfe72b738f3f2a06cd4da04"
+  },
+  "1-32-1": {
+   "bytes": 403774,
+   "sha256": "dd866039535226b2d822fa9569422ffb43b3f2e447c5dbd32eded92fdd34242c"
+  },
+  "1-33-1": {
+   "bytes": 397286,
+   "sha256": "9b1657e17101fb1034c67a14594f69b3355de947d161172a475d76fb86034d08"
+  },
+  "1-34-1": {
+   "bytes": 399174,
+   "sha256": "fe8cf8841ae1be159d19ceab85735cefc85a5a2b77fb002721c84257be0e363b"
+  },
+  "1-35-1": {
+   "bytes": 397630,
+   "sha256": "3a32ed6223aa5e87d3568049a391af3d617fdcc60206d043503efe2cdf43760a"
+  },
+  "1-36-1": {
+   "bytes": 397025,
+   "sha256": "6ac7bb22a7f7405bf5fb65a8f94762a7b0e3656242700ffdefda4413e938cd58"
+  },
+  "1-37-1": {
+   "bytes": 387260,
+   "sha256": "a97773e7ae9df834999955d55f5a0975ef8ebb7ddf0630ce0a6af0c69448ca43"
+  },
+  "1-38-1": {
+   "bytes": 402532,
+   "sha256": "e7c670b12252249e60c17759409adf57710b1c6ef6bc578379476066d7b19f18"
+  },
+  "1-39-1": {
+   "bytes": 399354,
+   "sha256": "7bbeafc61a25ca6dc602de9a02935a36ca96e6d6e3c30b4024ca4d54ff72dc31"
+  },
+  "1-0-2": {
+   "bytes": 444960,
+   "sha256": "e8871fafa65574a3e03145cb63c748b8645b6cde0ef06aa604e1671cad790b4f"
+  },
+  "1-1-2": {
+   "bytes": 449643,
+   "sha256": "747c5f2189753a959ed856ba63d1cfbfa31ab17122e20ca31abc6b9e2821d2bb"
+  },
+  "1-2-2": {
+   "bytes": 439217,
+   "sha256": "e099f32283e5394e2f90e7502197e2c390bfde3ea99acc454e3a131a88ca2346"
+  },
+  "1-3-2": {
+   "bytes": 413159,
+   "sha256": "3bae3fed2dff40e95ab243912f47c44e4fe90bfff1130bc0ee00c90061b76c8b"
+  },
+  "1-4-2": {
+   "bytes": 403534,
+   "sha256": "f58b6638608aa99a63686a8143f79a1a1a7645be8d38c13312561c79fa635b8d"
+  },
+  "1-5-2": {
+   "bytes": 388138,
+   "sha256": "659aa495cb6e4de1a3a76d77377239f4c21a74320616aac477e388f8474bad71"
+  },
+  "1-6-2": {
+   "bytes": 384908,
+   "sha256": "a20bbc3cff97a6588c455273d7b29c05d241c0df8d2ed55329962f58806ef87e"
+  },
+  "1-7-2": {
+   "bytes": 372309,
+   "sha256": "322adef91ddc8d220488ce1e7713e48d8823dd5e65947c55d4a957190912120d"
+  },
+  "1-8-2": {
+   "bytes": 378735,
+   "sha256": "d39e655ab6ca72304079df3a0bed451c5e09201aebddda446a7d6d83acb5f219"
+  },
+  "1-9-2": {
+   "bytes": 338304,
+   "sha256": "79633ecb86689195d74b88a93d353fc1635f9f7e032dc4fdc9db9947bc18e413"
+  },
+  "1-10-2": {
+   "bytes": 294654,
+   "sha256": "4e83bfd38da3242cc8e5781936e0a53f075efb7f5252482716391d4406b34349"
+  },
+  "1-11-2": {
+   "bytes": 283211,
+   "sha256": "7dfd7302b4c0b5eb899b87bcdf0604cf64e45ea6406a31780b9902331a545a07"
+  },
+  "1-12-2": {
+   "bytes": 260592,
+   "sha256": "2cbeab5dcfb0dc200703862dbb57ffa9708bd564336066f5422484e60b12ef91"
+  },
+  "1-13-2": {
+   "bytes": 277940,
+   "sha256": "aceac3c25c9bdcf57cd77471bbed4cf079323423a2a9070a9014727a8c785e99"
+  },
+  "1-14-2": {
+   "bytes": 271391,
+   "sha256": "fe5886acae986d0025aa4ebc7695a2897ef1b7280888b0268d7b4270ec4f6448"
+  },
+  "1-15-2": {
+   "bytes": 310159,
+   "sha256": "c6db92af176ac29e30cb3adbb7f2f900df9061a8e9e255609fcdaade91ffd24b"
+  },
+  "1-16-2": {
+   "bytes": 376583,
+   "sha256": "76a985c4c7335dbb2df7641291b03f0df9850d30c18ed6be65081bd0761ac820"
+  },
+  "1-17-2": {
+   "bytes": 380534,
+   "sha256": "8b2ae658cfb3b1592a52c4b819f06133b242ffd27ae30bbfa6b09ff231b61064"
+  },
+  "1-18-2": {
+   "bytes": 383693,
+   "sha256": "cb147762cbf2f1800204bae27ebda5f5571b1c6fa81aadb758dbaf631a5b1c45"
+  },
+  "1-19-2": {
+   "bytes": 385106,
+   "sha256": "f8a7235dfe7529ed2f03cf9ee9504c571404b61624d3fb09ddbe5d18b32d8bbe"
+  },
+  "1-20-2": {
+   "bytes": 381031,
+   "sha256": "bf82272f70b446471f33e918caf838f23df9334c56631d346ca6490202b774b8"
+  },
+  "1-21-2": {
+   "bytes": 388273,
+   "sha256": "e15360ab040be1dfbb2ca27966e9eae3b18878df2124e754cf55bb74442708d6"
+  },
+  "1-22-2": {
+   "bytes": 391103,
+   "sha256": "467f65bd47e09c4c509cfe80d8b0abb8b7f2a141d97c14d765b071ae54493a8b"
+  },
+  "1-23-2": {
+   "bytes": 388255,
+   "sha256": "8750c85948936c313416dd7fe2989e5ff3aa3e573121b3770be2fe9a49734b7b"
+  },
+  "1-24-2": {
+   "bytes": 386188,
+   "sha256": "31f45bec5293f226e5e2512f5c216a124725342d26a22659f1816682f5182906"
+  },
+  "1-25-2": {
+   "bytes": 395344,
+   "sha256": "7914ac5a5389a2d36ff15d42038339ad45b3dee1ebda2a5aa66b717c354ff285"
+  },
+  "1-26-2": {
+   "bytes": 398965,
+   "sha256": "6f3743e12ff95bedbb2e34d4e6eec7b5beaabf32be16cac0ae11a4b04fe2505e"
+  },
+  "1-27-2": {
+   "bytes": 387292,
+   "sha256": "ee8d9cf0dc5ba60e62f53703fd55016c91994c6d3aea3394243796e47a35b4ea"
+  },
+  "1-28-2": {
+   "bytes": 399027,
+   "sha256": "1e772343e8d8ed4f56c40ac22ed391505a55f8c9415e56dc675d1f770182c276"
+  },
+  "1-29-2": {
+   "bytes": 415528,
+   "sha256": "bafb968e4c17ac25f189e6aa651505b3676d6ccf4d01632f7fac676dc257478f"
+  },
+  "1-30-2": {
+   "bytes": 398053,
+   "sha256": "bd1a6c0d35f6d7ac0d0195d60cef466b501b8c53d00161445f550ba1cb5941ac"
+  },
+  "1-31-2": {
+   "bytes": 389684,
+   "sha256": "e560c04b5744de193fc4b1006b0fd91a59cbc8fbf43a6dcff7ae78302de63233"
+  },
+  "1-32-2": {
+   "bytes": 388904,
+   "sha256": "73cdfc227faed3269562a0cf6bd6af5d06f29f95d55c578aca207f3a8ddf752e"
+  },
+  "1-33-2": {
+   "bytes": 383974,
+   "sha256": "7a0f19f8f7c188a78c39241327264608419ee38b4c45d86e47b4b491e80c94cf"
+  },
+  "1-34-2": {
+   "bytes": 390566,
+   "sha256": "3d1aab963c417a6071396dec6e5420b91e76771f5facaff8b888d6092e093824"
+  },
+  "1-35-2": {
+   "bytes": 368230,
+   "sha256": "4c38a8322e680e5075812eef1a671999eaade713e09ab8b1cb2912fe88a0fee7"
+  },
+  "1-36-2": {
+   "bytes": 379261,
+   "sha256": "14e1c58323c678bf18558b6bf533fdb03fbd2f46be723f702782c602a331dfb2"
+  },
+  "1-37-2": {
+   "bytes": 387473,
+   "sha256": "366045fcf8c9b7b671aa5c586597bc314c1ba639fd1d48af924a1187188ffee6"
+  },
+  "1-38-2": {
+   "bytes": 416105,
+   "sha256": "e53485a93cec1f132dd9f0e5df34c3dc9dcc69b4608ea6e10633d90d26a263bd"
+  },
+  "1-39-2": {
+   "bytes": 439508,
+   "sha256": "cecd243ab225a022149a28394bf767212c95268ecf0513cf5c4e453012bce59d"
+  },
+  "1-0-3": {
+   "bytes": 448440,
+   "sha256": "7def5a6663d743e3dabc5f0cf18bf9aeaa4b3f0492ef0f79b0ed2762c6190a76"
+  },
+  "1-1-3": {
+   "bytes": 450598,
+   "sha256": "934568c9760a35f8131bfde72ead6b95fb7b8ec1b4df2f786d800d0888b72a7b"
+  },
+  "1-2-3": {
+   "bytes": 461516,
+   "sha256": "dea15a089b1476c0a6f95d5a5d3cc8b32618c853f822a14eafdef9f37a74ea1f"
+  },
+  "1-3-3": {
+   "bytes": 442769,
+   "sha256": "24e8ec0fc7cc222b9f6198d4305ad5c9c6b97f604ed671e700fef2fdf5aec1bc"
+  },
+  "1-4-3": {
+   "bytes": 456499,
+   "sha256": "5b1b6ac29ca00b160f4b3fbb751aa70164389ae6bb581ead3ccef527a9b07594"
+  },
+  "1-5-3": {
+   "bytes": 443149,
+   "sha256": "1d0878941198ca4f93a92d7f36c1237adab4ed95c48c05c797b0225fe48b4b16"
+  },
+  "1-6-3": {
+   "bytes": 421999,
+   "sha256": "6cbaf1fde0ebdc74ecedfcaa6627356d9e6d97d97cf97a9564994f9484f66895"
+  },
+  "1-7-3": {
+   "bytes": 411516,
+   "sha256": "09a8d75ab3d8f0b40fa7a236996441c6a4dff2ef804dfb14e22a8946fd0dba23"
+  },
+  "1-8-3": {
+   "bytes": 392803,
+   "sha256": "c70b38fb9aea6d2bbc75a14d18a9b5585fb1a10e6d957a1dfc3c9547117e894f"
+  },
+  "1-9-3": {
+   "bytes": 373405,
+   "sha256": "9fb06ff4f4b1491a109738c1fa709d3dc04c201e9c8c6e139cce4678cee165b3"
+  },
+  "1-10-3": {
+   "bytes": 368025,
+   "sha256": "0c556254ef8754fc747c6b68337fb3742fff0975f61c24e3c911a0223b0c0e0f"
+  },
+  "1-11-3": {
+   "bytes": 373402,
+   "sha256": "35acf934c16f9d1b7c56f2a1b5b90c2630f56ff729a1084dafed16b26192c040"
+  },
+  "1-12-3": {
+   "bytes": 384028,
+   "sha256": "7645408731b4d91356eb8646300b93e95b7cf5cd5848527aea643952a5238589"
+  },
+  "1-13-3": {
+   "bytes": 383561,
+   "sha256": "c7868db84b95883b682622379385732597066a9d9b6fe591c323a45f7b7ee08c"
+  },
+  "1-14-3": {
+   "bytes": 378172,
+   "sha256": "5663b1b58b840b4b05bdf995f4f151181b91667bf0188b688c52c777d0d6660a"
+  },
+  "1-15-3": {
+   "bytes": 381035,
+   "sha256": "9add7ff014776318a1bacf8f6c8b0b0c3171f51ca0a602ed850d1ded1c0fa9a9"
+  },
+  "1-16-3": {
+   "bytes": 380272,
+   "sha256": "f92a7a0dea727f00fec46045963a9d91f470dd372ea36f0f9abb388eb793abd3"
+  },
+  "1-17-3": {
+   "bytes": 382536,
+   "sha256": "e7d8ab5ac835a4cdca8c3b68b0173809c06b270caffeb45c45e5ef766006260a"
+  },
+  "1-18-3": {
+   "bytes": 382442,
+   "sha256": "de25f1da9489754789f9490c41a4a53056d68a1d507f963651bf34e77f4b57ef"
+  },
+  "1-19-3": {
+   "bytes": 383951,
+   "sha256": "4b9918964ea9e6ee0758093ef5a13f1f6104db2c4fe12c3187a381e3f60911e3"
+  },
+  "1-20-3": {
+   "bytes": 382702,
+   "sha256": "643c8a82bc8ecabdd6e048bef78539cd959c3f5e61efcbf0254f31d0051f93e6"
+  },
+  "1-21-3": {
+   "bytes": 386164,
+   "sha256": "3622a0c1fcdd0ec055b4f97c9bf19f851eb7893b76e0bc57a40c2abd22470623"
+  },
+  "1-22-3": {
+   "bytes": 376571,
+   "sha256": "b404c94248763565d5a0f1cf50b84908d48e354973b10ab6579c4168cd584eda"
+  },
+  "1-23-3": {
+   "bytes": 374823,
+   "sha256": "06c5b7fc0f361ec9f6b6696f7dcf6766f07e5b12323fb5ec923691e57787e356"
+  },
+  "1-24-3": {
+   "bytes": 398266,
+   "sha256": "9deedba5c7cd20157b12ddf8b3d09d7a4606f36cbbb7dd01f1dfa75f8dc69cf4"
+  },
+  "1-25-3": {
+   "bytes": 396188,
+   "sha256": "50a63c1f0d3cab4d7f0246b8943d1cd43d0fd6fd4f949cfd81c668268b2e0cbb"
+  },
+  "1-26-3": {
+   "bytes": 419121,
+   "sha256": "253b0734f38f2d2d7e5efd78822ab5366e1e2fffa688070d8e3dbc5e4f060250"
+  },
+  "1-27-3": {
+   "bytes": 404615,
+   "sha256": "cbc9ab60daed21c2194388a902e3cf4cd7f08095774fb4bb27b23634fc894f85"
+  },
+  "1-28-3": {
+   "bytes": 377903,
+   "sha256": "fa1c9f275f18fbc3d275b00f76a3df8c6fc9dfa937c24e9d26a5e8d6eb35bd35"
+  },
+  "1-29-3": {
+   "bytes": 372199,
+   "sha256": "8069e77c3b757adcb941f924a2278fed455854cfbb86c322bbab1fd8b8621ce2"
+  },
+  "1-30-3": {
+   "bytes": 373210,
+   "sha256": "4c9880e785402decb153651fe05447c3c6eb8616a3724f682b47b40ef8eec31b"
+  },
+  "1-31-3": {
+   "bytes": 379623,
+   "sha256": "bb92e1682d771e8a4837d81a5beb70ddc0353bdd53256754ef17c1f52808a692"
+  },
+  "1-32-3": {
+   "bytes": 373843,
+   "sha256": "97fc7e85ed2e6fa73358725fcec6b797c0f9eca4984783105604b3863c46863e"
+  },
+  "1-33-3": {
+   "bytes": 371280,
+   "sha256": "ab7a4acccac4cb4c54350e10179716540b04d6c534a9c43c2aa41e75babfbffb"
+  },
+  "1-34-3": {
+   "bytes": 363765,
+   "sha256": "2500f2e10512826bb4a5054cbf4a678b4ea05857074e9a6ebf82b7cbf6ed6c31"
+  },
+  "1-35-3": {
+   "bytes": 387297,
+   "sha256": "4adfe7457bfc444ff8adef887806293b15ae87ea5283cc5624bcab1caa56bf2d"
+  },
+  "1-36-3": {
+   "bytes": 430276,
+   "sha256": "b18d4ba3ce17bc75ce10f3add51e9c7916d957020b81ad441b93fb3db51d71e3"
+  },
+  "1-37-3": {
+   "bytes": 442418,
+   "sha256": "636d2dcbd2ed8a631fef2a7e2879ac421aa810376a2facbd315c012295e86655"
+  },
+  "1-38-3": {
+   "bytes": 444486,
+   "sha256": "9634840625857ecbf46a4595ef5b38f6decb80101c52befad91cd8b6022f4ac5"
+  },
+  "1-39-3": {
+   "bytes": 441098,
+   "sha256": "bf6490cee2cb6fe153b026ddffdc61ef1165ab0c98bd2fd80a70898b2a415a2c"
+  },
+  "1-0-4": {
+   "bytes": 459478,
+   "sha256": "08dae93698ed314340d0e7aad9c713b3449d0524f98bc6583aa43dd2db7c18b5"
+  },
+  "1-1-4": {
+   "bytes": 459582,
+   "sha256": "93b217017b76bf38b349e925740f972833dc7d9c7c2dcacdb1807bed88dffc64"
+  },
+  "1-2-4": {
+   "bytes": 468033,
+   "sha256": "08a2507c181e018ed8f9f6794d788b8672d2afd8711e114ac171d212ab7ebe93"
+  },
+  "1-3-4": {
+   "bytes": 464020,
+   "sha256": "aeae6720038833f97d609adcd2e6bd2f2a9d77ab0129f61d612e0becb0be70a2"
+  },
+  "1-4-4": {
+   "bytes": 477910,
+   "sha256": "ba36ee459692d2fd490507a63f48ed3124af8c9c4a9305de531983b920281fae"
+  },
+  "1-5-4": {
+   "bytes": 473176,
+   "sha256": "4621332b346d7fd1110cc1ffb8df85d74db3c705db6b9c17a267d1caa478853d"
+  },
+  "1-6-4": {
+   "bytes": 463530,
+   "sha256": "95fb8ec393d5c6e9460e308c1e7daff7fe9451b2200305b5358710a3aeae5183"
+  },
+  "1-7-4": {
+   "bytes": 463587,
+   "sha256": "ca36d72e01930b0340603bca17245c11bba33d848193fee691d29cb0dbc5f74e"
+  },
+  "1-8-4": {
+   "bytes": 473123,
+   "sha256": "2acfe10f254756aae049ee32ae969f0805804bf44dc2d595c35caf076f96985c"
+  },
+  "1-9-4": {
+   "bytes": 485006,
+   "sha256": "845ffa553364fd545b9ec815b42ef1c9d52c5b7ca20efe4881361e9bcc911089"
+  },
+  "1-10-4": {
+   "bytes": 466774,
+   "sha256": "1c73aa0503dc7f8cf36b66f7d3ce277fd26b2e5338cffbad589bbcba066c4c7a"
+  },
+  "1-11-4": {
+   "bytes": 451415,
+   "sha256": "58e53d82d503dc8153f06501bca50795247df1683179430c4192be3f8e5fa96d"
+  },
+  "1-12-4": {
+   "bytes": 437598,
+   "sha256": "a4e754574e8915f7f42a72315626bfda5c523cb3afa325c7170035c51eb6f86a"
+  },
+  "1-13-4": {
+   "bytes": 420045,
+   "sha256": "8d5afff34f31b449fb8d4987c684e2cf0d9c146162b3a93ad37fce56c97a40f5"
+  },
+  "1-14-4": {
+   "bytes": 409869,
+   "sha256": "056af088076bd806b75926b799a04cf77fb5e8a5939b66c7fe48fb656b2968af"
+  },
+  "1-15-4": {
+   "bytes": 401945,
+   "sha256": "61571a3acfc29e95ed29d8b50a7bf2ea3e5e8908484cdd8e67657c22ff2c03a5"
+  },
+  "1-16-4": {
+   "bytes": 391392,
+   "sha256": "8015727ac3433663e2514673539c2b99d05e8395a093bc78ea0f1ff489c404a2"
+  },
+  "1-17-4": {
+   "bytes": 376764,
+   "sha256": "88816cc84f18a32d9c088b2c41e545ae588f2beedb7c419a20a754284c50af1e"
+  },
+  "1-18-4": {
+   "bytes": 371058,
+   "sha256": "85edb338596a96ff6779ac56d98fc9c7b41c2f8d8a1e4e5091fbf83ab66fa6ad"
+  },
+  "1-19-4": {
+   "bytes": 362498,
+   "sha256": "cc90d6ab35002c001fa013c30b90f3aff0637119493d5ede3697a359fe2b2bdf"
+  },
+  "1-20-4": {
+   "bytes": 364210,
+   "sha256": "949b027eeb458714b5dbe0c03395c370c43409921d981be782315260f1c151f2"
+  },
+  "1-21-4": {
+   "bytes": 367429,
+   "sha256": "77de43081a3bed2b1db16a4b584295964b4de8bfe22304ba135b01133263a476"
+  },
+  "1-22-4": {
+   "bytes": 371593,
+   "sha256": "84108f329ee62ce8a36a7bbe58e0cbb18efef21422a63051c95946a44a7995f6"
+  },
+  "1-23-4": {
+   "bytes": 372865,
+   "sha256": "b559ad6de1b9edf95b7f5d3070800cef696d3f86012b8c6d96bfe9b11419c975"
+  },
+  "1-24-4": {
+   "bytes": 378608,
+   "sha256": "5d4eb3a5fbfe89d5972e1b1cea2b2eeb4f4283e4b100a3e4b6a164acfa90b9b3"
+  },
+  "1-25-4": {
+   "bytes": 371085,
+   "sha256": "71bf3a0c79b720c510c9518a199fa003a9df1a20233dcef656bb69a052c7a722"
+  },
+  "1-26-4": {
+   "bytes": 403130,
+   "sha256": "aa61fd6fef4a865ff0ffb1bd63666dc54ae028fd2f00d873748f5b806747d1d8"
+  },
+  "1-27-4": {
+   "bytes": 411967,
+   "sha256": "4a43aaff94b03bf680098734336db31309aef7b0dd9838e663ebf96fd4d7a3b6"
+  },
+  "1-28-4": {
+   "bytes": 361514,
+   "sha256": "cf0537374aba32b64e4ec3f97c7c77c2e2b9d11dcb7c8faf2ada650bf25df56f"
+  },
+  "1-29-4": {
+   "bytes": 363270,
+   "sha256": "0bbdea423b68981704b6978295df17db5a30a33f89bed44be5ac6ee00b2a72fd"
+  },
+  "1-30-4": {
+   "bytes": 368493,
+   "sha256": "2106a9b596eedf9c712abe5ab410fb1cf035b58ec9c2a3f1bafa44a8c7c40755"
+  },
+  "1-31-4": {
+   "bytes": 370839,
+   "sha256": "4a4eff899240b21157fb274e9419f4612cebdfabc20e7dd0b7859653fdfd9a01"
+  },
+  "1-32-4": {
+   "bytes": 382491,
+   "sha256": "11aab3ceab428cb8f3bd4cd5fb7f943e3ca2dbeef6220e453e805e4e0debd880"
+  },
+  "1-33-4": {
+   "bytes": 359862,
+   "sha256": "0202b82537ffa93dfbb0b1ccb618f9e7afd1a7a20fc0a7d6bd4610e7aa9b8760"
+  },
+  "1-34-4": {
+   "bytes": 395351,
+   "sha256": "2835f8e668dd7c664a475f33c1d92c51008608d693f3efdaca93bb72e841904b"
+  },
+  "1-35-4": {
+   "bytes": 441001,
+   "sha256": "ecf9ab7e5000aba41556edf13b39f762e91e4e9a55198221bb207801c4dcc412"
+  },
+  "1-36-4": {
+   "bytes": 431632,
+   "sha256": "3347c5b182e290bcd80a9831fd49084a0ca2ca5386349bfd94cede73136054d2"
+  },
+  "1-37-4": {
+   "bytes": 443189,
+   "sha256": "15d574fda4764c29e9063b34ab8610ea25b4478f4498bf7506c09878c8081ff7"
+  },
+  "1-38-4": {
+   "bytes": 440550,
+   "sha256": "ae7bd09a1ca1dd62269d94694eec8feca2d6f060a71df472bcdf2d8f31c68d27"
+  },
+  "1-39-4": {
+   "bytes": 427779,
+   "sha256": "6ade34b6fe5fa45a6871a3f4faf2f094c1262845f9704411715a704d9081e8b7"
+  },
+  "1-0-5": {
+   "bytes": 345114,
+   "sha256": "7ed70dbc02979b72b7d823553a539305226ae3401351e3e7ae3df68c86109039"
+  },
+  "1-1-5": {
+   "bytes": 471050,
+   "sha256": "137518f7d80d0c31e8e092e77884258295176df970defce79defa598dac6c0dc"
+  },
+  "1-2-5": {
+   "bytes": 453646,
+   "sha256": "16037ce788428d34028df8c9c7dea512dee4d6e23c17909af24b88bbbe58c080"
+  },
+  "1-3-5": {
+   "bytes": 435975,
+   "sha256": "197445ea1aed54facf36faab4cf050b943b414c7115d7e2d8ff0dfb2591bf74d"
+  },
+  "1-4-5": {
+   "bytes": 439907,
+   "sha256": "0bd27194793fa75735373208713e2e87b4011bbd773f9d2c0f2d2f50f7adf009"
+  },
+  "1-5-5": {
+   "bytes": 462650,
+   "sha256": "54293bb74427d6f8cb2c82f26d012d08de6987f60909fee55ddf9c2761da574b"
+  },
+  "1-6-5": {
+   "bytes": 472816,
+   "sha256": "8c1ee2ef75e252d03687726c0b76bc8ffd118e89b07ad2c92d0c25962e73dbc8"
+  },
+  "1-7-5": {
+   "bytes": 465557,
+   "sha256": "43119ac638c83aa65628846bdb01e2a28300eddfb8b498862545f3c506857d4e"
+  },
+  "1-8-5": {
+   "bytes": 442894,
+   "sha256": "539e8f0a705bbd2c52cd9cb2d66c25b85c0d3f58fd780da1d2510262bdfb2650"
+  },
+  "1-9-5": {
+   "bytes": 412782,
+   "sha256": "e8b9d8a1fcd06ffe2e798e1f12816b3399fd0ee4a8d120ef629513a4601f9199"
+  },
+  "1-10-5": {
+   "bytes": 436289,
+   "sha256": "6209ebd25105904357a06dc27f9358429ec1c885e75b3a7865c0005192dcb50a"
+  },
+  "1-11-5": {
+   "bytes": 430735,
+   "sha256": "15d0db7709fb011fc514f0465f92d017539369eb82eb74213b6322e4f81dbe5b"
+  },
+  "1-12-5": {
+   "bytes": 454332,
+   "sha256": "515e50c81ad7aa055d7ffc7b8d27ba8915555fc62e84fa89942108f9f4c534ef"
+  },
+  "1-13-5": {
+   "bytes": 456201,
+   "sha256": "ee7be16dbaed30357d7dcaf2f43fe54754cc5347283d63b9b3aefd6c4e98e5b1"
+  },
+  "1-14-5": {
+   "bytes": 469166,
+   "sha256": "ec53040f90e775d422f4c91c7cd6b868a6aeb31e17dfb0fce35c5ebef6ebaa08"
+  },
+  "1-15-5": {
+   "bytes": 480380,
+   "sha256": "e014fa92dbe1746e38c25e4a33d4c5fd1ea3ced42843936453a314a893ba7abb"
+  },
+  "1-16-5": {
+   "bytes": 477110,
+   "sha256": "714335ce98bcac829f8aa09603efad0c91e6c01ad1add96bd11ef11400b959dc"
+  },
+  "1-17-5": {
+   "bytes": 479272,
+   "sha256": "7f6b123d0fe7d13a7d6b031502a0860a522b85683f54d4c1d0d632a32949ccd1"
+  },
+  "1-18-5": {
+   "bytes": 493601,
+   "sha256": "9aee702790007c7376f825ede98ecb2bc72bbdde46a3f0151a31ca453026f1a0"
+  },
+  "1-19-5": {
+   "bytes": 481733,
+   "sha256": "a2bac062fcd6a09dfe9adad0bc214fc5a694e86af797274856537fbb31ecfd2b"
+  },
+  "1-20-5": {
+   "bytes": 478486,
+   "sha256": "3493e6c18c15543b419e325f578c0ed2e7e422d60cb9a8c71a73a94848553a0b"
+  },
+  "1-21-5": {
+   "bytes": 472438,
+   "sha256": "5d3a96ce2d8f6f8bdb83a358bc8ded9f38f5c6574cb885b8abd33d038d217e90"
+  },
+  "1-22-5": {
+   "bytes": 462813,
+   "sha256": "6520bfd13e922af7c512ceaf7c567febed8509184783f003c74c21e8ba2892c1"
+  },
+  "1-23-5": {
+   "bytes": 448001,
+   "sha256": "5c56d15ea95a169587b2445d85c66ee6f9166ea435adc9052be82b30093e2dad"
+  },
+  "1-24-5": {
+   "bytes": 398115,
+   "sha256": "dab143b179c5d57afaafdb98b2326ed628b898f70b5fefc2aa167704778918f0"
+  },
+  "1-25-5": {
+   "bytes": 384142,
+   "sha256": "874b65ada655483e6d1bd76f41933bfffa8576833ca1b5896bc011addcaca2f8"
+  },
+  "1-26-5": {
+   "bytes": 395077,
+   "sha256": "9c24ee9bc3402bf52939e3f9347c858d6ba49c3f99ce0900ae5671f5516e409e"
+  },
+  "1-27-5": {
+   "bytes": 443624,
+   "sha256": "3f268aedbe1933231ef052d9e2c5617b0598ea49c817e4b27d15efeddf9c37ab"
+  },
+  "1-28-5": {
+   "bytes": 354839,
+   "sha256": "1ee2f5ac2c3220b2c269c6c42134a0fcb2f50dd3926a3246afeeaf3c766f8adb"
+  },
+  "1-29-5": {
+   "bytes": 362865,
+   "sha256": "291f8e1cab36bdbfd75522977703fe72397d12ef70ba84c1ae6c19b32774f10f"
+  },
+  "1-30-5": {
+   "bytes": 365453,
+   "sha256": "c56fe252b0839a81ebc66edf5b1cb1f6f3ab6c8535f6c750c6f8c9340fa3ff76"
+  },
+  "1-31-5": {
+   "bytes": 373010,
+   "sha256": "5bfbcbbb857cf6da25dc7457494efb6da4382b1f4463f3b7b16ab72ce35643b4"
+  },
+  "1-32-5": {
+   "bytes": 362907,
+   "sha256": "3f156c71624da9a713d33ceeb561a25706dcd6424e7f081440983d8e4515f693"
+  },
+  "1-33-5": {
+   "bytes": 442212,
+   "sha256": "4db5ced4d0d1ab67a176e8a4492e84ffb1c6c46e6f9ab77d6b0156d6765388fb"
+  },
+  "1-34-5": {
+   "bytes": 421961,
+   "sha256": "5ae9f70e4c09da14fd024cd365a19855f3e88e0efbd7ecee3958da180abef5da"
+  },
+  "1-35-5": {
+   "bytes": 436887,
+   "sha256": "65f3242a1fbcc7b5b97134526766ab093c4f985e93539d24e53045252c19313c"
+  },
+  "1-36-5": {
+   "bytes": 431749,
+   "sha256": "0c65729ff98110b0600ffa22f55c32d6af859c3680bcbb32d5039a3245dd0f00"
+  },
+  "1-37-5": {
+   "bytes": 449506,
+   "sha256": "a80754a8af8d9aa11e18aa787524746f67d596f03732d61b9294190d381eadb4"
+  },
+  "1-38-5": {
+   "bytes": 456704,
+   "sha256": "4335d4a6f8ff59f10db5d9593fd272b03c282f7f918395e465523abef27d0de8"
+  },
+  "1-39-5": {
+   "bytes": 431522,
+   "sha256": "ce595810b64223b0f8e7848ce930a711af7c8faca5a11bdb90a479ef2d95247d"
+  },
+  "1-0-6": {
+   "bytes": 66970,
+   "sha256": "8190f01e91a1337972405668d69df4ae7b85d6ca11e818ad59f6a78500423e9f"
+  },
+  "1-1-6": {
+   "bytes": 242822,
+   "sha256": "9d4b8de1fb82369b76bdbbc449b4ac9d054a6c610b2bb35e5c0190b182b0ce63"
+  },
+  "1-2-6": {
+   "bytes": 450133,
+   "sha256": "c4c7cebb9ea11011faf63c4f6d2e3678613d1e034334b7703f9c076acfca4167"
+  },
+  "1-3-6": {
+   "bytes": 456762,
+   "sha256": "d4d7e61f2d352b7cf1aa3c5c3ec22d15eba7419d48f5457ce41cfeeeaadc473f"
+  },
+  "1-4-6": {
+   "bytes": 441071,
+   "sha256": "fa77ac67d2524f98cde27b52b279d06f47df1e8dcc77747d7d96cee6922f6bda"
+  },
+  "1-5-6": {
+   "bytes": 457472,
+   "sha256": "839cd41b6c7ab4381a08760eb7e0b79a8e12ac184c9fe8d1578c81f103c35ab9"
+  },
+  "1-6-6": {
+   "bytes": 442695,
+   "sha256": "953b71b474c6ebf58703fd6f2a7647435ac743dd0beb03cc7a18c96ca8051759"
+  },
+  "1-7-6": {
+   "bytes": 408939,
+   "sha256": "66bec020b9f81b8a910e625994df7b8c7fd5bd8918241eed5d9d2759333155a3"
+  },
+  "1-8-6": {
+   "bytes": 408568,
+   "sha256": "eb44c1acdfc70a293161fad1d6747cf79b98e150cda7332a83f4bf56bd5ccb3a"
+  },
+  "1-9-6": {
+   "bytes": 398247,
+   "sha256": "073bac1b478abbae847be8dc65f8c7cedd54227dba1317ff4a5f1594d6cb0e03"
+  },
+  "1-10-6": {
+   "bytes": 370886,
+   "sha256": "76412dab185cfbc9c6a0b2384a2419900697fa09ad293e0768086ece82744ebc"
+  },
+  "1-11-6": {
+   "bytes": 364119,
+   "sha256": "2080da285a3ebf67195fdbb614210341576209f1ab3d30e2716c0dd6e0dbdabb"
+  },
+  "1-12-6": {
+   "bytes": 355305,
+   "sha256": "77e874d271e5b9f0b6619dadb70b5099c780a4a773fbe5444ca03c29f0a04877"
+  },
+  "1-13-6": {
+   "bytes": 404260,
+   "sha256": "7251452be829a03496b640607e3a3f55c8244f74ff97f45c41496b1563fed460"
+  },
+  "1-14-6": {
+   "bytes": 425267,
+   "sha256": "68b4b94300e1b878bfe40c7bdaac170d43f1568cc2a9ffc3869f207aff0cbb4f"
+  },
+  "1-15-6": {
+   "bytes": 437975,
+   "sha256": "a03ff080cdcc9c62e4a18393cd21bb1f135c0404a2771debb441cdd7f5f3b39f"
+  },
+  "1-16-6": {
+   "bytes": 454372,
+   "sha256": "e84833315b5945976e240b3432d22e40972370f18395633465622faa6fa2a562"
+  },
+  "1-17-6": {
+   "bytes": 450245,
+   "sha256": "5d848cc783294a22981040c7c2e62c72261a083b2823ffb4232dec0e1d839908"
+  },
+  "1-18-6": {
+   "bytes": 451471,
+   "sha256": "d819ab78c871766f4b3011dae0deaf85621b83d9d7fb81fe19b6f5847c1de66b"
+  },
+  "1-19-6": {
+   "bytes": 449431,
+   "sha256": "68c8de4f11bd2b88af08ea2fed2bb805d4187fbd00a7910ca729224e4fefa74f"
+  },
+  "1-20-6": {
+   "bytes": 445567,
+   "sha256": "944cab55d4d54f46a53d210242c37ea53b4cadcb17353ff1cf9b8141535117a0"
+  },
+  "1-21-6": {
+   "bytes": 466987,
+   "sha256": "19b814cff98d4b156076e378d069ca015b3bc0a51f28acc724078597ef8fcc41"
+  },
+  "1-22-6": {
+   "bytes": 467456,
+   "sha256": "e5aadae7f09ae85887296bdc40e0d5f0bdeb33fc4d3a4cd345088caf5734ac84"
+  },
+  "1-23-6": {
+   "bytes": 469685,
+   "sha256": "aca9bafd361f2e563782f97b1ecb87f38d530612bb1f3d953a71ab734fe44077"
+  },
+  "1-24-6": {
+   "bytes": 445044,
+   "sha256": "9bc9b7b3bbb4ff0b2595fde1dbbf6448dcb86c3c5c0ffa731883127c26135b64"
+  },
+  "1-25-6": {
+   "bytes": 421477,
+   "sha256": "df5bd92e247737da312365054901ba369cae864d4155f95994578cf567817d21"
+  },
+  "1-26-6": {
+   "bytes": 385308,
+   "sha256": "e90386f67039ca39c3133c31d144730c5e4e344294f5328a95b2d693e03d6298"
+  },
+  "1-27-6": {
+   "bytes": 465510,
+   "sha256": "859ce222ea1100abb0025faaa15e1716221c735e74e21dc3269fe900f9685c53"
+  },
+  "1-28-6": {
+   "bytes": 361193,
+   "sha256": "b3c75ec4a6e76404e04c4bf8784ee0a630b849d34a0a9a4e0aca0a2d10d4771a"
+  },
+  "1-29-6": {
+   "bytes": 370369,
+   "sha256": "ab8eb2d1467483ff49907c24a84a107c2c2aade86d6f0ebb71cb3c8901504f2f"
+  },
+  "1-30-6": {
+   "bytes": 370105,
+   "sha256": "41c3c9ec3e20c80306c8237a3960a4b44bf28da7163df140a61cfcaed4218df2"
+  },
+  "1-31-6": {
+   "bytes": 366867,
+   "sha256": "71c1665ecdf5ec81047ac05fac391198ccb0a5b1c201b256d81632e94dd690c8"
+  },
+  "1-32-6": {
+   "bytes": 416353,
+   "sha256": "531dbf236370c033597aa6d04d53fe0b210cfc560af430af715946264d59a9d4"
+  },
+  "1-33-6": {
+   "bytes": 461456,
+   "sha256": "046463faf683597cba9cfa9864645d397833df7534065d4fb545cc7d9e28ddd2"
+  },
+  "1-34-6": {
+   "bytes": 462999,
+   "sha256": "71317dc1021d4e0d070689037000153c1c7485855060e24638e6d165ce7ec9d2"
+  },
+  "1-35-6": {
+   "bytes": 466500,
+   "sha256": "f562103548cb7be213ca6d614a25837d980c8ab645e4e42058d28c84f87aa9a0"
+  },
+  "1-36-6": {
+   "bytes": 430744,
+   "sha256": "3c10b9ec093768482465c180dcf16e230b474434428f769e971b1964f7341b0b"
+  },
+  "1-37-6": {
+   "bytes": 433083,
+   "sha256": "c18a5ffee59a5c254a35217a5c47b894ce8897a5eda67b2df9e46e9c58d399f7"
+  },
+  "1-38-6": {
+   "bytes": 447327,
+   "sha256": "80346a6965e671c168497663deb884a8dece5a122c435502913aa70be81b6c3a"
+  },
+  "1-39-6": {
+   "bytes": 455271,
+   "sha256": "bbb9731c6a938aa436c4055b74a64f55aea0292e4b7c134e06ca7690e882f456"
+  },
+  "1-1-7": {
+   "bytes": 3272,
+   "sha256": "147f3aaf88526ad10c73e299c20f046e9954c3f8a22b249f8adfd69073a7a467"
+  },
+  "1-2-7": {
+   "bytes": 192404,
+   "sha256": "977eb2cd4eeaa05909129d9deccad051d609999716725169da865f09c9e6beca"
+  },
+  "1-3-7": {
+   "bytes": 432454,
+   "sha256": "08e26118fca6d09dcc3ac39b244f344e438f58f5dbbec6bc6244e1836ba68baa"
+  },
+  "1-4-7": {
+   "bytes": 435438,
+   "sha256": "9a6cc79ae37bfaed0f43be300f6696974cd94385576a504c9c2e40358b805fe9"
+  },
+  "1-5-7": {
+   "bytes": 474717,
+   "sha256": "4385218a4a71fabf6b3e12393ad85256bbb20e049636bccd21d566e7ac986774"
+  },
+  "1-6-7": {
+   "bytes": 472883,
+   "sha256": "3bcf04ee806e78113285c8c5edac5ff571bb81f063992b342c93c0b1fda38ee0"
+  },
+  "1-7-7": {
+   "bytes": 463116,
+   "sha256": "97bedd198b1e719e2fb958606da39331db3ad6ef296d1d3eb9ae95772a066df3"
+  },
+  "1-8-7": {
+   "bytes": 410371,
+   "sha256": "6cc24b8b98733d6118de47b3b04e585e25d570bf7904f824261d6f9bda85b473"
+  },
+  "1-9-7": {
+   "bytes": 392544,
+   "sha256": "973edb0faf6ed11625335fd8907fd868ee417c9071a34776a2652d77a079500d"
+  },
+  "1-10-7": {
+   "bytes": 397810,
+   "sha256": "d56fdade412843f4a07c693b4e401697cdbf3295d338bdf56e3ad8d774cc740f"
+  },
+  "1-11-7": {
+   "bytes": 413715,
+   "sha256": "c6fba05c1f313cdbb2ccaa176b130bced161b01baa5175cf2617e3db0bc7b123"
+  },
+  "1-12-7": {
+   "bytes": 418954,
+   "sha256": "ecb19467cb335b50b5a3bb473f8b5b631b857c70ed235d19aa0fcd06d3d3577b"
+  },
+  "1-13-7": {
+   "bytes": 429183,
+   "sha256": "77b86c3aeef9b4a9e1936eb5642ba9e8cd2c6c806c3152228fccb25a63787f80"
+  },
+  "1-14-7": {
+   "bytes": 413048,
+   "sha256": "b70c5c3f486a917f92d42bbabb42f274ffaa521aece468b2459fbe0d39b042ec"
+  },
+  "1-15-7": {
+   "bytes": 400749,
+   "sha256": "fbad45d8aff78dcd977c75b7be40461db672ca0da1e8324e946001a534b09d3b"
+  },
+  "1-16-7": {
+   "bytes": 391203,
+   "sha256": "cfebe12c0ef03c68b2550c40a63f7332d1bb508e8adcd72785bfc05103031c2d"
+  },
+  "1-17-7": {
+   "bytes": 385117,
+   "sha256": "5688f3ede45c02bf6083b07e852fec9aaff68d56fa74504a5a3ff44270477800"
+  },
+  "1-18-7": {
+   "bytes": 401370,
+   "sha256": "81938603478e1764f16f9a5b617a5eb60feb90f95671a164163e43f751b3daa6"
+  },
+  "1-19-7": {
+   "bytes": 395594,
+   "sha256": "563429fe6a6abcc008600b573eccdaa4810cc66d37151dfe4d49b3e469f2cf9a"
+  },
+  "1-20-7": {
+   "bytes": 389193,
+   "sha256": "39ab5ef932a00aa8d70af2018767c563aeae735fa9ff4ba40f0fa41070d7ad79"
+  },
+  "1-21-7": {
+   "bytes": 456159,
+   "sha256": "b154bc87a612ac41b9e0f22fc99b0a581d34a1ca582c9f462d01f8c438298074"
+  },
+  "1-22-7": {
+   "bytes": 456549,
+   "sha256": "978ad0b8a03ecbdebf202f0541e5ef357ac3778343595b32e83ab74af82e4324"
+  },
+  "1-23-7": {
+   "bytes": 457471,
+   "sha256": "5e06c3de1e06f8133340bf11a29ed7a2836b32ed14ad50a3b537ec992aa6469a"
+  },
+  "1-24-7": {
+   "bytes": 375816,
+   "sha256": "4a985f6cb76611aea3b7f8401bc0ebe688120ff72b33499ec59bc72473cb5395"
+  },
+  "1-25-7": {
+   "bytes": 457407,
+   "sha256": "4df12c9a798185a5ed04284436cf1f1b56699060a562aaaf52934c1c1adb56e9"
+  },
+  "1-26-7": {
+   "bytes": 450499,
+   "sha256": "114e90fdccc25d1b9e187eb5edbb705b0e14db23b3ed54f13a0a6255ac1a1469"
+  },
+  "1-27-7": {
+   "bytes": 456987,
+   "sha256": "e77d75db46008fb9e3995417adb14ba7f9853ffd4ed62e255f03dda57d2d92c9"
+  },
+  "1-28-7": {
+   "bytes": 368729,
+   "sha256": "faf3c34af91b79b97a8ef17c9371e3107e27be1bc874f4fc367ab19880eb6470"
+  },
+  "1-29-7": {
+   "bytes": 375341,
+   "sha256": "939e57426ccb3dbb7c1d4f31fc20bfb97ffb0ef0f4933b2002e2cb1476c63d80"
+  },
+  "1-30-7": {
+   "bytes": 382097,
+   "sha256": "1220f3e74bcbf4eb9f9b1d6250ef11d94e59793adee34c003d0807ca1f94a455"
+  },
+  "1-31-7": {
+   "bytes": 408368,
+   "sha256": "46496a6ba6448fd69f874ec29a7e9689e1524da368ec582754cc6ff714371225"
+  },
+  "1-32-7": {
+   "bytes": 440564,
+   "sha256": "ec77bf739c937d8a1a09f9806edc9988e12ee684b1ffda649c012e71471f4c11"
+  },
+  "1-33-7": {
+   "bytes": 457206,
+   "sha256": "1cc5556619d2c1368e4e7b80b7595bedaf0ae451b0e954ed39c666f511a5ec7b"
+  },
+  "1-34-7": {
+   "bytes": 438782,
+   "sha256": "19a257dc147d9be71543c816f48ca03e6e6a4fd0db288454ddcff78eac133a5d"
+  },
+  "1-35-7": {
+   "bytes": 452411,
+   "sha256": "63e550b5abbbe52adea03b243e4a9c95ba2e0842c8911c3ae9943406fba03afa"
+  },
+  "1-36-7": {
+   "bytes": 441491,
+   "sha256": "d229897915610011c1ae029b12ccf7453ae0e813c4c2bebba96dd6e7bf9bb6e0"
+  },
+  "1-37-7": {
+   "bytes": 416202,
+   "sha256": "47edb13c07a0ba4636c087e9eb39fcf2947f0614f5974453627891b09829c36d"
+  },
+  "1-38-7": {
+   "bytes": 442159,
+   "sha256": "bfe4ab78b7b621e14f0f3116211e1e3359d55510e484a058b5455d5be2afd6b1"
+  },
+  "1-39-7": {
+   "bytes": 454419,
+   "sha256": "8b589385a42274f4da77d86441e59f963a74df78d0f68e2943f2505d40698d41"
+  },
+  "1-3-8": {
+   "bytes": 112796,
+   "sha256": "9528132db707e3d041e6d86b89969e308e8eb6adb4935608b4af8b2c626dc81f"
+  },
+  "1-4-8": {
+   "bytes": 328206,
+   "sha256": "ce7a7a2cbe8fdf2034ffc96b332c314ff437dcdc5568ee4d9ee159a2f3bac513"
+  },
+  "1-5-8": {
+   "bytes": 391319,
+   "sha256": "91e2d7f1968b2b71b6043015079392ceb6a387afa9a96e95b2b35427b9d38c51"
+  },
+  "1-6-8": {
+   "bytes": 445839,
+   "sha256": "393e32716ad2a0a448ac7168f079b2f3d9d94dedff4c9bdbae725c8152c88a45"
+  },
+  "1-7-8": {
+   "bytes": 476856,
+   "sha256": "a0320e8e9535206f1976c24b52cd43473270442908162d3df81c8d2a0a480213"
+  },
+  "1-8-8": {
+   "bytes": 458124,
+   "sha256": "3c414d2b1d8992da89c58277c395c7e0fe6d9d70b579cb99ed46f518c488fd03"
+  },
+  "1-9-8": {
+   "bytes": 444264,
+   "sha256": "476f683ec151f06adbad21e3ae43ba9bad3ff91465a85ec2aac77ee92cac617b"
+  },
+  "1-10-8": {
+   "bytes": 411380,
+   "sha256": "dc02677e620c1cd12a7b872bc879852c7f7bd8162e5f3067b811fb60f12397bc"
+  },
+  "1-11-8": {
+   "bytes": 414457,
+   "sha256": "07a85fa508de84c9428d0235942c4ea88ede008c5a958117cc0ce32c3052fe09"
+  },
+  "1-12-8": {
+   "bytes": 406207,
+   "sha256": "7cab74691a95f4e6945b74decbfac43af137adfebfbb68a4347378636e691973"
+  },
+  "1-13-8": {
+   "bytes": 415654,
+   "sha256": "d59af5bac0e887d75632311b9bbfe2c018c23cec5974facde355d70aca140e84"
+  },
+  "1-14-8": {
+   "bytes": 428015,
+   "sha256": "18dbda024104bb22a6b308dffae8c59091ce6a12cfcc02c8376432ee4b938ccd"
+  },
+  "1-15-8": {
+   "bytes": 385086,
+   "sha256": "02adb4e1eee07bdc762ed7df44a03567faf5463fcd2f0e741e4d226668adadb3"
+  },
+  "1-16-8": {
+   "bytes": 378115,
+   "sha256": "81e204e58b82bfb633710499687a7fc87003116201740ebdbb4f1a75ea073937"
+  },
+  "1-17-8": {
+   "bytes": 387685,
+   "sha256": "d8e1472ef7f2e6905555d50c0e802c0c632f9eebe810ec4d62e1744969f87fc4"
+  },
+  "1-18-8": {
+   "bytes": 372182,
+   "sha256": "a27177d19f8988928264f605fa5249757df76504e8bcc157ee3901a5ff8ab433"
+  },
+  "1-19-8": {
+   "bytes": 388174,
+   "sha256": "a31ba71892993283e8403e3676c4ca9c5be69b50ed50213e75e9bc049e36524c"
+  },
+  "1-20-8": {
+   "bytes": 374250,
+   "sha256": "83c47b1a1e334e0a9b3a40f988dcdd8cb00a82f39bf4446c7ee965948a6d3eab"
+  },
+  "1-21-8": {
+   "bytes": 401330,
+   "sha256": "6eefc1fbce115080afbd72d051036469fe99fcb205fa7c38b7a3486f0ce6f79c"
+  },
+  "1-22-8": {
+   "bytes": 400872,
+   "sha256": "a059a71cda43f6fbc6f82fdb042ac31ff97b4441b3a89a6612031be2b1eaa434"
+  },
+  "1-23-8": {
+   "bytes": 369500,
+   "sha256": "ddb4fa8d40be9edfeee504b2a11a8dadf160677147b4c856bbd50e177c4e8686"
+  },
+  "1-24-8": {
+   "bytes": 414653,
+   "sha256": "97c478d6d77ab8a3f2b654e3b7dbe9e46b8abcfd80638ba1a4c54649075f210d"
+  },
+  "1-25-8": {
+   "bytes": 424695,
+   "sha256": "01a74507257ecd2864bdc77926aa5a64fe5242ff9395a5c492a6ec0e00f63423"
+  },
+  "1-26-8": {
+   "bytes": 439706,
+   "sha256": "f61608cf3bffce38692c0b6f068cffe7d0e1f68efdb005ac832eb951b053a715"
+  },
+  "1-27-8": {
+   "bytes": 391907,
+   "sha256": "ffe39a41c3e82fa76b5af3824e0aa13be87721e11e14ee314ca5ce56795d7e3a"
+  },
+  "1-28-8": {
+   "bytes": 358816,
+   "sha256": "a83936a68fae848dadbe4391384e3f4942683c3eb6dd884ef5ae2ff253258f6f"
+  },
+  "1-29-8": {
+   "bytes": 375409,
+   "sha256": "d88e65ea514cc5fdffd85e5355a74c4ab22c9677ed74767d82c14c229979dc7d"
+  },
+  "1-30-8": {
+   "bytes": 436865,
+   "sha256": "9d412f770ca7c4be249ec4b9f2e11932853dabe12171159a7d6893bc385516b8"
+  },
+  "1-31-8": {
+   "bytes": 456602,
+   "sha256": "5451c6a4f5a76da9d832ae7b3cb2d6e384c5fd2ec7bdbf06014fb3cfd5bd9635"
+  },
+  "1-32-8": {
+   "bytes": 441935,
+   "sha256": "7edc7de20d742dd2fa5abde55bf41782e274dbdec576521f4a7a1814f624075b"
+  },
+  "1-33-8": {
+   "bytes": 433524,
+   "sha256": "15881469684e5153d6dd4660a1ce15d885d6e205d20c355f1d11714eaea23963"
+  },
+  "1-34-8": {
+   "bytes": 442416,
+   "sha256": "09fa9e062c2b13434f787c0c2661ee5d1789ec25291cf509aa5185a7066186e1"
+  },
+  "1-35-8": {
+   "bytes": 465296,
+   "sha256": "38968b83f8053f9f3b0b47914c2f8df66e50db4c11cf87f192cd5bb9503d6dec"
+  },
+  "1-36-8": {
+   "bytes": 464789,
+   "sha256": "f9517e0a15fca2035ff148672cc97bb75db4a1f9f39013c454c20ee10ee8539f"
+  },
+  "1-37-8": {
+   "bytes": 446930,
+   "sha256": "077f2be71978f160dbef40ec40cd4cbf4b0c516d6fb1b17e67c156c4d4ff771b"
+  },
+  "1-38-8": {
+   "bytes": 258617,
+   "sha256": "7d018f8c60da4a8da075f60b6c1f8daee6e07e414272d8a43c8d9c22779deb6c"
+  },
+  "1-39-8": {
+   "bytes": 68301,
+   "sha256": "b411011be4484bc60a8fb495567608dc4019168e12822ea662fc293b35e98088"
+  },
+  "1-3-9": {
+   "bytes": 2567,
+   "sha256": "6691593239e9adc1cbdf9b356b9ee69d18c64489656f8a2b89a29688d714cf7e"
+  },
+  "1-4-9": {
+   "bytes": 3707,
+   "sha256": "2050ff8e29d05ff509b63f3d175add47260a90c39ef3faf944ce159a330301f4"
+  },
+  "1-5-9": {
+   "bytes": 209513,
+   "sha256": "5b68c4ef89171fb559c149a7b331b5fe288448864d690616d43717bf4fdfd719"
+  },
+  "1-6-9": {
+   "bytes": 332466,
+   "sha256": "5ddc50bee099a3c9fbc714c97a03fc7c44e7d0207260861856c6a77ed40e3ac1"
+  },
+  "1-7-9": {
+   "bytes": 420508,
+   "sha256": "395b9f6e6caebe9566b5e148ec3150b7eb4fbbf7b09af6468060cb74aa2e4789"
+  },
+  "1-8-9": {
+   "bytes": 469582,
+   "sha256": "5348c3ba4407c029296a3eb8d9984855053279100c921fd9341605c07097c83f"
+  },
+  "1-9-9": {
+   "bytes": 443892,
+   "sha256": "dd9c13c698b7ec233b10d03b4666b93cf339269421af24bd4497fd26553554ea"
+  },
+  "1-10-9": {
+   "bytes": 449367,
+   "sha256": "e3cc7e1cc41bb8538eb182e2663908873f7f968c4e282a3ae29f1e21e0d57a90"
+  },
+  "1-11-9": {
+   "bytes": 434943,
+   "sha256": "07ef12829d1f9a4eae21c8b77e01ba3ce9fb3fe421bd478626d81691867131c2"
+  },
+  "1-12-9": {
+   "bytes": 419594,
+   "sha256": "410ebfbb7748b9f5cd8f4c373f1e2faebe8ae0abcf0ffc196491d499419a57d7"
+  },
+  "1-13-9": {
+   "bytes": 413386,
+   "sha256": "fc1c53704d891e66dbfc1c8811ec9dbf942abe83d01a99c1eda0e337b748f2d6"
+  },
+  "1-14-9": {
+   "bytes": 447222,
+   "sha256": "74a4fd9eb2e9f4ad6e5c6dff735a1d9180c25ec09de0b5b6cffbb6a6eff7f680"
+  },
+  "1-15-9": {
+   "bytes": 420397,
+   "sha256": "7aa7d557282eff50bc32a8fb30e052f04f4af9ea92da176702bdc9df944e2ff2"
+  },
+  "1-16-9": {
+   "bytes": 404960,
+   "sha256": "b7c268895b53b07e53a589d231b24b6233678b4afd5232c86e6253f12910f41e"
+  },
+  "1-17-9": {
+   "bytes": 414394,
+   "sha256": "ab6037a29b6001c4b674e1a4c8f0524c5665ef852ce363407135354859bb602a"
+  },
+  "1-18-9": {
+   "bytes": 377855,
+   "sha256": "787cbe17ff5cc247964678c4fecf2a16b0a1e2615ea90b8003ec5d0f85b3508c"
+  },
+  "1-19-9": {
+   "bytes": 377469,
+   "sha256": "dc4a5283bc79f381861ec035684dce0f068393cdd2cdfb811ffbf2000d340b44"
+  },
+  "1-20-9": {
+   "bytes": 396304,
+   "sha256": "6bad389d6142f3e12219404788a02b275eaff1ff148169b49cea7431d20f555f"
+  },
+  "1-21-9": {
+   "bytes": 423561,
+   "sha256": "63eba3e84810f695b794bf16b46660ea692640d339a29f4762a7a1f86170129e"
+  },
+  "1-22-9": {
+   "bytes": 430647,
+   "sha256": "f9955991ee0cc748c6bd5ce3d8bc0e3c6a1e9cc8166aea09b8fa4c181570a588"
+  },
+  "1-23-9": {
+   "bytes": 422873,
+   "sha256": "36e26da6a465ec5577e020ddeaf89c8c5e59f0e235e64b920a5760a23f07b00a"
+  },
+  "1-24-9": {
+   "bytes": 409451,
+   "sha256": "631d31dac9e8084a622ddae561bc266ee8145bb6429f57d207b115bcd77a9e08"
+  },
+  "1-25-9": {
+   "bytes": 394636,
+   "sha256": "de04afd0d3269cd4ee2b02c00dc23ed3089838d0af25eeb4d7170b23e43cabe1"
+  },
+  "1-26-9": {
+   "bytes": 371714,
+   "sha256": "00bc9645117b024dc0b5a92f0b718031a889ca668e694b586f461fcb77f69bb8"
+  },
+  "1-27-9": {
+   "bytes": 379413,
+   "sha256": "d001e3c995be66540dd7f6f5bc68e400eec4e5eb51908f42c93f1a1bcafddbf6"
+  },
+  "1-28-9": {
+   "bytes": 388667,
+   "sha256": "be1007e0d17296d6c3d22ed92b5e9f0b3d997abf36775009cc695688018616cc"
+  },
+  "1-29-9": {
+   "bytes": 438790,
+   "sha256": "8d4ae61a6795f89f2bc06f24be3af71564c67085af3923651fc26cacedad66af"
+  },
+  "1-30-9": {
+   "bytes": 473904,
+   "sha256": "046fc8384dd3d2753e54807dd4c5b55f20c24f3e7f8bd98c580f9e55109a527f"
+  },
+  "1-31-9": {
+   "bytes": 462179,
+   "sha256": "592eb25520b581924d3482473987cac943fc9c0fb16c726f595779ceebd91f8c"
+  },
+  "1-32-9": {
+   "bytes": 443738,
+   "sha256": "698456b2039749989db86cdbbc03561ccd967dc3f1a4480ee0df0dfca9a38ba1"
+  },
+  "1-33-9": {
+   "bytes": 432326,
+   "sha256": "06c3b2f6a840381d092970c5eb54e28a26a61893b33d0adaba745c88fc6d2056"
+  },
+  "1-34-9": {
+   "bytes": 422838,
+   "sha256": "2ad228286136beca8f46d5a57243f04e5f9d095125c7aadf5964c7dfb780e53b"
+  },
+  "1-35-9": {
+   "bytes": 270326,
+   "sha256": "7f7d80788b7f82dcd7429f71a656799dfb3c38bcdc72749b715ccd2a3458d322"
+  },
+  "1-36-9": {
+   "bytes": 108015,
+   "sha256": "3440beb03a43b31b7880058f56378cdb377ec1f3f64a9e3abc0b3628ed72505b"
+  },
+  "1-37-9": {
+   "bytes": 61035,
+   "sha256": "686552b2cc9d49a74dd1633032feb89a6ac33a1e7e30c20e833b8103a674a681"
+  },
+  "1-38-9": {
+   "bytes": 222855,
+   "sha256": "1fefe3322d0c6e3c59a896a4fdee83c2adc8730aefe18fb2cb1df6e9f8b0b027"
+  },
+  "1-6-10": {
+   "bytes": 108913,
+   "sha256": "b0b0de7367679d493cb62fac7ccd5cacff51e4087f795f836e703e5b8c004e58"
+  },
+  "1-7-10": {
+   "bytes": 275610,
+   "sha256": "001784aa3ec5e214ab9d55d56de258d49578ad3df8e54cf3a0f2f4c5abf01d31"
+  },
+  "1-8-10": {
+   "bytes": 270082,
+   "sha256": "8d43e2473884b51ac662e8c4152341588456738fd74fae9de644cf80d782ab36"
+  },
+  "1-9-10": {
+   "bytes": 456349,
+   "sha256": "0ec3a12b80d54bc5a0cbe65dcc4c5be1605fd6a489542757688630b7bf025201"
+  },
+  "1-10-10": {
+   "bytes": 435097,
+   "sha256": "1da69c90991076b117925885ec9912a401599eda47ec5a299c70abadbbbe7fd4"
+  },
+  "1-11-10": {
+   "bytes": 445970,
+   "sha256": "43a56a49c3b3af892d748d81a43fa38d64a208993cd40de4f992659e35d196e5"
+  },
+  "1-12-10": {
+   "bytes": 427761,
+   "sha256": "22ef5081fc6790bc68a472153def741462f1f42bcb1c65d9c4566ca132153035"
+  },
+  "1-13-10": {
+   "bytes": 419267,
+   "sha256": "6785fb1fcefeada2106dcf5558f571b68b63aaa47fd1ce8c203cfe32451b9f2c"
+  },
+  "1-14-10": {
+   "bytes": 439317,
+   "sha256": "c83098ec4a61c7de10a935cafbdf9d8f2111c45315f5315fa8db89c48551fc3f"
+  },
+  "1-15-10": {
+   "bytes": 448836,
+   "sha256": "1193a38837e0dbab28d26ea49851f9ea85c408d82712a097a4651e969b34ba88"
+  },
+  "1-16-10": {
+   "bytes": 459606,
+   "sha256": "e53429b0a6a104396f34d9668dff07724224d5704bab2e8b69d8ffd2e406443d"
+  },
+  "1-17-10": {
+   "bytes": 438746,
+   "sha256": "a5e662f112b1d1adf951ee036d54e3bbc1baf281c31ad603de68e2d2cead947d"
+  },
+  "1-18-10": {
+   "bytes": 435117,
+   "sha256": "9edcb18dd7aba1496119eb2c0d41a5aa6e7d724f06668c6807bf08f994b45633"
+  },
+  "1-19-10": {
+   "bytes": 409526,
+   "sha256": "dfbe679d21aaf3736dd08c62f67660f531c0337f364aa8a66c8b5d98532bfe67"
+  },
+  "1-20-10": {
+   "bytes": 414290,
+   "sha256": "f6b7c3fa9c1034dfd41d6c9aa7437cf535f8975456449d356a1b908e8679d93b"
+  },
+  "1-21-10": {
+   "bytes": 398069,
+   "sha256": "85a6dd9338f7c78050a92c35ebd9606d8a3e0e6ddbe7487205af04a095d69bc9"
+  },
+  "1-22-10": {
+   "bytes": 399312,
+   "sha256": "d4c98ef8062968f012d35a935d0e3af8e514263b08b107bd65ef9ab2e061768d"
+  },
+  "1-23-10": {
+   "bytes": 415300,
+   "sha256": "20bf378da9a9ad9491f5e047cdd344b55ecfdd36cd0028a1b54f516e84866c26"
+  },
+  "1-24-10": {
+   "bytes": 406980,
+   "sha256": "86ea362953e6fdea9f9fde273e22f670db8b472d8b9a672fe93631a7e69c5405"
+  },
+  "1-25-10": {
+   "bytes": 392839,
+   "sha256": "e2e19dcc8fce65e5796b86e63c2fbfafc838489cb70ef770d8300efefc529ce1"
+  },
+  "1-26-10": {
+   "bytes": 427877,
+   "sha256": "863218fea1291733f0bbefba18b8465a58f57c0f26af48a4f898370490fa6134"
+  },
+  "1-27-10": {
+   "bytes": 453787,
+   "sha256": "427f9ea974c90889150a0f7d5f39f2c763dc557ffc0e949fe78ae2bb1c48767b"
+  },
+  "1-28-10": {
+   "bytes": 454246,
+   "sha256": "56bd5203ffb136d78293663c6211ce4a177f8ca6484076bf957765a07f7c604e"
+  },
+  "1-29-10": {
+   "bytes": 453270,
+   "sha256": "13919e053c497f0651c8c99ffddc8ebdd8f3a5837b7461dad993675ab8d8ea8e"
+  },
+  "1-30-10": {
+   "bytes": 436695,
+   "sha256": "fa42006307e5e594d5a06bc076eb9bafda958e10af3787b19f37801c3ec8c0d8"
+  },
+  "1-31-10": {
+   "bytes": 434129,
+   "sha256": "0b5eabc496653a3eb7ee1f476cb1bc2d1eafb7a33023908a351a6e01fbd73b88"
+  },
+  "1-32-10": {
+   "bytes": 376088,
+   "sha256": "365bdd9f8b21ff3a1c1cb09e7c3e951b1d9584f1a000d575e79d5a8f55cd4994"
+  },
+  "1-33-10": {
+   "bytes": 147069,
+   "sha256": "ba765ebc67172e4629fd780ee03d788839321f819c249a19ce19bf9c7153413b"
+  },
+  "1-34-10": {
+   "bytes": 18683,
+   "sha256": "01de7fa5f8ad7bc259b9ecaf45cd2f30a1536b07e150b6a86612889989ffafba"
+  },
+  "1-38-10": {
+   "bytes": 4924,
+   "sha256": "b187aa8dbe20e3d663293535d5c8964e8e6b42cf5b715bda31a8be71db2faecd"
+  },
+  "1-8-11": {
+   "bytes": 201760,
+   "sha256": "8c6be09ad38a04ea132359f60f2eab953aa38940ae749c993f1437bf2093ec0e"
+  },
+  "1-9-11": {
+   "bytes": 256177,
+   "sha256": "630bcca5d34405106311a1cd9db451d5523afa5ebdb6e7c1c29277cd6c091e7e"
+  },
+  "1-10-11": {
+   "bytes": 348902,
+   "sha256": "e1a742ff5df6e0d885e911f23bccd0e76d55859b3fff654fd16ad09084aded45"
+  },
+  "1-11-11": {
+   "bytes": 447832,
+   "sha256": "fa94e2f6136b1a8e3f8201c1fa60549176d2ea75b69221b91c597c264318add4"
+  },
+  "1-12-11": {
+   "bytes": 430146,
+   "sha256": "cf334c41b0c111e36f213211c7f3a962e02c6b13755bbb50eb1d0d60849f401b"
+  },
+  "1-13-11": {
+   "bytes": 422593,
+   "sha256": "1b2b60b5064c5dd15e000c4cf70a7b955a404c979018000a2bc9357a16b045da"
+  },
+  "1-14-11": {
+   "bytes": 436348,
+   "sha256": "1723c1614abd07173f04fef33d327d6200424f96922a9fc8b25bd272f154ddb1"
+  },
+  "1-15-11": {
+   "bytes": 443843,
+   "sha256": "a8a1356b7de7933123b664382a2b21f8033d52fbdb2d94f4e3c6251870352752"
+  },
+  "1-16-11": {
+   "bytes": 444265,
+   "sha256": "78162201a9dc1e39e2bbbae037b028a5636e910635a9fa074f3125660caa4cc4"
+  },
+  "1-17-11": {
+   "bytes": 442998,
+   "sha256": "b1464cfc2f0591f2b7298f3479b0e9e25d843438f7834705cad481b76517a803"
+  },
+  "1-18-11": {
+   "bytes": 398232,
+   "sha256": "da32ebf672935247d8e6cc6c12b0504068911fe5faa977deb2daf64a1a65cbf0"
+  },
+  "1-19-11": {
+   "bytes": 459491,
+   "sha256": "a602f54c4d2b86e53adedb6a31002e74b50333ff64a8e5f5613a31fd1d616877"
+  },
+  "1-20-11": {
+   "bytes": 465169,
+   "sha256": "78d9eb8d361c23117e6ce94731fbb375ac6b90560968fe6c064b2f2cac289114"
+  },
+  "1-21-11": {
+   "bytes": 448433,
+   "sha256": "30ed86e09e10c79f49a1e0ec1debff0c038b4eb79e70c19162e99480f3e7b8f0"
+  },
+  "1-22-11": {
+   "bytes": 453342,
+   "sha256": "a88c02a58dd48368dea0d02f405661e7f9e2be4e2c41a45f9930bd18d8499d3c"
+  },
+  "1-23-11": {
+   "bytes": 444603,
+   "sha256": "d503513d7c7a047a96e67307f0edbe60215a26cc09542df76933e9bf30433f48"
+  },
+  "1-24-11": {
+   "bytes": 456329,
+   "sha256": "b7e1eff929f325db721e3dad7c640b24f1cc0493c9ae5db9c7a1df020179bad4"
+  },
+  "1-25-11": {
+   "bytes": 458476,
+   "sha256": "f418dc254db477171819df835695ffa66b0079a443bac788b68095df6897eced"
+  },
+  "1-26-11": {
+   "bytes": 455993,
+   "sha256": "f3f919f6ccff06741f88acb1cf91a01da9ba9225f542a1a7ac2675ee90b0074e"
+  },
+  "1-27-11": {
+   "bytes": 472440,
+   "sha256": "d9bcc98c409efc85bba4e9ca3b5f4936cf4dcd31f61c398cc8cd79bbc066ffa0"
+  },
+  "1-28-11": {
+   "bytes": 452470,
+   "sha256": "6cf5c9d847ceaa249d7a7a63c0d2f554934b678c9035410c092dec31949d6074"
+  },
+  "1-29-11": {
+   "bytes": 452402,
+   "sha256": "7334e4147aff95665fb8751289e36a43a914f85ce39423134156efb658759a06"
+  },
+  "1-30-11": {
+   "bytes": 414051,
+   "sha256": "f8f61a1c170937c5bd8813276c99627c7d4a9dd5539b1114d4425f162e0fa3d9"
+  },
+  "1-31-11": {
+   "bytes": 330714,
+   "sha256": "61b5b699645354f25838754413efa5268e5e10e1e7dd627f70cdd1d374360255"
+  },
+  "1-32-11": {
+   "bytes": 91345,
+   "sha256": "368d99355c45ddf6b1833f38ab9f196eea2ecb09414549b8a4d355c9aa63d0fd"
+  },
+  "1-9-12": {
+   "bytes": 12122,
+   "sha256": "9f1e996417c86083b1b954435255f2709f98c88d36b574b422a19539c48d9f42"
+  },
+  "1-10-12": {
+   "bytes": 183285,
+   "sha256": "d135b45f3dda10b12496b84bb4bfb7f2e39715e2e924658cc86cae26c05edd55"
+  },
+  "1-11-12": {
+   "bytes": 389025,
+   "sha256": "b655c78f1815616bbf118ff4c301d7e7268f0725cc13cd771210538439012aff"
+  },
+  "1-12-12": {
+   "bytes": 414223,
+   "sha256": "143bae43661b0224f5eac427ab2d0d3984908a384e5d01ae24223fd39f67ac6b"
+  },
+  "1-13-12": {
+   "bytes": 432475,
+   "sha256": "0e5c8e5419ba0d1e32e36d182a419f682e553d0ba2814cf859bf193b104dd1c7"
+  },
+  "1-14-12": {
+   "bytes": 434202,
+   "sha256": "1b6e9eb6faa88ec305b8fe73bbd7bd9622efa2f9de8a6a867f49257a743cdc6c"
+  },
+  "1-15-12": {
+   "bytes": 461760,
+   "sha256": "3928c6e32d3197b5f4053b9d9cc2e2d8061fce60f2f3b66e1a63b033e2ed275b"
+  },
+  "1-16-12": {
+   "bytes": 459367,
+   "sha256": "92091a6ce579c366978c9016336b3ef1e1a421d7d27513015363d2ea28288b82"
+  },
+  "1-17-12": {
+   "bytes": 468700,
+   "sha256": "4db1a1b68aa2af61ae4bc8a20b9ec48d43295db056c93f478f414c3b277a3cad"
+  },
+  "1-18-12": {
+   "bytes": 481529,
+   "sha256": "da9d52e6c290c7195729fd6663535e2de0d91ea9d44769c20c0b659f034ec0bd"
+  },
+  "1-19-12": {
+   "bytes": 478858,
+   "sha256": "1c130f1e2d426e58c36aba90bdad0840b8c44ba9c09cbb32ea91a08e02031cad"
+  },
+  "1-20-12": {
+   "bytes": 479568,
+   "sha256": "b70be6ed55b7a38e825f7d65d0751ef74507ff9cf661c37bf3fbc6763d949062"
+  },
+  "1-21-12": {
+   "bytes": 457449,
+   "sha256": "ffeaa07aa4df71a78be72d2662e5785d4bce3f55d692fabba7619efb7ab54239"
+  },
+  "1-22-12": {
+   "bytes": 471233,
+   "sha256": "69b61e52d94755e26d48efb8d82071d1d3fd4e73786a3b4b1a4a8f728bd8cb7b"
+  },
+  "1-23-12": {
+   "bytes": 449392,
+   "sha256": "39183e529b4b9235dd1128699b40ea83e46059ff34328a3dcfb852fada82e2d2"
+  },
+  "1-24-12": {
+   "bytes": 430955,
+   "sha256": "913721452d8f34a87cec841f1126e436e45a02c8447d0d719ddb915ac7f173d6"
+  },
+  "1-25-12": {
+   "bytes": 312400,
+   "sha256": "0b2162b9379629c91224f8073b58802cac5da45fdb885666648d48935bf74c2d"
+  },
+  "1-26-12": {
+   "bytes": 229118,
+   "sha256": "875ebeb2d1917a35ba7da9c18d3e3329585ab31d423c4a1e835af4be4da69202"
+  },
+  "1-27-12": {
+   "bytes": 247276,
+   "sha256": "97f336b853cd2f2a8a52e4dca9767c324d5f2fe53e9dfd39acb42cf8bb4a7668"
+  },
+  "1-28-12": {
+   "bytes": 204516,
+   "sha256": "fa011defdbea5cb9847c28b47c54fa912428ec3928aa4256e5f23e2581543fe2"
+  },
+  "1-29-12": {
+   "bytes": 187153,
+   "sha256": "2eab409e6cb7e53113b6523e1efc5c4340cc2e06100514a53129237dd98c8890"
+  },
+  "1-30-12": {
+   "bytes": 45038,
+   "sha256": "b2e1af3105cb123cf0056ea0c1672ee3b7c0060f7d295a5beada2e532daddd99"
+  },
+  "1-31-12": {
+   "bytes": 37946,
+   "sha256": "73473ea850c9c5451e4755c7512e27ada1dc995924522a966d019664fbcf9e02"
+  },
+  "1-13-13": {
+   "bytes": 2276,
+   "sha256": "3bf2e1e14b57061cd4f31e986a2984851359a8191f46a0fa496af6007f0152c2"
+  },
+  "1-14-13": {
+   "bytes": 21122,
+   "sha256": "5258bfb2db8aa98afb60b8f2c83580ee8679f56b5c4bce5aa920311028b31d54"
+  },
+  "1-15-13": {
+   "bytes": 29600,
+   "sha256": "71946fc35539d4341fd5dcd9bc1cd1349d070d62aaa0ddd19249aee210f54890"
+  },
+  "1-16-13": {
+   "bytes": 44180,
+   "sha256": "a10b613d80c9b482ee1d1cdece522cc7e23fff05c0bf2ac88128ec8025e20fb3"
+  },
+  "1-17-13": {
+   "bytes": 72563,
+   "sha256": "febcdb73b040b624a587a08b8ca2b6d0bcdd388204facb18c4424c42b882888c"
+  },
+  "1-18-13": {
+   "bytes": 110621,
+   "sha256": "dc06fb0710bdcb7216595737527e47cf229dcedc317c3d76a04050e68a554bcd"
+  },
+  "1-19-13": {
+   "bytes": 137689,
+   "sha256": "2a32fad176888e991c19344aa075c1b5a5526b3c397be7302e335fe8a9c16ab1"
+  },
+  "1-20-13": {
+   "bytes": 168425,
+   "sha256": "db9537aa9bdd9e7e6ec26e3785fe1a3831cc5e53547cf7f06f4bb397c0402c54"
+  },
+  "1-21-13": {
+   "bytes": 167757,
+   "sha256": "346bee0307bb3f34a2011ebb2302722814511a3b61098d83b18a4eae53362eaa"
+  },
+  "1-22-13": {
+   "bytes": 180912,
+   "sha256": "99c7616d3cc666fee73c3ed20221d72f8571eacd9ca0b05fe433742729463b4c"
+  },
+  "1-23-13": {
+   "bytes": 7137,
+   "sha256": "a577a01e66c35473350503eda74bcade105e3955786d3db3891a997c4469a10a"
+  },
+  "1-24-13": {
+   "bytes": 5334,
+   "sha256": "f749aa865cd587efb159c13f1e03ec5d35ad4d1c99ac4243c19f30010bfb19ec"
+  }
+ }
+}

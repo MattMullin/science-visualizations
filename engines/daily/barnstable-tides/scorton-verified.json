@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Scorton Creek - Master.mp4",
+    "bytes": 96261657,
+    "sha256": "a0740fd39a5b843258e4e6b15aa21d715adcf7a28d07e5b49250c94fb9345ce1",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "seconds": 30,
+    "frames": 900,
+    "fps": 30,
+    "fullDecode": true,
+    "silent": true
+  },
+  {
+    "name": "Scorton Creek - Barnstable Tides - 4K.mp4",
+    "bytes": 51536866,
+    "sha256": "cf01e1ef6007878ee1fd9362170d8f34bf7fe7d20d747a1b7473af2cb4a0a288",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "seconds": 30,
+    "frames": 900,
+    "fps": 30,
+    "fullDecode": true,
+    "silent": true
+  }
+]

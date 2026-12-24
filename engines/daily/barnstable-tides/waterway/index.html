@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050e18">
+<title>Barnstable Harbor · Full Waterway</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="map" tabindex="0" aria-label="3D elevation model. Drag to pan, shift-drag to orbit, scroll to zoom. Use arrow keys to orbit, Shift and arrows to pan. Press Home to reset."></canvas>
+<div class="scrim"></div>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 10Q8 2 18 8T35 6M1 17Q8 9 18 15T35 13M1 24Q8 16 18 22T35 20"/></svg>Bathymetric LiDAR Atlas</div>
+ <button id="info" class="glass" aria-expanded="false" aria-controls="details"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></svg>Survey</button>
+</header>
+<section id="headline" aria-live="polite">
+ <h1 id="title">Barnstable Harbor</h1>
+ <div id="where"></div>
+ <div id="meta"></div>
+ <button id="home" class="glass" hidden>↖ &nbsp; Full waterway</button>
+</section>
+<aside id="details" class="glass" hidden>
+<h2>Barnstable Harbor</h2>
+<p>Explore the creeks of the Great Marshes, the shifting sandbanks off Sandy Neck and the approach to Bass Hole. The western edge also includes neighboring Scorton Harbor.</p>
+<hr>
+<p>USACE National Coastal Mapping Program · CZMIL airborne LiDAR<br>Massachusetts survey, 9 May – 27 August 2018<br>NAD83(2011) / UTM 19N · NAVD88 GEOID12B</p>
+<p>135 survey tiles cover parts of this 20.48 × 7.17 km window. Zoom in to see the original 1 m grid. Wider views average 2, 4 or 8 m blocks only when all source cells are valid. Gaps in the creek beds and offshore remain blank.</p>
+<p>Color and readings show elevation. Hillshade emphasizes slopes. The illustrative water plane uses the harbor’s 2015 summer mean tide level of +0.1 ft (+0.03 m) NAVD88 from Table V-1. It does not track tides or show navigable depths.</p>
+<p>Tap a location below to focus there. Drag to pan or use the orbit button to rotate. Pinch or scroll to zoom. Tap or hover over terrain to read elevations.</p>
+<a href="https://www.fisheries.noaa.gov/inport/item/55882/full-list" target="_blank" rel="noopener">NOAA survey ↗</a>
+<a href="https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/USACE_EastCoast_DEM_2018_8691/index.html" target="_blank" rel="noopener">Original tiles ↗</a>
+<a href="https://barnstable.gov/WaterResources/Barnstable%20MEP%20DRAFT.pdf" target="_blank" rel="noopener">Local tide study ↗</a>
+<a id="source" download="Barnstable-survey.json">Source manifest ↓</a>
+</aside>
+<div id="status" class="glass" role="status">Mapping Barnstable Harbor…</div>
+<div id="tools" class="glass">
+ <button id="north" title="Grid north up · overhead" aria-label="North up and top down"><span>N</span><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 20 22 12 17 4 22Z"/></svg></button>
+ <button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+ <button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+ <button id="orbit" title="Orbit instead of pan" aria-label="Orbit mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 8l4 1 1-4M21 9C19 4 8 3 4 9S9 21 18 17M5 16l-3 0 0 4M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></button>
+ <button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 .5 6"/></svg></button>
+</div>
+<div id="pick" class="glass" hidden></div>
+<footer>
+ <div class="row">
+ <div id="legend"><div id="quantity">Elevation · m NAVD88</div><div id="colors"></div><div id="ticks"><span>−11</span><span>+15</span></div></div>
+ <section class="glass" id="water">
+ <button id="fade" title="Reveal terrain or restore water" aria-label="Animate water reveal"><svg viewBox="0 0 24 24"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/></svg></button>
+ <label for="opacity">Water</label><input id="opacity" type="range" min="0" max="100" value="46" aria-label="Illustrative water opacity"><output id="value">46%</output>
+ <button id="vertical" title="Vertical scale" aria-label="Toggle vertical exaggeration">1× <span>height</span></button>
+ </section>
+ <div id="scale"><span></span><div></div></div>
+ </div>
+ <nav aria-label="Harbor views"></nav>
+ <div class="notes"><span>Drag to pan · Shift-drag to orbit · Scroll to zoom</span><span>Dark gaps lack data · Illustrative water · Not for navigation</span></div>
+</footer>
+<script type="module" src="app.js"></script>
+</body></html>

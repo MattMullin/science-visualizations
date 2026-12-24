@@ -1,0 +1,40 @@
+<header>
+ <div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 10Q8 2 18 8T35 6M1 17Q8 9 18 15T35 13M1 24Q8 16 18 22T35 20"/></svg>Barnstable Harbor</div>
+ <div class="links">
+ <select id="reach" class="glass" aria-label="Harbor view"></select>
+ <button id="info" class="glass" aria-expanded="false" aria-controls="details" title="Data and methods"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></svg><span>About</span></button>
+ </div>
+</header>
+<section id="headline">
+ <div id="tag">Beach Point · Estimated tide</div>
+ <h1><span id="height">…</span> <small id="unit">ft MLLW</small></h1>
+ <div id="trend"></div>
+ <div id="stamp"></div>
+</section>
+<aside id="details" class="glass" hidden>
+<h2>Barnstable tides</h2>
+<label id="channelSwitch"><input id="channels" type="checkbox" checked> Show mapped channel water</label>
+<p><strong>Scorton Creek</strong> stays connected to Cape Cod Bay at low tide in this view. The narrow blue channel follows the 2018 LiDAR and aerial photos. Its continuity reflects local observation. The tide reading is a regional reference. Local depth, width and current speed are unknown.</p>
+<a href="https://www.mass.gov/doc/scorton-creek-estuarine-system-sandwich-ma-2015/download" target="_blank" rel="noopener">Scorton Creek estuary study ↗</a>
+<p>USDA aerial images from August 2023 and July 2025 reveal water along the marsh channels, including places where the laser could not measure the bed. The blue overlay keeps those reaches visible through the tide cycle. Lighter teal on the flats also requires repeated low-tide satellite evidence. This is an estimate of persistent water, with no inferred depth. Small ripples illustrate ebb and flood along the western creeks. They do not measure currents. Turn the overlay off to inspect the underlying model.</p>
+<a href="https://planetarycomputer.microsoft.com/dataset/naip" target="_blank" rel="noopener">USDA aerial imagery ↗</a>
+<p id="method"></p>
+<p><b>Flow replay</b> · An experimental 2D shallow-water simulation for December 24, 2026. The bay boundary follows NOAA-derived tide predictions. The model calculates water exchange and friction over the 2018 terrain every 0.4 seconds and saves a map every five minutes. Shown elevations are relative to NAVD88. Sample locations represent channel areas, not gauge readings.</p>
+<p>The simulation is uncalibrated. In a separate mean-tide test, the main tidal cycle lagged the bay by 24 minutes in the harbor and 48 minutes near Bass Hole. A 2015 study measured 18 and 47 minutes. The model held about 1.6 ft too much water at low tide near Bass Hole in this approximate comparison. Small channels can be blocked by the 16 m cells or missing elevations. Wind, waves, surge, freshwater and culverts are omitted. The pier input and static pool rule apply only outside the replay.</p>
+<p>NOAA publishes predicted highs and lows at Beach Point. The curve estimates levels between those events. Heights use feet above mean lower low water (MLLW). Wind, air pressure, surge and local channel delays can change the actual height.</p>
+<p>NOAA VDatum places 0 m MLLW at −1.732 m NAVD88 at Beach Point, with 0.117 m reported conversion uncertainty. At Town Pier, Hohonu’s Dec 20, 2026 station table puts MLLW at −5.370 m and NAVD88 at −3.709 m relative to the sensor. The map uses their difference of −1.661 m for manual pier MLLW readings. Use NAVD88 directly if the station datums change.</p>
+<p>The gold dot marks the pier reading at its observation time, aligned with the curve using NAVD88. Now holds it up to 15 minutes. Playback uses predictions. One elevation is applied to connected water from −2.5 to +2.5 m NAVD88.</p>
+<p><b>Reading the flats</b> · Blue shows modeled tidal water. Muted green marks likely wet flats, where two or more of three satellite passes near low tide classified water. The tint fades along uncertain edges and higher ground. Eastern shading also uses August image brightness. Wet sand and pools can look alike. Gold marks higher sand. Black gaps have no survey data.</p>
+<p>Some water may remain behind shallow bars. A terrain estimate holds pools just below the lowest mapped outlet if the preceding predicted high reached it. Outlet heights use 10 cm steps on the 1 m grid. Actual drainage, waves, local delays, culverts and moving sandbars can change the shoreline. The 2015 field study recorded mean low water at Bass Hole about 3 ft higher than in the harbor.</p>
+<p>Compare low tide opens a historical view of the eastern flats. Slide to compare the 2018 terrain model with Sentinel‑2 imagery. Contains modified Copernicus Sentinel data from June 2 and August 16, 2025 and April 23, 2026. The 20 m satellite classifications indicate possible wetness, not depth or current water coverage.</p>
+<a href="https://www.mass.gov/doc/barnstable-and-dennis-ma-june-2017/download#page=134" target="_blank" rel="noopener">Harbor field study · Table V-1 ↗</a>
+<a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noopener">Sentinel-2 ↗</a>
+<p>USACE NCMP · Massachusetts, May–August 2018. The map uses 135 topobathymetric LiDAR tiles in NAD83(2011) / UTM 19N, NAVD88 GEOID12B. Hover or tap for terrain elevation. Zoom to the 1 m grid or explore 2, 4 and 8 m overviews.</p>
+<p>Drag to pan, Shift-drag to orbit, pinch or scroll to zoom. Scrub the curve or tap Play for a day of tides. Now returns to the current estimate.</p>
+<p>For exploration only. Unsuitable for navigation or flood decisions.</p>
+<a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8447335" target="_blank" rel="noopener">NOAA Beach Point ↗</a>
+<a href="https://dashboard.hohonu.io/station/hohonu-41/Town-Pier-Barnstable-Harbor-Barnstable-MA" target="_blank" rel="noopener">Town Pier sensor ↗</a>
+<a href="https://vdatum.noaa.gov/vdatumweb/api/convert?s_x=-70.285&amp;s_y=41.7217&amp;s_z=0&amp;s_h_frame=NAD83_2011&amp;s_v_frame=MLLW&amp;s_v_unit=m&amp;t_h_frame=NAD83_2011&amp;t_v_frame=NAVD88&amp;t_v_unit=m&amp;t_v_geoid=geoid12b&amp;region=contiguous" target="_blank" rel="noopener">VDatum result ↗</a>
+<a href="https://www.fisheries.noaa.gov/inport/item/55882/full-list" target="_blank" rel="noopener">LiDAR survey ↗</a>
+<a id="source" download="Barnstable-survey.json">Source manifest ↓</a>
+</aside>
