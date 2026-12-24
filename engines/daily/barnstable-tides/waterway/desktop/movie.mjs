@@ -3,7 +3,8 @@ import {chromium} from 'playwright'
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
 import {pathToFileURL} from 'node:url'
-const dir='../../cache/tide-frames'
+const wide=!process.argv.includes('--scorton')
+const dir=wide?'../../cache/harbor-frames':'../../cache/tide-frames'
 mkdirSync(dir,{recursive:true})
 const source=readFileSync('../../Barnstable Desktop/Tides.html','utf8')
 const refs=JSON.parse(readFileSync('../boston.json','utf8')).predictions
@@ -37,10 +38,10 @@ try{
  await page.context().setOffline(true)
  const errors=[]
  page.on('pageerror',e=>{errors.push(e.message);console.error(e)})
- await page.goto(pathToFileURL(dir+'/page.html').href)
+ await page.goto(pathToFileURL(dir+'/page.html').href+(wide?'#all':'#scorton'))
  await page.waitForFunction(()=>document.body.dataset.ready==='true'&&!!window.setFrame)
  await page.evaluate(()=>document.fonts.ready)
- assert.deepEqual(await page.evaluate(()=>[map.width,map.height,document.body.dataset.level]),[3840,2160,'1'])
+ assert.deepEqual(await page.evaluate(()=>[map.width,map.height,document.body.dataset.level,document.body.dataset.view]),[3840,2160,wide?'4':'1',wide?'all':'scorton'])
  const cdp=await page.context().newCDPSession(page)
  const record=[]
  const t=Date.now()

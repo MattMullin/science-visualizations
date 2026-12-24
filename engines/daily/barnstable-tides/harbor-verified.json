@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Barnstable Harbor - Master.mp4",
+    "bytes": 70271523,
+    "sha256": "16ad470eecd3e8758e1dd140054ac0d567d683eada2eaeba51a463dc0f45c2da",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "seconds": 30,
+    "frames": 900,
+    "fps": 30,
+    "fullDecode": true,
+    "silent": true
+  },
+  {
+    "name": "Barnstable Harbor - Full Tide Cycle - 4K.mp4",
+    "bytes": 39055779,
+    "sha256": "7cb49345cfca19a1d73a57ed0c2cf782e1982fb590ef92896da3122579faa743",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "seconds": 30,
+    "frames": 900,
+    "fps": 30,
+    "fullDecode": true,
+    "silent": true
+  }
+]

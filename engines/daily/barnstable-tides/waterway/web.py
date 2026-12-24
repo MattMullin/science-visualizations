@@ -75,10 +75,13 @@ def deploy(source,filename,clock=False):
  }""")
         s=s.replace("go(7,false);renderFlowChart();selectFlow(60)","go(7,false);renderFlowChart();$('tag').textContent='Loading flow replay…';selectFlow(60)")
     else:
+        s=s.replace('let step=span>12288?8:4','let step=heading===0?4:span>12288?8:4')
+        s=s.replace('v.x=10240;v.y=portrait?', 'v.x=portrait?9300:10240;v.y=portrait?')
+        s=s.replace('H()*.68','H()*(portrait?.63:.68)')
         s=s.replace('<head>','<head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">',1)
         s=s.replace('</style>',"""#back{position:absolute;left:4vw;top:5vh;color:#fff;padding:.75em 1.2em;background:#062239af;border:1px solid #cfffff40;text-decoration:none;border-radius:2em}
         @media(min-width:800px){#back{opacity:0;transition:opacity .25s}body:hover #back,#back:focus{opacity:1}}
-        @media(max-width:620px){#clock{top:7vh}aside{bottom:5vh}}
+        @media(max-aspect-ratio:93/100){#clock{padding-top:3vh}#digits{font-size:2.7em}#date{font-size:.78em}#back{top:3vh;font-size:.87em}aside{bottom:3.5vh;font-size:clamp(10px,1.5vh,17px)}#height{font-size:3em}#next{margin-top:0}}
         </style>""")
         s=s.replace('<aside>','<a id="back" href="index.html">← Explore tides</a><aside>',1)
         s=s.replace('v.span=1710','v.span=Math.min(1710,1880*innerWidth/innerHeight)')
@@ -87,4 +90,8 @@ def deploy(source,filename,clock=False):
     print(filename,len(s),len(keys))
 deploy('../Barnstable Tides - Compact.html','index.html')
 deploy('../Barnstable Desktop/Tides.html','clock.html',True)
-(dest/'film.html').write_bytes(Path('film.html').read_bytes())
+film=Path('film.html').read_text('utf8')
+(dest/'film.html').write_text(film,'utf8')
+closeup=film.replace('barnstable-harbor-4k.mp4','scorton-creek-4k.mp4').replace('Barnstable Harbor - Full Tide Cycle','Scorton Creek - Barnstable Tides').replace('harbor-cover.jpg','cover.jpg')
+closeup=closeup.replace('<a href="scorton.html">Scorton Creek close-up ↗</a>','<a href="film.html">Full harbor film ↗</a>').replace('Barnstable Harbor','Scorton Creek').replace('Cape Cod, Massachusetts','East Sandwich, Massachusetts')
+(dest/'scorton.html').write_text(closeup,'utf8')

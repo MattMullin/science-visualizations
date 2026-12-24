@@ -1,4 +1,46 @@
 const flowMode=false
+// Fade only the outer survey limits toward the clear color. Use the first
+// and last measured cell of each overview column, leaving interior holes alone.
+function initEdge(){
+ const n=2560,north=new Float32Array(n).fill(7168),south=new Float32Array(n)
+ for(const t of store.values()){
+   for(let j=0;j<t.height;j++)for(let i=0;i<t.width;i++){
+     if(t.values[j*t.width+i]===-32768)continue
+     const x=t.x/8+i,y=t.y+(j+.5)*8
+     north[x]=Math.min(north[x],y)
+     south[x]=Math.max(south[x],y)
+   }
+ }
+ const edge=new Float32Array(2*n)
+ for(let i=0;i<n;i++){
+   let a=0,b=0,s=0
+   for(let j=Math.max(0,i-60);j<=Math.min(n-1,i+60);j++){
+     const w=Math.exp(-((j-i)*(j-i))/1100)
+     a+=north[j]*w;b+=south[j]*w;s+=w
+   }
+   edge[2*i]=a/s;edge[2*i+1]=b/s
+ }
+ gl.activeTexture(gl.TEXTURE5)
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+ for(const flag of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,flag,gl.NEAREST)
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,n,1,0,gl.RG,gl.FLOAT,edge)
+ gl.uniform1i(loc('edgeRows'),5)
+ gl.activeTexture(gl.TEXTURE0)
+}
+function edgeShader(source){
+ return source.replace('void main(){','void renderTide(){')+`
+ uniform sampler2D edgeRows;
+ uniform int wideView;
+ void main(){
+   renderTide();
+   if(wideView==1){
+     float x=clamp(world.x/8.-.5,0.,2558.999);
+     vec2 limitsY=mix(texelFetch(edgeRows,ivec2(int(x),0),0).rg,texelFetch(edgeRows,ivec2(int(x)+1,0),0).rg,fract(x));
+     float fade=smoothstep(0.,640.,world.y-limitsY.x)*smoothstep(-60.,580.,limitsY.y-world.y);
+     color.rgb=mix(vec3(.018,.051,.089),color.rgb,fade);
+   }
+ }`
+}
 let animate=true,started=false
 // Resolve the current system time zone whenever the clock refreshes, including
 // after sleep or travel. Prediction timestamps remain absolute instants.
