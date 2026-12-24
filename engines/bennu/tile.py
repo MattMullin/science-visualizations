@@ -40,6 +40,6 @@ rec=dict(url=url,label=url+'.xml',archive='https://arcnav.psi.edu/urn%3Anasa%3Ap
   sha256=digest,bytes=len(data),vertices=len(p),triangles=len(f),centerXYZm=center.tolist(),minM=p.min(0).tolist(),maxM=p.max(0).tolist(),
   medianAdjacentSpacingM=spacing,originM=origin.tolist(),comparisonVertices=len(g),
   nearestVertexDistanceM=np.percentile(dist,[50,95]).tolist(),
-  processing='Separate local DTM. km to m per PDS label. Translate to approximate 56 N, 43 E radial sightline with radius from nearest angular vertex. No axis change. Nearest tile vertex distances (median, p95) for SVS vertices within 15 m of origin check overlap, not precision. Independent meshoptimizer collapses, XYZ quantized to 2 mm. Native nominal 5 cm sampling is not browser resolution or accuracy. No touchdown pinpoint, changes or photographic data.')
+  processing='Separate local DTM. km to m per PDS label. Translate to approximate 56 N, 43 E radial sightline with radius from nearest angular vertex. No axis change. Nearest tile vertex distances (median, p95) for SVS vertices within 15 m of origin check overlap, not precision. The archived tile has nominal 5 cm spacing. See the viewer manifest for display variants.')
 print(rec)
 Path('source/tile.json').write_text(json.dumps(rec,indent=2))

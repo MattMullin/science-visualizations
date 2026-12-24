@@ -84,6 +84,47 @@ void main(){
   gl_FragColor=vec4(display,1.);
 }`
 
+// Meshopt orders neighbouring faces together. One bounds check per block
+// keeps the single marker sightline cheap, including on the 2M-face tile.
+function terrainQueries(g,offset){
+  const pos=g.attributes.position, idx=g.index.array, blocks=[], step=384*3
+  const a=new T.Vector3(),b=a.clone(),c=a.clone(),hit=a.clone()
+  for(let i=0;i<idx.length;i+=step){
+    const box=new T.Box3(), end=Math.min(idx.length,i+step)
+    for(let j=i;j<end;j++)box.expandByPoint(a.fromBufferAttribute(pos,idx[j]))
+    blocks.push({box,i,end})
+  }
+  function first(ray,any=false){
+    let best=Infinity
+    for(const {box,i,end} of blocks){
+      if(!ray.intersectsBox(box))continue
+      for(let j=i;j<end;j+=3){
+        a.fromBufferAttribute(pos,idx[j])
+        b.fromBufferAttribute(pos,idx[j+1])
+        c.fromBufferAttribute(pos,idx[j+2])
+        if(ray.intersectTriangle(a,b,c,false,hit)){
+          if(any)return true
+          best=Math.min(best,ray.origin.distanceToSquared(hit))
+        }
+      }
+    }
+    return any?false:Number.isFinite(best)?ray.at(Math.sqrt(best),new T.Vector3()):null
+  }
+  // Mission coordinates rounded to a tenth of a degree, east positive.
+  const lon=41.8*Math.PI/180,lat=55.9*Math.PI/180
+  const out=new T.Vector3(Math.cos(lat)*Math.cos(lon),Math.cos(lat)*Math.sin(lon),Math.sin(lat))
+  const origin=out.clone().multiplyScalar(400).sub(offset)
+  const site=first(new T.Ray(origin,out.clone().negate()))
+  if(!site)throw Error('Sampling coordinates outside mesh')
+  const sight=new T.Ray()
+  return {site,visible(dir){
+    if(out.dot(dir)<=0)return false
+    sight.origin.copy(site).addScaledVector(dir,.003)
+    sight.direction.copy(dir)
+    return !first(sight,true)
+  }}
+}
+
 export async function createSurface(canvas,mobile){
   const gl=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})
   gl.setClearColor(0x07090c)
@@ -111,16 +152,28 @@ export async function createSurface(canvas,mobile){
   scene.add(rock)
   const east=new T.Vector3(),north=new T.Vector3(),last=new T.Vector3()
   const rad=Math.PI/180
-  let tileGeometry,tilePromise
-  async function loadTile(){
-    if(!tilePromise)tilePromise=geometry(mobile?'compact':'local').catch(err=>{tilePromise=null;throw err})
-    tileGeometry=await tilePromise
+  const globe={geometry:geo,query:terrainQueries(geo,new T.Vector3())}
+  let current=globe
+  const tiles={},pending={}
+  async function loadTile(full=false){
+    const name=full?'full':mobile?'compact':'local'
+    if(!pending[name])pending[name]=geometry(name).then(g=>{
+      tiles[name]={geometry:g,query:terrainQueries(g,tileOrigin)}
+    }).catch(err=>{delete pending[name];throw err})
+    await pending[name]
+  }
+  function marker(){
+    const p=current.query.site.clone().project(cam)
+    if(Math.abs(p.x)>1 || Math.abs(p.y)>1 || !current.query.visible(dir))return null
+    return {x:(1+p.x)*canvas.clientWidth/2,y:(1-p.y)*canvas.clientHeight/2}
   }
   function draw(s,w,h,unit){
     uniforms.elevation.value=!!s.elevation
     uniforms.heightRange.value.fromArray(s.tile?levels.tileRange:levels.globalRange)
-    if(!!s.tile!==uniforms.localTile.value){
-      rock.geometry=s.tile?tileGeometry:geo
+    const next=s.tile?tiles[s.full?'full':mobile?'compact':'local']:globe
+    if(current!==next){
+      current=next
+      rock.geometry=current.geometry
       uniforms.localTile.value=!!s.tile
       const radius=s.tile?50:300
       uniforms.extent.value=2*radius
@@ -136,7 +189,11 @@ export async function createSurface(canvas,mobile){
     east.set(-Math.sin(a),Math.cos(a),0)
     north.crossVectors(dir,east)
     cam.position.copy(dir).multiplyScalar(800)
-    cam.up.copy(north);cam.lookAt(0,0,0)
+    cam.up.copy(north)
+    if(s.tile){
+      cam.position.add(current.query.site)
+      cam.lookAt(current.query.site)
+    }else cam.lookAt(0,0,0)
     cam.left=s.x-w*unit/2;cam.right=s.x+w*unit/2
     cam.bottom=s.y-h*unit/2;cam.top=s.y+h*unit/2
     cam.updateProjectionMatrix()
@@ -163,5 +220,5 @@ export async function createSurface(canvas,mobile){
     const radius=p.length()
     return {height:radius-levels.radius,radius,lat:Math.asin(p.z/radius)/rad,lon:(Math.atan2(p.y,p.x)/rad+360)%360}
   }
-  return {draw,loadTile,sample}
+  return {draw,loadTile,sample,marker}
 }

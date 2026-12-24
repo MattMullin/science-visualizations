@@ -5,18 +5,18 @@ const query=new URLSearchParams(location.search)
 const mobile=query.get('quality')==='mobile'||(!query.has('quality')&&(matchMedia('(pointer:coarse)').matches||innerWidth<=710))
 const bare=value=>document.body.classList.toggle('bare',value)
 bare(query.has('clean'))
-const home={lon:93,lat:-15,span:685,x:0,y:0,side:-1}
+const home={lon:93,lat:23,span:685,x:0,y:0,side:-1}
 const places=[home,
  {lon:127.59,lat:-45.86,span:135,label:'Benben Saxum',sub:'45.86° S · 127.59° E'},
  {lon:256.51,lat:-17.96,span:112,label:'Amihan Saxum',sub:'17.96° S · 256.51° E'},
- {lon:43,lat:56,span:67,label:'Nightingale region',sub:'≈ 56° N · 43° E · Global model'}]
+ {lon:41.8,lat:55.9,span:67,label:'Nightingale',sub:'55.9° N · 41.8° E · Sample site'}]
 const s={...home,elevation:query.has('elevation')||document.body.dataset.mode==='elevation'},clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 const unit=()=>s.span/Math.min(innerWidth,innerHeight)
 const mix=(a,b,t)=>a+(b-a)*t
 const ease=t=>t*t*(3-2*t)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 let loadTile,loadId=0,render,frame=0,move,paused,mode='',lastTap,dirty=true
-let sample,lastLegend=''
+let sample,marker,lastLegend=''
 const signed=(v,precision=0)=>(v>0?'+':'')+v.toFixed(precision).replace('-','−')
 function clearSample(){
  $('#pin').hidden=true
@@ -52,15 +52,27 @@ function inspect(x,y){
  $('#reading').textContent='≈ '+signed(hit.height,1)+' m  ·  '+Math.abs(hit.lat).toFixed(1)+'° '+(hit.lat<0?'S':'N')+'  '+hit.lon.toFixed(1)+'° E'
 }
 $('#elevation').onclick=()=>{menu(false);s.elevation=!s.elevation;request()}
+function labelSite(){
+ const el=$('#sample')
+ const p=marker()
+ el.hidden=!p||p.x<10||p.y<10||p.x>innerWidth-10||p.y>innerHeight-10
+ if(el.hidden)return
+ el.style.left=p.x+'px';el.style.top=p.y+'px'
+ el.classList.toggle('flip',p.x>innerWidth-155)
+ el.classList.toggle('below',p.y<148)
+ // Keep the target visible without covering controls at the viewport edge.
+ el.classList.toggle('dot',p.y>innerHeight-63||p.y<65||!$('#menu').hidden)
+}
 function draw(){
  if(!render)return
  showLegend();clearSample()
  document.body.classList.toggle('near',s.span<580||Math.hypot(s.x,s.y)>50)
- const meters=unit(),want=meters*(innerWidth<710?72:115),base=10**Math.floor(Math.log10(want))
+ const meters=unit(),want=meters*(innerWidth<=460?53:innerWidth<=960?74:112),base=10**Math.floor(Math.log10(want))
  const len=[1,2,5,10].map(x=>base*x).reduce((a,b)=>Math.abs(b-want)<Math.abs(a-want)?b:a)
- $('#scale span').textContent=len+' m'
+ $('#scale span').textContent=len<1?Math.round(len*100)+' cm':len+' m'
  $('#scale div').style.width=len/meters+'px'
  render(s,innerWidth,innerHeight,meters)
+ labelSite()
  dirty=false
 }
 function request(){
@@ -83,6 +95,7 @@ function playState(){
 }
 function menu(show){
  $('#menu').hidden=!show
+ if(marker)labelSite()
  $('#places').setAttribute('aria-expanded',String(show))
 }
 function stop(clear=true){
@@ -95,18 +108,21 @@ function animate(fn,duration,type='goto'){
 }
 function leaveTile(){
  if(!s.tile)return
- Object.assign(s,{tile:false,lon:43,lat:56,span:67,x:0,y:0})
+ Object.assign(s,{tile:false,full:false,lon:41.8,lat:55.9,span:67,x:0,y:0})
  $('#tileCaption').hidden=true
 }
-async function closeUp(){
+async function closeUp(full=false,resetView=true){
  if(!loadTile)return
  stop();menu(false)
  const id=++loadId
- $('#loading').textContent='Loading Nightingale…';$('#loading').hidden=false
+ $('#loading').textContent=full?'Loading the 5 cm grid…':'Loading Nightingale…';$('#loading').hidden=false
  try{
-   await loadTile()
+   await loadTile(full)
    if(id!==loadId)return
-   Object.assign(s,{tile:true,lon:43,lat:56,span:Math.min(22,36*Math.min(innerWidth,innerHeight)/Math.max(innerWidth,innerHeight)),x:0,y:0})
+   if(resetView)Object.assign(s,{tile:true,lon:41.8,lat:55.9,span:Math.min(22,36*Math.min(innerWidth,innerHeight)/Math.max(innerWidth,innerHeight)),x:0,y:0})
+   s.full=full
+   $('#grid').setAttribute('aria-pressed',String(full))
+   $('#grid').textContent=full?'5 cm grid ✓':'Load 5 cm grid'
    $('#tileCaption').hidden=false
    $('#loading').hidden=true
    request()
@@ -115,7 +131,14 @@ async function closeUp(){
    console.error(err)
  }
 }
-$('#local').onclick=closeUp
+$('#local').onclick=()=>closeUp()
+$('#grid').onclick=()=>closeUp(!s.full,false)
+$('#siteLabel').onclick=()=>{
+ if(s.tile){
+   s.x=0;s.y=0;zoom(.5)
+ }else if(s.span<100)closeUp()
+ else go(3)
+}
 $('#back').onclick=()=>go(3)
 function go(k){
  stop();menu(false);leaveTile()
@@ -132,7 +155,7 @@ function go(k){
      $('#caption').innerHTML=target.label+'<small>'+target.sub+'</small>'
      if(k===3){
        const link=document.createElement('button')
-       link.textContent='Open close-up →';link.onclick=closeUp
+       link.textContent='Open close-up →';link.onclick=()=>closeUp()
        $('#caption').append(link)
      }
      $('#caption').hidden=false
@@ -143,7 +166,7 @@ function go(k){
 // Continuous orbit with a slow approach to the southern boulder field.
 function fly(t){
  const u=ease(t)+.098*Math.sin(2*Math.PI*t)*Math.sin(Math.PI*t)**2, z=Math.sin(Math.PI*t)**2
- Object.assign(s,{lon:93+69.18*u,lat:-15-30.86*z,span:685-524*z,x:0,y:0,side:-1})
+ Object.assign(s,{lon:93+69.18*u,lat:home.lat+(-45.86-home.lat)*z,span:685-524*z,x:0,y:0,side:-1})
 }
 function play(){
  menu(false);leaveTile()
@@ -158,7 +181,7 @@ function play(){
    animate(t=>{
      if(t>=.11)return fly((t-.11)/.89)
      const u=ease(t/.11)
-     Object.assign(s,{lon:a.lon+delta*u,lat:mix(a.lat,-15,u),span:mix(a.span,685,u),x:a.x*(1-u),y:a.y*(1-u),side:mix(a.side,-1,u)})
+     Object.assign(s,{lon:a.lon+delta*u,lat:mix(a.lat,home.lat,u),span:mix(a.span,685,u),x:a.x*(1-u),y:a.y*(1-u),side:mix(a.side,-1,u)})
    },18000,'flight')
  }
 }
@@ -248,11 +271,12 @@ window.onkeydown=e=>{
 }
 try{
  const surface=await createSurface(canvas,mobile)
- const paint=surface.draw;loadTile=surface.loadTile;sample=surface.sample
+ const paint=surface.draw;loadTile=surface.loadTile;sample=surface.sample;marker=surface.marker
  render=(...args)=>{const text=s.side<0?'Sun left':'Sun right';if($('#light span').textContent!==text)$('#light span').textContent=text;paint(...args)}
  draw();$('#loading').hidden=true
  window.bennu={quality:mobile?'mobile':'detail',state:()=>({...s}),frame(t){stop();leaveTile();bare(true);fly(clamp(t,0,1));draw()}}
- if(query.has('fly'))play()
+ if(query.has('nightingale'))closeUp(query.has('full'))
+ else if(query.has('fly'))play()
 }catch(err){
  console.error(err);$('#loading').textContent='Could not open the 3D model. Check your connection and open this page in a browser with WebGL 2 enabled.'
 }

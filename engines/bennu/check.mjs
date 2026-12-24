@@ -14,10 +14,12 @@ try{
  const read=page=>page.evaluate(()=>bennu.state())
  const shot=(page,name)=>page.screenshot({path:'review/'+name+'.png',scale:'css'})
  const scale=async page=>{
-   const [label,w,span,min]=await page.evaluate(()=>[parseFloat(document.querySelector('#scale span').innerText),document.querySelector('#scale div').getBoundingClientRect().width,bennu.state().span,Math.min(innerWidth,innerHeight)])
+   const [label,w,span,min]=await page.evaluate(()=>[parseFloat(document.querySelector('#scale span').innerText)*(document.querySelector('#scale span').innerText.includes('cm')?.01:1),document.querySelector('#scale div').getBoundingClientRect().width,bennu.state().span,Math.min(innerWidth,innerHeight)])
    assert(Math.abs(label-w*span/min)<.05)
+   assert(await page.evaluate(()=>document.querySelector('#scale').getBoundingClientRect().right>innerWidth*.90))
  }
  assert.equal(await p.evaluate(()=>bennu.quality),'detail')
+ await p.waitForSelector('#siteLabel')
  await shot(p,'desktop')
  await scale(p)
  const a=await read(p)
@@ -45,6 +47,7 @@ try{
    await p.click('#places');await p.locator('[data-view]').nth(i).click()
    await p.waitForSelector('#caption:not([hidden])')
    assert((await p.innerText('#caption')).includes(label))
+   assert.equal(await p.isVisible('#siteLabel'),i===2)
    await shot(p,label);await scale(p)
  }
  report.desktop='1440x900. Orbit, right-pan, wheel, scale, light, reset, info, fullscreen, clean, flyby/pause/resume, three places passed.'

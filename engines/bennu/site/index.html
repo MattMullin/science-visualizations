@@ -20,6 +20,9 @@
 <body>
 <canvas aria-label="Interactive 3D model of Bennu. Drag to orbit, shift-drag to pan, scroll to zoom." tabindex="0"></canvas>
 <div role="status" id="loading">Loading Bennu…</div>
+<div id="sample" class="ui" hidden>
+  <span class="target"></span><button id="siteLabel" title="Zoom to the sampling area">Nightingale<small>Sample site</small></button>
+</div>
 <header class="ui"><div class="mission">OSIRIS-REx <i></i> OLA</div><h1>Bennu</h1></header>
 <div class="ui top">
 <button id="elevation" title="Toggle radial elevation (E)" aria-pressed="false"><svg><path d="M2 18 8 8l3 5 5-9 6 14Z M12.5 10.3l3 1.2 2.3-3.3"/></svg>Elevation</button>
@@ -40,8 +43,8 @@
 <div id="menu" hidden>
 <button data-view="1">Benben Saxum <small>45.86° S · 127.59° E</small></button>
 <button data-view="2">Amihan Saxum <small>17.96° S · 256.51° E</small></button>
-<button data-view="3">Nightingale region <small>≈ 56° N · 43° E</small></button>
-<button id="local">Nightingale close-up <small>PDS terrain tile</small></button>
+<button data-view="3">Sample site <small>55.9° N · 41.8° E</small></button>
+<button id="local">Nightingale close-up <small>OLA terrain</small></button>
 <button data-view="0">Whole asteroid</button>
 <a class="replay" href="flight/index.html">OSIRIS-REx <small>Replay a scan →</small></a>
 </div>
@@ -54,8 +57,9 @@
 <div id="pin" class="ui" hidden></div>
 <div class="ui hint">Drag to orbit · Scroll to zoom</div>
 <div class="ui" id="caption" hidden></div>
-<div class="ui" id="tileCaption" hidden>Nightingale region<small>Local terrain · OLA v21</small>
-<button id="back">← Global view</button></div>
+<div class="ui" id="tileCaption" hidden>Nightingale<small>55.9° N · 41.8° E</small>
+<div class="tileActions"><button id="grid" aria-pressed="false">Load 5 cm grid</button>
+<button id="back">← Global view</button></div></div>
 <dialog aria-labelledby="heading">
 <button id="close" aria-label="Close"><svg><path d="m5 5 14 14M5 19 19 5"/></svg></button>
 <div class="mission">101955 Bennu</div>
@@ -65,9 +69,11 @@
 <p><a href="flight/index.html">Ride along with OSIRIS-REx →</a> Watch one scan from July 1, 2019. Switch to Returns to see the points build up.</p>
 <h3>Reading the elevation map</h3>
 <p>Press E or select Elevation, then tap the surface. Zero is a sphere with the same volume as the global model, with a radius of 244.6 m. Positive heights sit farther from the center. This measures radial height, independent of gravity.</p>
-<p>Colors show height and shading shows slope. Nightingale uses a narrower color scale with the same zero point. Readings come from the simplified display mesh, so treat them as approximate.</p>
+<p>Colors show height and shading shows slope. Nightingale uses a narrower color scale with the same zero point. Readings come from the displayed mesh, so treat them as approximate.</p>
 <p>This is a simplified version of <a href="https://science.nasa.gov/svs/asteroid-bennu-3d-models/" target="_blank" rel="noopener">NASA’s OLA v21 model</a>. On the global view, slopes from the full mesh guide the shading. Switch the Sun to see which ridges cast shadows. The sunlight is simulated.</p>
-<p>Nightingale is centered near 56° N, 43° E. The close-up uses a separate <a href="https://arcnav.psi.edu/urn%3Anasa%3Apds%3Aorex.altimetry%3Adata_derived_altimetry_lidar_tileset_models" target="_blank" rel="noopener">PDS terrain tile</a> simplified from a 5 cm grid. Its straight edges mark the data boundary. Neither view pinpoints touchdown. The scale measures projected distances across the screen.</p>
+<h3>Where did OSIRIS-REx collect its sample?</h3>
+<p>The gold ring marks Nightingale at <a href="https://link.springer.com/article/10.1007/s11214-022-00887-2" target="_blank" rel="noopener">55.9° N, 41.8° E</a>. Those coordinates are rounded. The ring indicates the sampling area. Select its label to zoom in.</p>
+<p>The close-up uses a separate <a href="https://arcnav.psi.edu/urn%3Anasa%3Apds%3Aorex.altimetry%3Adata_derived_altimetry_lidar_tileset_models" target="_blank" rel="noopener">PDS terrain tile</a>. Its straight edges mark the data boundary. Choose <b>Load 5 cm grid</b> to see all two million triangles (5.7 MB). The grid spacing describes the terrain model. Laser footprints overlapped and varied with range. The bar at bottom right measures projected distance across the screen.</p>
 <h3>Explore</h3>
 <p>Drag to orbit. Use two fingers to pinch and pan, or scroll to zoom and right-drag to pan. Double-tap a rock to bring it closer. Tap once in clean view to restore controls.</p>
 <p>Arrow keys orbit. Shift + arrows pan. Use H to hide controls, F for fullscreen and R to reset.</p>

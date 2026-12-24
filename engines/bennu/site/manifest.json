@@ -77,6 +77,14 @@
       "sha256": "d4241049d765c694670a96303c1194e2f78afcd9d390876693a0fbdb9fbf5da7",
       "meshoptStepErrorM": 0.02530551701784134,
       "source": "originalTile"
+    },
+    "full": {
+      "vertices": 1002001,
+      "triangles": 2000000,
+      "bytes": 5733669,
+      "sha256": "b03f6e31da5108590094f0a5c578d1fb7afaf4a4c007349455bba26f76478e80",
+      "meshoptStepErrorM": 0,
+      "source": "originalTile"
     }
   },
   "credits": "NASA / University of Arizona / CSA / York University / MDA. NASA SVS model by Kel Elkins. Interactive visualization for Matt Mullin, Daily Science Visualizations.",
@@ -152,7 +160,7 @@
       0.034609361035055436,
       0.1107945365351972
     ],
-    "processing": "Separate local DTM. km to m per PDS label. Translate to approximate 56 N, 43 E radial sightline with radius from nearest angular vertex. No axis change. Nearest tile vertex distances (median, p95) for SVS vertices within 15 m of origin check overlap, not precision. Independent meshoptimizer collapses, XYZ quantized to 2 mm. Native nominal 5 cm sampling is not browser resolution or accuracy. No touchdown pinpoint, changes or photographic data."
+    "processing": "PDS v21 tile translated by originM and converted to metres. Local and compact use mesh simplification. Full preserves every vertex and face. All positions quantized to 2 mm. Nominal grid spacing describes sampling density."
   },
   "elevation": {
     "radius": 244.6050401323007,
@@ -192,7 +200,14 @@
       -15.351716434234504
     ],
     "definition": "Distance to the model origin minus radius of a sphere with the signed-volume magnitude of the original global mesh. Local tile translation is undone first. A visualization reference, independent of gravity.",
-    "rendering": "3D map and tap samples use the displayed simplified triangle surface. Color limits change in the local tile. Shading modulates brightness. No vertical exaggeration.",
+    "rendering": "3D map and tap samples use the active triangle mesh, either simplified or at full tile sampling. Color limits change in the local tile. Shading modulates brightness. No vertical exaggeration.",
     "projection": "Flat map uses the unreduced SVS mesh. Equirectangular longitude -180 to +180 east, latitude +90 to -90, outer radial envelope interpolated in angular space. Nearest fill for uncovered pixels. Polar areas are stretched."
+  },
+  "sampleSite": {
+    "name": "Nightingale",
+    "lat": 55.9,
+    "east": 41.8,
+    "location": "Rounded coordinates from section 6, projected radially onto each display mesh.",
+    "source": "https://link.springer.com/article/10.1007/s11214-022-00887-2"
   }
 }
