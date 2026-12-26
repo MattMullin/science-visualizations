@@ -1,0 +1,68 @@
+{
+  "versions": {
+    "python": "3.12",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "Pillow": "13.0.0",
+    "gcc": "14.2.0",
+    "ffmpeg": "7.1.6",
+    "playwright": "1.62.0",
+    "chromium": "138"
+  },
+  "inputs": {
+    "m.stl": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/printable/pillars-of-creation/Pillars%20of%20Creation%20(positions).stl",
+      "bytes": 36858584,
+      "sha256": "7895b0b7446b5793e51b4bc560f6a90b26ef8cfef70fcc39ef5017616f5d4489"
+    },
+    "obs.png": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GFNQZAFP4YXE5X0JB9SXBFD9.png?w=3200&h=1546&fit=clip",
+      "bytes": 10808883,
+      "sha256": "94e3e3a82814a9cca0b63ab7604182c948a334ef4cd0afb857e365cac03b782e"
+    }
+  },
+  "assets": {
+    "cover.jpg": {
+      "bytes": 127789,
+      "sha256": "f67ed098528e3459a70376b9e1a2ab8b0b74a6c830df44d2aec92974fa7da253"
+    },
+    "desktop-side.png": {
+      "bytes": 623855,
+      "sha256": "c522199919339eabbb2a961a04536a79a17456f582e055687ad1e9f6891aba75"
+    },
+    "desktop.png": {
+      "bytes": 630986,
+      "sha256": "ffb59cb12c635759654cda338432d8c68995466187033cadd2b034893d1aaebe"
+    },
+    "dust.gz": {
+      "bytes": 3726827,
+      "sha256": "aebcd1f54f367016ff2ae328144652c53f4e61e3ec1a269c6446d14243962e5b"
+    },
+    "hubble.jpg": {
+      "bytes": 417926,
+      "sha256": "7008693a2a0524120b84caecd90668189038fa30eedfc9a01fb0a7f38a0f27d3"
+    },
+    "mobile.png": {
+      "bytes": 395206,
+      "sha256": "40c5517c8a42036255ae856a2a7c5679bc32416a92a423f4b816da9aa8b00f31"
+    },
+    "sky.jpg": {
+      "bytes": 691673,
+      "sha256": "79c660c3cedf07872b808ade659ebf9b04741f3181e69171bcd83c695be81a9b"
+    },
+    "webb.jpg": {
+      "bytes": 736941,
+      "sha256": "10382bfbf62cc95f30b89d687e4c15af8cd9c1aa4f387727edc51086373dd71c"
+    }
+  },
+  "master": {
+    "width": 3840,
+    "height": 2160,
+    "fps": 24,
+    "frames": 360,
+    "codec": "h264",
+    "audio": false,
+    "bytes": 32771920,
+    "sha256": "4e460af180e7063e8c96c02bfbe7377e009b7034a0ff65178238fb07c5b1e57d"
+  }
+}
