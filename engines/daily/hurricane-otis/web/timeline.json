@@ -1,0 +1,344 @@
+{
+ "frames": [
+  {
+   "utc": "2023-10-23T18:00:00Z",
+   "file": "frames/000.jpg"
+  },
+  {
+   "utc": "2023-10-23T18:30:00Z",
+   "file": "frames/001.jpg"
+  },
+  {
+   "utc": "2023-10-23T19:00:00Z",
+   "file": "frames/002.jpg"
+  },
+  {
+   "utc": "2023-10-23T19:30:00Z",
+   "file": "frames/003.jpg"
+  },
+  {
+   "utc": "2023-10-23T20:00:00Z",
+   "file": "frames/004.jpg"
+  },
+  {
+   "utc": "2023-10-23T20:30:00Z",
+   "file": "frames/005.jpg"
+  },
+  {
+   "utc": "2023-10-23T21:00:00Z",
+   "file": "frames/006.jpg"
+  },
+  {
+   "utc": "2023-10-23T21:30:00Z",
+   "file": "frames/007.jpg"
+  },
+  {
+   "utc": "2023-10-23T22:00:00Z",
+   "file": "frames/008.jpg"
+  },
+  {
+   "utc": "2023-10-23T22:30:00Z",
+   "file": "frames/009.jpg"
+  },
+  {
+   "utc": "2023-10-23T23:00:00Z",
+   "file": "frames/010.jpg"
+  },
+  {
+   "utc": "2023-10-23T23:30:00Z",
+   "file": "frames/011.jpg"
+  },
+  {
+   "utc": "2023-10-24T00:00:00Z",
+   "file": "frames/012.jpg"
+  },
+  {
+   "utc": "2023-10-24T00:30:00Z",
+   "file": "frames/013.jpg"
+  },
+  {
+   "utc": "2023-10-24T01:00:00Z",
+   "file": "frames/014.jpg"
+  },
+  {
+   "utc": "2023-10-24T01:30:00Z",
+   "file": "frames/015.jpg"
+  },
+  {
+   "utc": "2023-10-24T02:00:00Z",
+   "file": "frames/016.jpg"
+  },
+  {
+   "utc": "2023-10-24T02:30:00Z",
+   "file": "frames/017.jpg"
+  },
+  {
+   "utc": "2023-10-24T03:00:00Z",
+   "file": "frames/018.jpg"
+  },
+  {
+   "utc": "2023-10-24T03:30:00Z",
+   "file": "frames/019.jpg"
+  },
+  {
+   "utc": "2023-10-24T04:00:00Z",
+   "file": "frames/020.jpg"
+  },
+  {
+   "utc": "2023-10-24T04:30:00Z",
+   "file": "frames/021.jpg"
+  },
+  {
+   "utc": "2023-10-24T05:00:00Z",
+   "file": "frames/022.jpg"
+  },
+  {
+   "utc": "2023-10-24T05:30:00Z",
+   "file": "frames/023.jpg"
+  },
+  {
+   "utc": "2023-10-24T06:00:00Z",
+   "file": "frames/024.jpg"
+  },
+  {
+   "utc": "2023-10-24T06:30:00Z",
+   "file": "frames/025.jpg"
+  },
+  {
+   "utc": "2023-10-24T07:00:00Z",
+   "file": "frames/026.jpg"
+  },
+  {
+   "utc": "2023-10-24T07:30:00Z",
+   "file": "frames/027.jpg"
+  },
+  {
+   "utc": "2023-10-24T08:00:00Z",
+   "file": "frames/028.jpg"
+  },
+  {
+   "utc": "2023-10-24T08:30:00Z",
+   "file": "frames/029.jpg"
+  },
+  {
+   "utc": "2023-10-24T09:00:00Z",
+   "file": "frames/030.jpg"
+  },
+  {
+   "utc": "2023-10-24T09:30:00Z",
+   "file": "frames/031.jpg"
+  },
+  {
+   "utc": "2023-10-24T10:00:00Z",
+   "file": "frames/032.jpg"
+  },
+  {
+   "utc": "2023-10-24T10:30:00Z",
+   "file": "frames/033.jpg"
+  },
+  {
+   "utc": "2023-10-24T11:00:00Z",
+   "file": "frames/034.jpg"
+  },
+  {
+   "utc": "2023-10-24T11:30:00Z",
+   "file": "frames/035.jpg"
+  },
+  {
+   "utc": "2023-10-24T12:00:00Z",
+   "file": "frames/036.jpg"
+  },
+  {
+   "utc": "2023-10-24T12:30:00Z",
+   "file": "frames/037.jpg"
+  },
+  {
+   "utc": "2023-10-24T13:00:00Z",
+   "file": "frames/038.jpg"
+  },
+  {
+   "utc": "2023-10-24T13:30:00Z",
+   "file": "frames/039.jpg"
+  },
+  {
+   "utc": "2023-10-24T14:00:00Z",
+   "file": "frames/040.jpg"
+  },
+  {
+   "utc": "2023-10-24T14:30:00Z",
+   "file": "frames/041.jpg"
+  },
+  {
+   "utc": "2023-10-24T15:00:00Z",
+   "file": "frames/042.jpg"
+  },
+  {
+   "utc": "2023-10-24T15:30:00Z",
+   "file": "frames/043.jpg"
+  },
+  {
+   "utc": "2023-10-24T16:00:00Z",
+   "file": "frames/044.jpg"
+  },
+  {
+   "utc": "2023-10-24T16:30:00Z",
+   "file": "frames/045.jpg"
+  },
+  {
+   "utc": "2023-10-24T17:00:00Z",
+   "file": "frames/046.jpg"
+  },
+  {
+   "utc": "2023-10-24T17:30:00Z",
+   "file": "frames/047.jpg"
+  },
+  {
+   "utc": "2023-10-24T18:00:00Z",
+   "file": "frames/048.jpg"
+  },
+  {
+   "utc": "2023-10-24T18:30:00Z",
+   "file": "frames/049.jpg"
+  },
+  {
+   "utc": "2023-10-24T19:00:00Z",
+   "file": "frames/050.jpg"
+  },
+  {
+   "utc": "2023-10-24T19:30:00Z",
+   "file": "frames/051.jpg"
+  },
+  {
+   "utc": "2023-10-24T20:00:00Z",
+   "file": "frames/052.jpg"
+  },
+  {
+   "utc": "2023-10-24T20:30:00Z",
+   "file": "frames/053.jpg"
+  },
+  {
+   "utc": "2023-10-24T21:00:00Z",
+   "file": "frames/054.jpg"
+  },
+  {
+   "utc": "2023-10-24T21:30:00Z",
+   "file": "frames/055.jpg"
+  },
+  {
+   "utc": "2023-10-24T22:00:00Z",
+   "file": "frames/056.jpg"
+  },
+  {
+   "utc": "2023-10-24T22:30:00Z",
+   "file": "frames/057.jpg"
+  },
+  {
+   "utc": "2023-10-24T23:00:00Z",
+   "file": "frames/058.jpg"
+  },
+  {
+   "utc": "2023-10-24T23:30:00Z",
+   "file": "frames/059.jpg"
+  },
+  {
+   "utc": "2023-10-25T00:00:00Z",
+   "file": "frames/060.jpg"
+  },
+  {
+   "utc": "2023-10-25T00:30:00Z",
+   "file": "frames/061.jpg"
+  },
+  {
+   "utc": "2023-10-25T01:00:00Z",
+   "file": "frames/062.jpg"
+  },
+  {
+   "utc": "2023-10-25T01:30:00Z",
+   "file": "frames/063.jpg"
+  },
+  {
+   "utc": "2023-10-25T02:00:00Z",
+   "file": "frames/064.jpg"
+  },
+  {
+   "utc": "2023-10-25T02:30:00Z",
+   "file": "frames/065.jpg"
+  },
+  {
+   "utc": "2023-10-25T03:00:00Z",
+   "file": "frames/066.jpg"
+  },
+  {
+   "utc": "2023-10-25T03:30:00Z",
+   "file": "frames/067.jpg"
+  },
+  {
+   "utc": "2023-10-25T04:00:00Z",
+   "file": "frames/068.jpg"
+  },
+  {
+   "utc": "2023-10-25T04:30:00Z",
+   "file": "frames/069.jpg"
+  },
+  {
+   "utc": "2023-10-25T05:00:00Z",
+   "file": "frames/070.jpg"
+  },
+  {
+   "utc": "2023-10-25T05:30:00Z",
+   "file": "frames/071.jpg"
+  },
+  {
+   "utc": "2023-10-25T06:00:00Z",
+   "file": "frames/072.jpg"
+  },
+  {
+   "utc": "2023-10-25T06:30:00Z",
+   "file": "frames/073.jpg"
+  },
+  {
+   "utc": "2023-10-25T07:00:00Z",
+   "file": "frames/074.jpg"
+  },
+  {
+   "utc": "2023-10-25T07:30:00Z",
+   "file": "frames/075.jpg"
+  },
+  {
+   "utc": "2023-10-25T08:00:00Z",
+   "file": "frames/076.jpg"
+  },
+  {
+   "utc": "2023-10-25T08:30:00Z",
+   "file": "frames/077.jpg"
+  },
+  {
+   "utc": "2023-10-25T09:00:00Z",
+   "file": "frames/078.jpg"
+  },
+  {
+   "utc": "2023-10-25T09:30:00Z",
+   "file": "frames/079.jpg"
+  },
+  {
+   "utc": "2023-10-25T10:00:00Z",
+   "file": "frames/080.jpg"
+  },
+  {
+   "utc": "2023-10-25T10:30:00Z",
+   "file": "frames/081.jpg"
+  },
+  {
+   "utc": "2023-10-25T11:00:00Z",
+   "file": "frames/082.jpg"
+  },
+  {
+   "utc": "2023-10-25T11:30:00Z",
+   "file": "frames/083.jpg"
+  },
+  {
+   "utc": "2023-10-25T12:00:00Z",
+   "file": "frames/084.jpg"
+  }
+ ]
+}
