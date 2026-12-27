@@ -1,0 +1,626 @@
+{
+  "source": "NASA Earthdata GIBS; GPM IMERG 30-minute precipitation rate, NASA/JAXA",
+  "product_layer": "IMERG_Precipitation_Rate_30min",
+  "bbox_lonlat": [
+    -105,
+    8,
+    -94,
+    23.25
+  ],
+  "wms_output_shape": [
+    660,
+    915
+  ],
+  "native_nominal_grid_deg": 0.1,
+  "time_step_minutes": 30,
+  "rendering_note": "The WMS images encode color bins, not the original numeric HDF files. Below 0.1 mm/h and no data are both transparent. No gap filling.",
+  "palette": {
+    "file": "output/source/palette.xml",
+    "url": "https://gibs.earthdata.nasa.gov/colormaps/v1.3/GPM_Precipitation_Rate.xml",
+    "bytes": 44832,
+    "sha256": "c62b5da425e1f831fe1cbe9119f7806c31922a5aa7d63134a94058c0929d11cd"
+  },
+  "basemap": {
+    "file": "output/source/basemap.png",
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=1080&HEIGHT=1498&FORMAT=image%2Fpng&TRANSPARENT=TRUE",
+    "bytes": 1937448,
+    "sha256": "34fcae70a3908e707a658adffc5839c9d3e8f905112b2759e513369d8686b863"
+  },
+  "frames": [
+    {
+      "file": "output/source/20231023T1800.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T18%3A00%3A00Z",
+      "bytes": 15830,
+      "sha256": "3806027cc6632b60cb5ed052439d94db7db8c986a633a037152d5b6f21811ce1",
+      "utc": "2023-10-23T18:00:00Z"
+    },
+    {
+      "file": "output/source/20231023T1830.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T18%3A30%3A00Z",
+      "bytes": 16061,
+      "sha256": "ae8a36b666738b5b5df3137c5331f61f225e33478893d6b1584c3a82a9302c3a",
+      "utc": "2023-10-23T18:30:00Z"
+    },
+    {
+      "file": "output/source/20231023T1900.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T19%3A00%3A00Z",
+      "bytes": 14318,
+      "sha256": "e655e57a1a605a3e4557c7aa7468224b3f646b499f768cb5eae5d18f6e4363ec",
+      "utc": "2023-10-23T19:00:00Z"
+    },
+    {
+      "file": "output/source/20231023T1930.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T19%3A30%3A00Z",
+      "bytes": 15455,
+      "sha256": "8dc9b555ffe53f2a4d6dae0b12b69ec250198983b8cd6ebb6260d9aae4a004b9",
+      "utc": "2023-10-23T19:30:00Z"
+    },
+    {
+      "file": "output/source/20231023T2000.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T20%3A00%3A00Z",
+      "bytes": 16909,
+      "sha256": "40b1129f47b656c4ffa1f5c98590a53a392a5c7115b6812add5e15171d6c4384",
+      "utc": "2023-10-23T20:00:00Z"
+    },
+    {
+      "file": "output/source/20231023T2030.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T20%3A30%3A00Z",
+      "bytes": 16595,
+      "sha256": "10528587bf7878d5893a0f6ce6c6b626ac878bdb214800be34fddac54582c8f4",
+      "utc": "2023-10-23T20:30:00Z"
+    },
+    {
+      "file": "output/source/20231023T2100.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T21%3A00%3A00Z",
+      "bytes": 18301,
+      "sha256": "51311bb98695adc4a78d10363da165179d41d1e05f93f2fbc64f334998ceab0d",
+      "utc": "2023-10-23T21:00:00Z"
+    },
+    {
+      "file": "output/source/20231023T2130.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T21%3A30%3A00Z",
+      "bytes": 18437,
+      "sha256": "7e756edec9e10be316a61aaa32011bcce20331a906d4bd3f6117fa190ecabd7a",
+      "utc": "2023-10-23T21:30:00Z"
+    },
+    {
+      "file": "output/source/20231023T2200.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T22%3A00%3A00Z",
+      "bytes": 18705,
+      "sha256": "d973ddf7abc6050ed06577c7b6cd32e3ec434d4cdc771300ed0ce8d26e0eb13c",
+      "utc": "2023-10-23T22:00:00Z"
+    },
+    {
+      "file": "output/source/20231023T2230.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T22%3A30%3A00Z",
+      "bytes": 18841,
+      "sha256": "f770db5437ae49c167c266e018d468d45bcb560d0fc2122d4c893d3107ed6565",
+      "utc": "2023-10-23T22:30:00Z"
+    },
+    {
+      "file": "output/source/20231023T2300.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T23%3A00%3A00Z",
+      "bytes": 18690,
+      "sha256": "ca07cb7ad48d7e75316a0c580863792792c314c2a122fd0949a2f3cdb67bfe32",
+      "utc": "2023-10-23T23:00:00Z"
+    },
+    {
+      "file": "output/source/20231023T2330.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-23T23%3A30%3A00Z",
+      "bytes": 18190,
+      "sha256": "1212f3f769b963bf4f632d688856f2cded18c0e2f96e09c61d946782c7d75235",
+      "utc": "2023-10-23T23:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0000.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T00%3A00%3A00Z",
+      "bytes": 17937,
+      "sha256": "6d82d95cedb3f7352693e2bea21a90c8d91beaaaa6dd66906254feaf28b47c68",
+      "utc": "2023-10-24T00:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0030.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T00%3A30%3A00Z",
+      "bytes": 17750,
+      "sha256": "6fbd1ae0bd3fcfdaaccef7fddbcdaee5257ef3c86e443804b8bb2e68b018277e",
+      "utc": "2023-10-24T00:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0100.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T01%3A00%3A00Z",
+      "bytes": 17861,
+      "sha256": "beaf0687f21338fbb2ee375ed8696e224d6b907c59878814ff991fbcb957f867",
+      "utc": "2023-10-24T01:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0130.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T01%3A30%3A00Z",
+      "bytes": 17426,
+      "sha256": "33fd79c53a250e8963c21097a487e2f95e3538de491be5e8a42160354fbce026",
+      "utc": "2023-10-24T01:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0200.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T02%3A00%3A00Z",
+      "bytes": 16705,
+      "sha256": "fae4d2a09432271549f8cbb948937b1b8be5efd00e24a05cec8178a8ab5db012",
+      "utc": "2023-10-24T02:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0230.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T02%3A30%3A00Z",
+      "bytes": 17028,
+      "sha256": "3b9b2870d133d4dd08a5567f57f68dd14b30d3e8b191fb0d5cdc9e160ae88dcb",
+      "utc": "2023-10-24T02:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0300.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T03%3A00%3A00Z",
+      "bytes": 15743,
+      "sha256": "62b56a11c8d1cf049328dab322e78245f24c68980a0768fdc020e0920b09f51d",
+      "utc": "2023-10-24T03:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0330.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T03%3A30%3A00Z",
+      "bytes": 15557,
+      "sha256": "1620a39aab2c5342cb0cd5d5415e35fa2671deff29ae7d6746e3ca9ef1274c0a",
+      "utc": "2023-10-24T03:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0400.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T04%3A00%3A00Z",
+      "bytes": 15175,
+      "sha256": "eef95312ecd5d81f98c1ed57500a9ca02038e58488a88bf4d2c4d3ddb512fb1d",
+      "utc": "2023-10-24T04:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0430.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T04%3A30%3A00Z",
+      "bytes": 14862,
+      "sha256": "9ef7084cc9f5c55144285b2521e8d38142ad38f9b7058dd32e1c347c097fc96a",
+      "utc": "2023-10-24T04:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0500.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T05%3A00%3A00Z",
+      "bytes": 16369,
+      "sha256": "7feef91815f03aa415451ad2e10f7568c89a4f5122e27dfd156027a4070b59cd",
+      "utc": "2023-10-24T05:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0530.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T05%3A30%3A00Z",
+      "bytes": 17106,
+      "sha256": "a0516995fdc43166d82b6be333262c6d19b89545b5a657ac3ab47797f99cea56",
+      "utc": "2023-10-24T05:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0600.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T06%3A00%3A00Z",
+      "bytes": 16558,
+      "sha256": "7269a38cb0f56bc52e293d79665a56acada3a759dbc9dcb4aa80429b42fa6a95",
+      "utc": "2023-10-24T06:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0630.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T06%3A30%3A00Z",
+      "bytes": 16707,
+      "sha256": "332bf9fe8145dcb054db06677c975a460c05b0be2b570e44f3ddae7ce27a9a27",
+      "utc": "2023-10-24T06:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0700.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T07%3A00%3A00Z",
+      "bytes": 17825,
+      "sha256": "7779df817022553e4be91cfc46d17394a9459397fc2c39e76a1c1ccb6ae24604",
+      "utc": "2023-10-24T07:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0730.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T07%3A30%3A00Z",
+      "bytes": 17291,
+      "sha256": "239cbfc2b30cf922f127e1630c91ae72c03acf585812ec6eed974df20d2007f4",
+      "utc": "2023-10-24T07:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0800.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T08%3A00%3A00Z",
+      "bytes": 17663,
+      "sha256": "3d84b50b25b717bfc82d94636bb2f5224ee4f05440df95c1c7293d9b3e4f491b",
+      "utc": "2023-10-24T08:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0830.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T08%3A30%3A00Z",
+      "bytes": 17287,
+      "sha256": "02a6e96484cc67dc7dda4952a68c8d73bc8526cea783702059c4085671c6d45f",
+      "utc": "2023-10-24T08:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T0900.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T09%3A00%3A00Z",
+      "bytes": 18892,
+      "sha256": "60e7edb11a18a708975291d6a3ec90e59c467a0d6927ff1c044c40df386cf81b",
+      "utc": "2023-10-24T09:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T0930.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T09%3A30%3A00Z",
+      "bytes": 18836,
+      "sha256": "240e2e74e07d2f61e46ca584345554e5ebba0b9f62a664d50e4675fa0ec9626c",
+      "utc": "2023-10-24T09:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1000.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T10%3A00%3A00Z",
+      "bytes": 18811,
+      "sha256": "766910ceb41472666eae0074daaca9e065b7b25d4b23f47fa3c9ef52b615c247",
+      "utc": "2023-10-24T10:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1030.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T10%3A30%3A00Z",
+      "bytes": 18780,
+      "sha256": "dc12e36ca68f486702e22ae091a48403e30ebefb5367e6216ed732563f091661",
+      "utc": "2023-10-24T10:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1100.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T11%3A00%3A00Z",
+      "bytes": 19842,
+      "sha256": "6a6ae665c4a27c41cef1586883300ff0f38d48272751e81827bb1ed28b86556f",
+      "utc": "2023-10-24T11:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1130.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T11%3A30%3A00Z",
+      "bytes": 20956,
+      "sha256": "077305ca72a9846c84adeb020ce5e668486b1b67c4068fe12e8f76839d1538b6",
+      "utc": "2023-10-24T11:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1200.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T12%3A00%3A00Z",
+      "bytes": 20880,
+      "sha256": "e59cc7ab2ca1865fb8b3ff1c028c2288f46cdb69d89bfba085bc16fa7e924a2a",
+      "utc": "2023-10-24T12:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1230.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T12%3A30%3A00Z",
+      "bytes": 20664,
+      "sha256": "50a56f7011e9872a92cf995b550942944e9af39897b3c416251ca446038d0a0d",
+      "utc": "2023-10-24T12:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1300.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T13%3A00%3A00Z",
+      "bytes": 19491,
+      "sha256": "aa9242163b4b4d02a0a8724e0ee7e4ff7c7928f75fcaeb3d75edc35716f093bd",
+      "utc": "2023-10-24T13:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1330.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T13%3A30%3A00Z",
+      "bytes": 19658,
+      "sha256": "ddb829dc2ba885fa08f2591569c33fcf29b54bd248cb1a52ebbeb06285fcbbe6",
+      "utc": "2023-10-24T13:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1400.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T14%3A00%3A00Z",
+      "bytes": 19424,
+      "sha256": "2e98f1d19c88c00b233b800d4fd066a5c512fd8f71f1041c0932888297cc9c53",
+      "utc": "2023-10-24T14:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1430.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T14%3A30%3A00Z",
+      "bytes": 19473,
+      "sha256": "e3fbaea0c80fadf6f2b8dbb7de75b8f6f317658d2b2208c56fd5bcbbfd5dc153",
+      "utc": "2023-10-24T14:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1500.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T15%3A00%3A00Z",
+      "bytes": 18994,
+      "sha256": "e60cd4c10fe474c240faef446728e3ace2058a572b43ed8e0e04bdd0240d4a2e",
+      "utc": "2023-10-24T15:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1530.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T15%3A30%3A00Z",
+      "bytes": 18006,
+      "sha256": "792f39c8437439e8be87c84172fee47126dd06780af77a8dcb326e0e4ca93ba5",
+      "utc": "2023-10-24T15:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1600.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T16%3A00%3A00Z",
+      "bytes": 18171,
+      "sha256": "f41b80b90ca06cabeaf0c38ab3321e7456402312dcf45d02888f1c2f1d11bcc3",
+      "utc": "2023-10-24T16:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1630.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T16%3A30%3A00Z",
+      "bytes": 17667,
+      "sha256": "a1b7b8f7a3ced7ae7bd4e2490947ed1af848c93cec6ba6d63cc4bdb84382018d",
+      "utc": "2023-10-24T16:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1700.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T17%3A00%3A00Z",
+      "bytes": 18522,
+      "sha256": "8f3f599fdf0b5ee563526d322088d016d35afbf5f8bbcb3e16470bb53a9018fb",
+      "utc": "2023-10-24T17:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1730.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T17%3A30%3A00Z",
+      "bytes": 19023,
+      "sha256": "2043086044aad83e6e92948ffc390c6f96af2e6b8b57ab18f9c44b57466e3e3c",
+      "utc": "2023-10-24T17:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1800.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T18%3A00%3A00Z",
+      "bytes": 19849,
+      "sha256": "2094e3b3b29bf2b1b249c6c18af3d7530035c669803b75c99735a664f40063ad",
+      "utc": "2023-10-24T18:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1830.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T18%3A30%3A00Z",
+      "bytes": 20166,
+      "sha256": "bec23ac270e68c8a0fd2de3fdbf57c9cabeb20bdf3df30d74906fb416017ff4b",
+      "utc": "2023-10-24T18:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T1900.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T19%3A00%3A00Z",
+      "bytes": 18376,
+      "sha256": "7cdd2eadeb081103bb71074519111815de65261760c4923e2dc6c87f7d4970fb",
+      "utc": "2023-10-24T19:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T1930.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T19%3A30%3A00Z",
+      "bytes": 20386,
+      "sha256": "d0de8f93a9c1203e2d001ddb55883ea48eda2fd17e61cfc928f2ee44427cda1d",
+      "utc": "2023-10-24T19:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T2000.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T20%3A00%3A00Z",
+      "bytes": 20914,
+      "sha256": "9730b562430cd9f4bf4696f0e5b633c37e40c000d2903bfaf952e14cb8068e1c",
+      "utc": "2023-10-24T20:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T2030.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T20%3A30%3A00Z",
+      "bytes": 20912,
+      "sha256": "b058d6c1eb71583aee3c666246d7cd81f12efb7cb1c2c2c5d344c559ae55da16",
+      "utc": "2023-10-24T20:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T2100.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T21%3A00%3A00Z",
+      "bytes": 21929,
+      "sha256": "5f863101c9152f3649e3336de281bf8d82e3d032d250cfd53242681e20f88dfd",
+      "utc": "2023-10-24T21:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T2130.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T21%3A30%3A00Z",
+      "bytes": 21727,
+      "sha256": "11c2288cb76cd50e74e42ed58cb552970ef4e52ef3bb2894875ab5029ef5075c",
+      "utc": "2023-10-24T21:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T2200.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T22%3A00%3A00Z",
+      "bytes": 21849,
+      "sha256": "dba20804d4b506fe722a737f2a85dc7d8f084a71b4ecdbd64b88216d34bc4fb3",
+      "utc": "2023-10-24T22:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T2230.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T22%3A30%3A00Z",
+      "bytes": 21140,
+      "sha256": "9206ab7e354f07642d1b753d4b2279313c215e744bdf2d6508be1c56dbf68ee5",
+      "utc": "2023-10-24T22:30:00Z"
+    },
+    {
+      "file": "output/source/20231024T2300.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T23%3A00%3A00Z",
+      "bytes": 22096,
+      "sha256": "59c0515a5ef3d1eb2c3ef68bf5d41953b5c33a1b21de0472d83785c1299ced30",
+      "utc": "2023-10-24T23:00:00Z"
+    },
+    {
+      "file": "output/source/20231024T2330.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-24T23%3A30%3A00Z",
+      "bytes": 20858,
+      "sha256": "84e019c8e050185ca13fe3e98d443817bc63b748017eb8184d599f45140c0a0a",
+      "utc": "2023-10-24T23:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0000.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T00%3A00%3A00Z",
+      "bytes": 20800,
+      "sha256": "49681f39df29025823a13f32bfa1bf2fe5a0f56acc8b0ea12b9b8ee57af39dd2",
+      "utc": "2023-10-25T00:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0030.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T00%3A30%3A00Z",
+      "bytes": 20289,
+      "sha256": "615d278e74c307a5a9f47ee9cebe5eaf4417028ed2eeac80a83469089d0168c0",
+      "utc": "2023-10-25T00:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0100.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T01%3A00%3A00Z",
+      "bytes": 20192,
+      "sha256": "d58d55b0cfbcddfc98e04b47049c74588a5f83f5bfe41efb2add91d612943a05",
+      "utc": "2023-10-25T01:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0130.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T01%3A30%3A00Z",
+      "bytes": 19563,
+      "sha256": "19e1dd93b98e78c0f330e7ec1a5b29e64cd4bb3bdd1bddb3f160fdcaa8690a1b",
+      "utc": "2023-10-25T01:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0200.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T02%3A00%3A00Z",
+      "bytes": 19580,
+      "sha256": "d960af9892bc7b430d363e3e3450e4f7cad92db0b581319c0c7984b67258aa63",
+      "utc": "2023-10-25T02:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0230.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T02%3A30%3A00Z",
+      "bytes": 18128,
+      "sha256": "eb73b7b34d25136d194278215378ba85e644343c35e4e5c82bb09736848abd2a",
+      "utc": "2023-10-25T02:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0300.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T03%3A00%3A00Z",
+      "bytes": 17662,
+      "sha256": "9ddbb9dc87f1c529a72d4e804f3c8f8683a94651319b209b60ba7e6b4bbd18d0",
+      "utc": "2023-10-25T03:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0330.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T03%3A30%3A00Z",
+      "bytes": 17506,
+      "sha256": "a78b9169798414c924e1a6b4f665c71270eb85219c6f50ee174a341fb48bf18f",
+      "utc": "2023-10-25T03:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0400.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T04%3A00%3A00Z",
+      "bytes": 17980,
+      "sha256": "1eb68b6ff097cc5331a35d13305a7f565805da80ba2fac4f7e0409c22f161e31",
+      "utc": "2023-10-25T04:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0430.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T04%3A30%3A00Z",
+      "bytes": 20466,
+      "sha256": "fdab91fa7b198e149cd06831ba488587cab306acb7fb93e3f8d5d66859508641",
+      "utc": "2023-10-25T04:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0500.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T05%3A00%3A00Z",
+      "bytes": 20802,
+      "sha256": "283ffa23b667d754b56bdda95e5266b709c2a87f6b191a049979e77c60d0060c",
+      "utc": "2023-10-25T05:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0530.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T05%3A30%3A00Z",
+      "bytes": 20624,
+      "sha256": "03115577dcc3d7935129fc6c2853880f1e4a5c6f39e65985ddd42f79065477bc",
+      "utc": "2023-10-25T05:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0600.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T06%3A00%3A00Z",
+      "bytes": 20169,
+      "sha256": "2155bc49453161def03968f87f496e33f7815751544a2f62e8d1d27093efdcf0",
+      "utc": "2023-10-25T06:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0630.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T06%3A30%3A00Z",
+      "bytes": 20544,
+      "sha256": "a487e3c7cda102ce01f0f3c8a1c733b6fc27f820ed4ec8a0eec6d8e1989f8daa",
+      "utc": "2023-10-25T06:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0700.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T07%3A00%3A00Z",
+      "bytes": 20746,
+      "sha256": "a3b618e783b6478b79f8b23643a4c6ba5a2381ba1cba14769a5d1974e27e7ccf",
+      "utc": "2023-10-25T07:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0730.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T07%3A30%3A00Z",
+      "bytes": 19482,
+      "sha256": "c85e6c76cdf1b73450c4c57da25e4fe53d7746fb6fef2376ad9ff3b23def423a",
+      "utc": "2023-10-25T07:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0800.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T08%3A00%3A00Z",
+      "bytes": 20086,
+      "sha256": "5acbe6fbba7fa4abfce635089ddd8f37baa566f6085dd6126c6e43e0dfca1334",
+      "utc": "2023-10-25T08:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0830.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T08%3A30%3A00Z",
+      "bytes": 19911,
+      "sha256": "43a7c148df52c18663176f01bdb1ec110b0dfd2eea5b32e1e57ef2398c5306df",
+      "utc": "2023-10-25T08:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T0900.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T09%3A00%3A00Z",
+      "bytes": 18899,
+      "sha256": "7ca01c65d0352e6429ccc4b7fbde5d4dd45e1843d0c4d2d99c19397a61d0d3ae",
+      "utc": "2023-10-25T09:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T0930.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T09%3A30%3A00Z",
+      "bytes": 20413,
+      "sha256": "3c75613f98a23d8fd040c2467fa54708313ac41379394d2648895cb024f27a2f",
+      "utc": "2023-10-25T09:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T1000.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T10%3A00%3A00Z",
+      "bytes": 18988,
+      "sha256": "6aa328c76dcccd990bde8df8bbcdf42f71f541407fbdda397e860a2ff6481d57",
+      "utc": "2023-10-25T10:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T1030.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T10%3A30%3A00Z",
+      "bytes": 19011,
+      "sha256": "95eaa42f26b69f00abd330d788120042d7174993329e12cd5293bc2b9bdfccab",
+      "utc": "2023-10-25T10:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T1100.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T11%3A00%3A00Z",
+      "bytes": 18588,
+      "sha256": "f664270b993c6c8a7881fe1e76ffeb007d27ac9f58bd0b84792e7bbf1cf89cca",
+      "utc": "2023-10-25T11:00:00Z"
+    },
+    {
+      "file": "output/source/20231025T1130.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T11%3A30%3A00Z",
+      "bytes": 19083,
+      "sha256": "3a656cdd04043c597f5a3705a6adf3b3dd19af63a33ef6a5164bda7a1aaa9bc3",
+      "utc": "2023-10-25T11:30:00Z"
+    },
+    {
+      "file": "output/source/20231025T1200.png",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=IMERG_Precipitation_Rate_30min&STYLES=default&SRS=EPSG%3A4326&BBOX=-105%2C8%2C-94%2C23.25&WIDTH=660&HEIGHT=915&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2023-10-25T12%3A00%3A00Z",
+      "bytes": 19025,
+      "sha256": "20c356be43d4b704e61c72c3f1738122f605ccf96619e8e474d667ae093aef0f",
+      "utc": "2023-10-25T12:00:00Z"
+    }
+  ]
+}

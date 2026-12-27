@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hurricane Otis • NASA/JAXA GPM IMERG</title>
+<style>
+*{box-sizing:border-box}html{background:#050c16;color:#f1f5f7;font:16px system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px}
+main{width:min(100%,780px);display:flex;flex-direction:column;gap:10px}
+header{display:flex;align-items:end;justify-content:space-between;gap:10px}
+.kicker{font-size:.73rem;letter-spacing:.09em;color:#85c9d6;font-weight:700}h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1;margin:4px 0 4px;letter-spacing:-.04em}p{margin:0;color:#bfcdd5;line-height:1.4;font-size:.9rem}
+.stage{position:relative;background:#0c1729;border:1px solid #253b4b;overflow:hidden;border-radius:12px;align-self:center;width:min(100%,calc((100vh - 270px)*.7207));min-width:min(100%,270px)}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:720/999;object-fit:contain}
+.time{position:absolute;left:12px;top:12px;background:#07111bdb;padding:8px 12px;border-radius:6px;font-size:clamp(.76rem,2.9vw,1rem);font-weight:700;letter-spacing:.02em}
+.controls{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px}button{background:#172c3b;color:#e8f5f7;border:1px solid #395768;border-radius:8px;padding:10px 12px;font-size:1rem;cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:2px solid #7de7ee;outline-offset:3px}
+input[type=range]{accent-color:#82dbe8;width:100%;height:34px;margin:0;min-width:0}
+.legend{display:grid;gap:4px;color:#c5dce5;font-size:.84rem}.legend-title{font-weight:700;letter-spacing:.05em;font-size:.72rem}.gradient{height:8px;border-radius:4px;background:linear-gradient(to right,#326c89,#308fad 23%,#44c8e0 33%,#b5f0fc 57%,#ffda84 66%,#ff9141 77%,#ff4c33 87%,#ffecc3 97%)}
+.ticks{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+footer{font-size:.78rem;color:#93a9b8;line-height:1.45}a{color:#8fd9e8} @media (max-width:540px){body{padding:10px}main{gap:8px}.stage{width:100%;max-width:460px}header p{font-size:.86rem}.controls button{padding:8px 11px}.time{top:7px;left:7px}}
+@media (min-width:900px) and (min-height:700px){main{width:min(97vw,1000px);display:grid;grid-template-columns:minmax(280px,460px) minmax(320px,1fr);gap:20px;align-items:center}.stage{grid-column:1;grid-row:1/5;width:100%;max-height:94vh}.stage img{max-height:94vh;object-fit:contain}header,.controls,.legend,footer{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="kicker">NASA / JAXA • GPM IMERG</div><h1>Hurricane Otis</h1><p>October 23–25, 2023. 42 hours of satellite-based precipitation estimates.</p></div></header>
+<div class="stage"><img id="map" src="frames/000.jpg" alt="Satellite-based rain-rate map of Hurricane Otis and the Mexican Pacific coast"><div class="time" id="time" aria-live="off">23 OCT 2023 • 18:00 UTC</div></div>
+<div class="controls"><button id="play" aria-label="Play animation">▶ Play</button><input id="scrub" type="range" min="0" max="84" value="0" aria-label="Observation timestamp"><button id="previous" aria-label="Previous observation">−</button><button id="next" aria-label="Next observation">+</button></div>
+<div class="legend"><div class="legend-title">RAIN RATE (mm/h)</div><div class="gradient"></div><div class="ticks"><span>0.1</span><span>1</span><span>5</span><span>20</span><span>100+</span></div></div>
+<footer>NASA Goddard GPM IMERG 30-minute precipitation rate, via <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Earthdata GIBS</a>. Colors remapped from the published GIBS rain-rate bins; no data and rates below 0.1 mm/h are transparent. Native precipitation grid ~0.1°; screen image is resampled for presentation. Base: NASA Blue Marble. <a href="https://www.nhc.noaa.gov/data/tcr/EP182023_Otis.pdf" target="_blank" rel="noopener">NOAA/NHC storm history</a> (wind, not inferred from rainfall).</footer>
+</main>
+<script>
+const q=id=>document.getElementById(id);let frames=[],i=0,timer=null;
+async function init(){
+ frames=window.OTIS_FRAMES||((await (await fetch('timeline.json')).json()).frames);
+ q('scrub').max=frames.length-1;render(0);
+ for (const f of frames) {const img=new Image();img.src=f.file;}
+}
+function render(n){if(!frames.length)return;i=Math.max(0,Math.min(frames.length-1,n));q('map').src=frames[i].file;q('scrub').value=i;const d=new Date(frames[i].utc);q('time').textContent=d.toLocaleDateString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric'}).toUpperCase()+' • '+d.toISOString().slice(11,16)+' UTC';q('scrub').setAttribute('aria-valuetext',q('time').textContent);}
+function stop(){clearInterval(timer);timer=null;q('play').textContent='▶ Play';q('play').setAttribute('aria-label','Play animation');}
+function play(){if(timer){stop();return;}if(i===frames.length-1)render(0);q('play').textContent='Ⅱ Pause';q('play').setAttribute('aria-label','Pause animation');timer=setInterval(()=>{if(i===frames.length-1){stop();return}render(i+1)},7/24*1000);}
+q('play').onclick=play;q('scrub').oninput=e=>{stop();render(+e.target.value)};q('previous').onclick=()=>{stop();render(i-1)};q('next').onclick=()=>{stop();render(i+1)};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,button,a'))return;if(e.code==='Space'){e.preventDefault();play()}else if(e.key==='ArrowRight'){stop();render(i+1)}else if(e.key==='ArrowLeft'){stop();render(i-1)}});
+init().catch(err=>{q('time').textContent='Could not load local timeline';console.error(err)});
+</script>
+</body></html>
