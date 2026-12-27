@@ -1,0 +1,50 @@
+{
+  "credit": "US Department of Transportation, ARPA-I INSIGHTS / MIT Lincoln Laboratory, June 13 2025. Cropped and false-coloured.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "index": "https://arpa-i-insights.s3.us-west-2.amazonaws.com/lidar/v1/stac/index/items.parquet",
+  "source": "https://www.transportation.gov/research-and-technology/arpa-i-insights-high-resolution-3d-lidar-data-release",
+  "crs": "EPSG:6430 NAD83(2011) Colorado North US survey feet, NAVD88 US survey feet",
+  "origin_ft": [
+    3144865,
+    1148279,
+    5250
+  ],
+  "limitations": "Raw airborne returns, no inferred surfaces. Storage increment 0.01 US survey foot does not imply accuracy. Intensity is uncalibrated. No RGB or semantic classes used.",
+  "tiles": [
+    {
+      "id": "DRCOG_X053_Y030",
+      "bbox": "[-104.985292949383, 39.7377779553319, -104.983659378284, 39.7390391297123]",
+      "las_https_path": "https://arpa-i-insights.s3.amazonaws.com/lidar/v1/data/DRCOG/Dissemination/L3_las/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X053_Y030.las",
+      "pc:count": 2049668,
+      "sha256": "9890c9fb87aa1e7b2a02a0ed9b3e946b94a892b3e21354918f196080af7b82c3",
+      "retained": 629061
+    },
+    {
+      "id": "DRCOG_X053_Y031",
+      "bbox": "[-104.986925673184, 39.7377772451854, -104.985292069316, 39.7390384448444]",
+      "las_https_path": "https://arpa-i-insights.s3.amazonaws.com/lidar/v1/data/DRCOG/Dissemination/L3_las/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X053_Y031.las",
+      "pc:count": 2175024,
+      "sha256": "8a7ed18b0fb0cea2c58a3762840412ff8b584434fc635b51b1e57f28b81cd079",
+      "retained": 357576
+    },
+    {
+      "id": "DRCOG_X054_Y030",
+      "bbox": "[-104.985293796802, 39.739038590779, -104.98366019783, 39.740299763423]",
+      "las_https_path": "https://arpa-i-insights.s3.amazonaws.com/lidar/v1/data/DRCOG/Dissemination/L3_las/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X054_Y030.las",
+      "pc:count": 2227052,
+      "sha256": "c10122da7a1a1bc8767bf0343d1268ddaa3f31a867572147c0fd4cee303400ad",
+      "retained": 1218136
+    },
+    {
+      "id": "DRCOG_X054_Y031",
+      "bbox": "[-104.986926526089, 39.7390378611274, -104.985292893613, 39.7402990596199]",
+      "las_https_path": "https://arpa-i-insights.s3.amazonaws.com/lidar/v1/data/DRCOG/Dissemination/L3_las/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X054_Y031.las",
+      "pc:count": 1810640,
+      "sha256": "b195cede9137d56c409a236ff1c0c92e1b9905d7d009306df0df1f0d31cd2e93",
+      "retained": 397299
+    }
+  ],
+  "crop": "88 m horizontal radius around origin, all returns retained in disk, seeded random order",
+  "count": 2602072,
+  "cloud_sha256": "66cabfd5b0ea70fc8e2f7d54beacafba313bcaef3d43fdc5e1f0e9e508e96488"
+}

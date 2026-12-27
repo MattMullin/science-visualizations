@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Colorado State Capitol · Airborne LiDAR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04080c;color:#eef6fa;font:14px system-ui;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,aside,#info,#exit{position:fixed}header{top:5%;left:4%;pointer-events:none}h1{font:normal clamp(28px,3vw,55px) Georgia;margin:8px 0}small,aside{font:11px monospace;color:#a9c4ce;letter-spacing:1.3px}small{color:#f7c878}aside{top:6%;right:4%;text-align:right}i{display:block;margin:8px 0;height:3px;background:linear-gradient(90deg,#214368,#2f829d,#70c6d4,#daefe5,#f4933d,#ffbd3f,#fff9c6)}
+footer{bottom:0;width:100%;padding:50px 4% max(20px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#04080cee 44%);pointer-events:none}
+nav,section,label{display:flex;align-items:center;gap:12px}nav,section{justify-content:space-between;pointer-events:auto}section{margin-top:12px;font-size:12px;color:#a7bac3}button,a{color:inherit}button{font:inherit;background:#101e26;border:1px solid #334550;border-radius:24px;padding:0 15px;height:42px;cursor:pointer}button:hover{border-color:#f6bd60}#play{background:#ffcd7b;color:#111;font-weight:600;min-width:94px}input{width:100px;accent-color:#ffcd7b;margin:0;cursor:pointer;height:34px}#time{flex:1;min-width:45px}#info{left:50%;top:50%;transform:translate(-50%,-50%);background:#07121eee;padding:12px 16px;border-radius:6px;pointer-events:none;white-space:nowrap}#exit{top:12px;right:12px;opacity:0}#exit:hover,#exit:focus{opacity:1}.clean header,.clean aside,.clean footer,.clean #info,body:not(.clean) #exit{display:none}
+@media(max-width:850px){header{top:3%}aside{top:calc(3% + 93px);left:4%;text-align:left;width:190px;font-size:10px}nav{flex-wrap:wrap;gap:6px}button{padding:0 11px;font-size:13px}label{order:2;width:48%;font-size:12px}input{flex:1;min-width:0}section{flex-wrap:wrap;gap:6px;margin-top:6px;font-size:11px}#hint{display:none}footer{padding-top:34px}#play{min-width:70px}}
+@media(max-height:520px){aside,section,#count{display:none}footer{padding-bottom:5px}h1{font-size:22px}}
+</style>
+<canvas aria-label="Airborne laser returns of the Colorado State Capitol"></canvas>
+<header><small>DENVER &nbsp; / &nbsp; 13 JUN 2025</small><h1>Colorado State Capitol</h1><span id="count"></span></header>
+<aside><span id="legend">ELEVATION · NAVD88</span><i></i><span id="scale">1,600 — 1,685 m</span></aside>
+<footer><nav>
+<button id="play">▶ Fly</button><input id="time" type="range" min="0" max="12000" value="0" aria-label="Flight position">
+<button id="color">Elevation</button>
+<label>Point size<input id="size" type="range" min="30" max="250" value="100"></label>
+<label>Density<input id="density" type="range" min="1" max="100" value="100"></label>
+<button id="reset" aria-label="Reset camera">↺</button><button id="full" aria-label="Clean fullscreen, double tap to exit">⛶</button>
+</nav><section><span id="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom · Click a return for elevation · H hides controls</span>
+<span><a href="source.json">USDOT ARPA-I INSIGHTS / MIT Lincoln Laboratory</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></section></footer>
+<div id="info">Loading laser returns…</div><button id="exit">Exit</button>
+<script src="app.js"></script>
+</html>
